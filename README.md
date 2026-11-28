@@ -103,38 +103,41 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Nombre de retraits de secrets, fréquence de rotation | `Vault_Checkout_Ledger.csv`, `LastRotated` dans `Vault.json` (IAM-JIT-PAM) |
 | Couverture des scénarios de panne d'authentification documentés | Nombre de scénarios du runbook (`procedure-debug-bind.md`, `procedure-debug-sso.md`) effectivement adoptés par le support |
 
-**Snapshots du pilote** — trois instantanés : le lab initial, le lab enrichi, puis le même lab enrichi
-avec des règles SoD qualifiées. Chaque écart s'explique par un changement de périmètre ou de règles :
-ce n'est pas encore une tendance dans le temps.
+**Snapshots du pilote** — quatre instantanés : le lab initial, le lab enrichi, le même lab avec des règles
+SoD qualifiées, puis avec les rôles qui donnent un exemple réel à chaque archétype SoD. Chaque écart
+s'explique par un changement de périmètre ou de règles : ce n'est pas encore une tendance dans le temps.
 
-![SoD Violations](https://img.shields.io/badge/Violations%20SoD-17-orange?style=for-the-badge)
-![SoD Critique](https://img.shields.io/badge/dont%20Critique-9-b4302a?style=for-the-badge)
-![Rôles alibi](https://img.shields.io/badge/R%C3%B4les%20alibi-24-0d1117?style=for-the-badge)
+![SoD Violations](https://img.shields.io/badge/Violations%20SoD-21-orange?style=for-the-badge)
+![SoD Critique](https://img.shields.io/badge/dont%20Critique-10-b4302a?style=for-the-badge)
+![Rôles alibi](https://img.shields.io/badge/R%C3%B4les%20alibi-26-0d1117?style=for-the-badge)
 ![Accès révoqués](https://img.shields.io/badge/Acc%C3%A8s%20r%C3%A9voqu%C3%A9s-15-0d1117?style=for-the-badge)
 ![JML succès](https://img.shields.io/badge/JML%20lab%20initial-100%25-2ea44f?style=for-the-badge)
 
-Les 4 premiers badges portent sur l'instantané « SoD qualifiée » ; le badge JML porte sur l'échantillon
-du lab initial (6 lignes traitées, 6 succès).
+Les 4 premiers badges portent sur l'instantané « Archétypes complets » ; le badge JML porte sur
+l'échantillon du lab initial (6 lignes traitées, 6 succès).
 
-| Indicateur | Lab initial | Lab enrichi | SoD qualifiée |
-|---|---|---|---|
-| Applications auditées | 8 | 20 | 20 |
-| Personnes distinctes | 21 | 92 | 92 |
-| Violations SoD | 3 | 14 | 17 |
-| dont Critique | non mesuré | non mesuré | 9 |
-| SoD hors délai (au 28/11/2026) | non mesuré | non mesuré | 0 |
-| Rôles conformes à la convention de nommage | non mesuré | non mesuré | 86,9 % (53 sur 61) |
-| Rôle Admin sur un compte nominatif | non mesuré | non mesuré | 15 (sur 23 comptes avec un rôle Admin) |
-| Départs désactivés sous 24 h | non mesuré | non mesuré | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
-| Candidats rôles alibi | 12 | 24 | 24 |
-| Lignes de la campagne | 32 | 166 | 166 |
-| Révocations produites | 3 | 15 | 15 |
-| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | non mesuré | 7 | 7 |
+| Indicateur | Lab initial | Lab enrichi | SoD qualifiée | Archétypes complets |
+|---|---|---|---|---|
+| Applications auditées | 8 | 20 | 20 | 21 |
+| Personnes distinctes | 21 | 92 | 92 | 92 |
+| Violations SoD | 3 | 14 | 17 | 21 |
+| dont Critique | non mesuré | non mesuré | 9 | 10 |
+| SoD hors délai (au 28/11/2026) | non mesuré | non mesuré | 0 | 0 |
+| Rôles conformes à la convention de nommage | non mesuré | non mesuré | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) |
+| Rôle Admin sur un compte nominatif | non mesuré | non mesuré | 15 (sur 23) | 15 (sur 23) |
+| Départs désactivés sous 24 h | non mesuré | non mesuré | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
+| Candidats rôles alibi | 12 | 24 | 24 | 26 |
+| Lignes de la campagne | 32 | 166 | 166 | 177 |
+| Révocations produites | 3 | 15 | 15 | 15 |
+| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | non mesuré | 7 | 7 | 7 |
 
 Les 3 violations de plus de l'instantané « SoD qualifiée » viennent de 3 règles ajoutées au statut
-« À valider » (KYC, Risques, SecOps) : elles sont remontées sans échéance. Aucune violation validée
-n'est hors délai au 28/11/2026 ; relancé au 20/12/2026, le même calcul en compte 13 (toutes sauf
-celle couverte par une dérogation active).
+« À valider » (KYC, Risques, SecOps). Les 4 de plus d'« Archétypes complets » viennent des 4 archétypes
+qui n'avaient pas d'exemple (attribuer un accès, créer des comptes, modifier une donnée de référence,
+déployer, chacun contre l'approbation) : une application `IAM-Portail` et 6 rôles ont été créés dans le
+lab, avec un cumul de démonstration par archétype. Toutes ces violations sont remontées sans échéance
+tant que leur règle n'est pas validée. Aucune violation validée n'est hors délai au 28/11/2026 ; relancé
+au 20/12/2026, le même calcul en compte 13 (toutes sauf celle couverte par une dérogation active).
 
 Répartition de la campagne du lab enrichi (166 lignes) :
 

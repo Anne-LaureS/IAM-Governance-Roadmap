@@ -39,5 +39,22 @@
     "campaignLines": 166,
     "revocations": 15,
     "riskAccounts": 7
+  },
+  {
+    "label": "Archétypes complets",
+    "date": "2026-11-28",
+    "source": "calculé par Get-RiskMetrics.ps1",
+    "applications": 21,
+    "people": 92,
+    "sodViolations": 21,
+    "sodCritical": 10,
+    "sodOverdue": 0,
+    "namingRate": 88.1,
+    "privilegedNominative": 15,
+    "leaversSlaRate": 50.0,
+    "alibiRoles": 26,
+    "campaignLines": 177,
+    "revocations": 15,
+    "riskAccounts": 7
   }
 ]
