@@ -19,6 +19,7 @@
     Sources facultatives des dépôts voisins (ignorées si absentes) :
       LDAP-App-Role-Audit   Role_Family_Mapping.csv (familles), Naming_Convention_Report.csv (nommage)
       IAM-JIT-PAM           Privileged_Account_Review.csv (comptes à privilèges)
+      IAM-JML-Lifecycle     sample-data\Leaver_Evidence.csv (délai de désactivation des départs)
 
     Produit docs\data\risk-metrics.js (chargé par la page) et docs\data\risk-metrics.json (même
     contenu, pour d'autres consommateurs), et met à jour docs\data\history.json : une entrée par
@@ -44,6 +45,9 @@
 .PARAMETER PamPath
     Dossier d'IAM-JIT-PAM (..\..\IAM-JIT-PAM par défaut).
 
+.PARAMETER JmlPath
+    Dossier d'IAM-JML-Lifecycle (..\..\IAM-JML-Lifecycle par défaut).
+
 .EXAMPLE
     .\scripts\Get-RiskMetrics.ps1
 #>
@@ -55,7 +59,8 @@ param(
     [string]$SnapshotDate = (Get-Date -Format "yyyy-MM-dd"),
     [string]$OutputFolder = (Join-Path $PSScriptRoot "..\docs\data"),
     [string]$RoleAuditPath,
-    [string]$PamPath
+    [string]$PamPath,
+    [string]$JmlPath
 )
 
 $SourcePath = (Resolve-Path $SourcePath).Path
@@ -63,6 +68,7 @@ $SourcePath = (Resolve-Path $SourcePath).Path
 # être vide dans le bloc param sous Windows PowerShell 5.1.
 if (-not $RoleAuditPath) { $RoleAuditPath = Join-Path $PSScriptRoot "..\..\LDAP-App-Role-Audit" }
 if (-not $PamPath)       { $PamPath       = Join-Path $PSScriptRoot "..\..\IAM-JIT-PAM" }
+if (-not $JmlPath)       { $JmlPath       = Join-Path $PSScriptRoot "..\..\IAM-JML-Lifecycle" }
 function Read-Optional { param([string]$Path) if (Test-Path $Path) { @(Import-Csv $Path) } else { Write-Host "Source facultative absente : $Path" -ForegroundColor Yellow; $null } }
 $files = @{
     Sod        = "SoD_Violations.csv"
@@ -172,6 +178,29 @@ if ($pamRows) {
     }
 }
 
+# --- Départs : délai de désactivation contre la cible (source facultative : IAM-JML-Lifecycle) ---
+$leaverRows = Read-Optional (Join-Path $JmlPath "sample-data\Leaver_Evidence.csv")
+$leavers = $null
+if ($leaverRows) {
+    # Le délai peut être écrit « 2,8 » (culture française) ou « 2.8 » : lu dans les deux formats.
+    $items = @($leaverRows | ForEach-Object {
+        $d = if ($_.DelayHours) { [double]::Parse(($_.DelayHours -replace ',', '.'), [Globalization.CultureInfo]::InvariantCulture) } else { $null }
+        [PSCustomObject]@{ account = $_.SamAccountName; reason = $_.Reason; eventDate = $_.EventDate; disabledAt = $_.DisabledAt; delayHours = $d; slaRespected = $_.SlaRespected }
+    })
+    $measured = @($items | Where-Object { $null -ne $_.delayHours })
+    $within = @($measured | Where-Object slaRespected -eq 'Oui').Count
+    $leavers = [ordered]@{
+        count     = $items.Count
+        measured  = $measured.Count
+        withinSla = $within
+        slaHours  = 24
+        rate      = if ($measured.Count) { [math]::Round(100 * $within / $measured.Count, 1) } else { $null }
+        avgDelay  = if ($measured.Count) { [math]::Round(($measured.delayHours | Measure-Object -Average).Average, 1) } else { $null }
+        maxDelay  = if ($measured.Count) { ($measured.delayHours | Measure-Object -Maximum).Maximum } else { $null }
+        items     = $items
+    }
+}
+
 # --- Campagne par criticité (colonnes AppCriticality, ReviewFrequency de New-CertificationCampaign.ps1) ---
 $campaignByCriticality = @($campaign | Where-Object AppCriticality | Group-Object AppCriticality |
     ForEach-Object { [PSCustomObject]@{ criticality = $_.Name; count = $_.Count; frequency = $_.Group[0].ReviewFrequency } } |
@@ -207,6 +236,7 @@ $metrics = [ordered]@{
         revocationsOverdue = $remOverdue
         namingRate         = if ($naming) { $naming.rate } else { $null }
         privilegedNominative = if ($privileged) { $privileged.nominative } else { $null }
+        leaversSlaRate       = if ($leavers) { $leavers.rate } else { $null }
         alibiRoles    = $alibi.Count
         alibiEmpty    = $alibiEmpty
         alibiNearEmpty = $alibiNear
@@ -220,6 +250,7 @@ $metrics = [ordered]@{
     remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue }
     roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming }
     privileged  = $privileged
+    leavers     = $leavers
     sod         = [ordered]@{
         byRule        = $sodByRule
         byLevel       = @($sodByLevel)
@@ -255,6 +286,7 @@ $entry = [PSCustomObject]@{
     sodOverdue    = $sodOverdue
     namingRate    = if ($naming) { $naming.rate } else { $null }
     privilegedNominative = if ($privileged) { $privileged.nominative } else { $null }
+    leaversSlaRate = if ($leavers) { $leavers.rate } else { $null }
     alibiRoles    = $alibi.Count
     campaignLines = $campaign.Count
     revocations   = $remediation.Count
@@ -275,5 +307,6 @@ Write-Host ("  périmètre : {0} applications, {1} rôles, {2} personnes ({3} av
 Write-Host ("  SoD : {0} ; alibi : {1} ; comptes à risque : {2} ; campagne : {3} lignes ({4} approuvées, {5} révoquées, {6} non traitées)" -f $sod.Count, $alibi.Count, $riskAccounts, $campaign.Count, $approve, $revoke, $untreated)
 if ($naming) { Write-Host ("  nommage : {0} / {1} rôles conformes ({2} %)" -f $naming.compliant, $naming.total, $naming.rate) }
 if ($privileged) { Write-Host ("  privilèges : {0} comptes avec un rôle Admin, dont {1} nominatifs ; {2} / {3} comptes conformes" -f $privileged.withRoles, $privileged.nominative, $privileged.compliant, $privileged.examined) }
+if ($leavers) { Write-Host ("  départs : {0} / {1} sous {2} h ; délai moyen {3} h, maximum {4} h" -f $leavers.withinSla, $leavers.measured, $leavers.slaHours, $leavers.avgDelay, $leavers.maxDelay) }
 if ($criticality) { Write-Host ("  criticité : " + (($criticality | ForEach-Object { "$($_.level) $($_.count)" }) -join ', ')) }
 Write-Host ("  au {0} : SoD Critique {1}, hors délai {2}, à valider {3} ; dérogations actives {4}, expirées {5} ; révocations hors délai {6}" -f $SnapshotDate, ($sodByLevel | Where-Object level -eq 'Critique').count, $sodOverdue, $sodPending, $exceptions.active, $exceptions.expired, $remOverdue)
