@@ -267,6 +267,9 @@ $byPriority = @(foreach ($p in 'Haute', 'Moyenne', 'Basse') {
     if ($g.Count) { [PSCustomObject]@{ priority = $p; count = $g.Count; decided = @($g | Where-Object { $_.Decision.Trim() }).Count } }
 })
 $qualityRows = Read-Optional (Join-Path $SourcePath "Review_Quality.csv")
+$microRows = @(Get-ChildItem (Join-Path $SourcePath "micro-certifications") -Filter *.csv -ErrorAction SilentlyContinue | ForEach-Object { Import-Csv $_.FullName })
+$microLines = if ($microRows.Count) { $microRows.Count } else { $null }
+$microPending = if ($microRows.Count) { @($microRows | Where-Object { -not "$($_.Decision)".Trim() }).Count } else { $null }
 $untreatedRows = Read-Optional (Join-Path $SourcePath "Untreated_Actions.csv")
 $review = [ordered]@{
     reviewers         = @($campaign | Where-Object Reviewer | Select-Object -ExpandProperty Reviewer -Unique).Count
@@ -276,6 +279,9 @@ $review = [ordered]@{
     qualityByType     = @($qualityRows | Where-Object { $_ } | Group-Object Finding | ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
     defaultRevocations = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Révocation par défaut').Count } else { $null }
     escalations        = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Escalade').Count } else { $null }
+    # Revue au fil de l'eau (New-MoverMicroCertification.ps1) : micro-campagnes déclenchées par un mover.
+    microCertPending   = $microPending
+    microCertLines     = $microLines
 }
 $decidedPct = if ($campaign.Count -gt 0) { [math]::Round(100 * ($approve + $revoke) / $campaign.Count, 1) } else { 0 }
 

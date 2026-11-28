@@ -92,7 +92,7 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Comptes dormants, orphelins, leavers encore actifs, désactivés avec accès | `Dormant_Accounts.csv` (IAM-Access-Recertification) |
 | Nombre de rôles "alibi" identifiés / nettoyés | `Alibi_Roles_Candidates.csv` (IAM-Access-Recertification) |
 | Taux de complétion d'une campagne de recertification | Lignes traitées (Approve/Revoke) ÷ total, dans le résumé de `Complete-CertificationCampaign.ps1` |
-| Qualité de la revue : lignes de priorité Haute décidées, auto-revues évitées, constats (auto-revue, cumul SoD maintenu, approbation systématique…), révocations par défaut et escalades prévues à la clôture | `CertificationCampaign.csv` (colonnes `Priority`, `ReviewerRole`), `Review_Quality.csv`, `Untreated_Actions.csv` (IAM-Access-Recertification) |
+| Qualité de la revue : lignes de priorité Haute décidées, auto-revues évitées, constats (auto-revue, cumul SoD maintenu, approbation systématique…), révocations par défaut et escalades prévues à la clôture, micro-certifications des movers en cours | `CertificationCampaign.csv` (colonnes `Priority`, `ReviewerRole`), `Review_Quality.csv`, `Untreated_Actions.csv`, `micro-certifications/*.csv` (IAM-Access-Recertification) |
 | Volume d'accès révoqués par campagne | `Remediation_Actions.csv` (IAM-Access-Recertification) |
 | Révocations vérifiées dans un nouvel audit de l'annuaire : vérifiées, en attente, hors délai, échecs (déclarées faites mais accès toujours présent) | `Remediation_Verification.csv` (IAM-Access-Recertification) |
 | Criticité des applications (Très élevé, Élevé, Non sensible), déduite de critères | `app-criticality.json` (IAM-Access-Recertification) |
