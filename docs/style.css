@@ -57,6 +57,9 @@ h1 { margin: 4px 0 6px; font-size: 34px; line-height: 1.15; }
 .notice { margin: 0; color: var(--ink-3); font-size: 13px; }
 
 main { padding-block: 24px 8px; display: grid; gap: 20px; }
+/* Un élément de grille ne rétrécit pas sous la largeur de son contenu par défaut : sans ceci, un
+   tableau large pousse toute la page au-delà de l'écran au lieu de défiler dans sa carte. */
+main > *, .grid-2 > * { min-width: 0; }
 
 h2 { margin: 0 0 12px; font-size: 18px; }
 
@@ -70,9 +73,17 @@ h2 { margin: 0 0 12px; font-size: 18px; }
 .grid-2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
 
 .hint { margin: 0 0 12px; color: var(--ink-3); font-size: 13.5px; }
+.subhead { margin: 18px 0 10px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
+.grid-2.inner { gap: 24px; }
+.grid-2.inner .subhead { margin-top: 4px; }
+.chips-top { margin: 0 0 10px; }
+td.overdue { color: var(--bad); font-weight: 600; }
+.bar-fill.lvl-high { background: var(--bad); }
+.bar-fill.lvl-mid { background: var(--warn); }
+.bar-fill.lvl-low { background: var(--neutral); }
 
 /* --- KPI --- */
-.kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
 .kpi {
   background: var(--surface);
   border: 1px solid var(--line);

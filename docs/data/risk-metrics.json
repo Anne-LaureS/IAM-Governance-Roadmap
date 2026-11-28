@@ -1,14 +1,21 @@
 {
-  "generatedAt": "2026-09-24 02:58",
+  "generatedAt": "2026-11-28 19:36",
   "scope": {
     "applications": 20,
     "roles": 61,
     "people": 92,
     "privilegedPeople": 23
   },
+  "asOf": "2026-11-28",
   "kpis": {
-    "sodViolations": 14,
-    "sodPeople": 13,
+    "sodViolations": 17,
+    "sodPeople": 16,
+    "sodCritical": 9,
+    "sodOverdue": 0,
+    "sodPending": 3,
+    "exceptionsActive": 1,
+    "exceptionsExpired": 1,
+    "revocationsOverdue": 0,
     "alibiRoles": 24,
     "alibiEmpty": 2,
     "alibiNearEmpty": 22,
@@ -21,7 +28,37 @@
   "campaign": {
     "approved": 14,
     "revoked": 15,
-    "untreated": 137
+    "untreated": 137,
+    "byCriticality": [
+      {
+        "criticality": "Très élevé",
+        "count": 87,
+        "frequency": "Semestrielle"
+      },
+      {
+        "criticality": "Élevé",
+        "count": 71,
+        "frequency": "Semestrielle"
+      },
+      {
+        "criticality": "Non sensible",
+        "count": 8,
+        "frequency": "Annuelle"
+      }
+    ]
+  },
+  "remediation": {
+    "byDue": [
+      {
+        "dueDate": "2026-12-13",
+        "count": 11
+      },
+      {
+        "dueDate": "2026-12-28",
+        "count": 4
+      }
+    ],
+    "overdue": 0
   },
   "sod": {
     "byRule": [
@@ -66,7 +103,19 @@
         "count": 1
       },
       {
+        "rule": "KYC — Analyste + Validateur",
+        "count": 1
+      },
+      {
         "rule": "Opérateur Coeur bancaire + Validateur KYC",
+        "count": 1
+      },
+      {
+        "rule": "Risques — Admin + Analyste",
+        "count": 1
+      },
+      {
+        "rule": "SecOps — Admin Sécurité + Analyste",
         "count": 1
       },
       {
@@ -74,90 +123,243 @@
         "count": 1
       }
     ],
+    "byLevel": [
+      {
+        "level": "Critique",
+        "count": 9
+      },
+      {
+        "level": "Élevé",
+        "count": 8
+      },
+      {
+        "level": "Modéré",
+        "count": 0
+      }
+    ],
+    "byCriticality": [
+      {
+        "criticality": "Très élevé",
+        "count": 10
+      },
+      {
+        "criticality": "Élevé",
+        "count": 7
+      },
+      {
+        "criticality": "Non sensible",
+        "count": 0
+      }
+    ],
+    "exceptions": {
+      "active": 1,
+      "expired": 1,
+      "refused": 1
+    },
     "violations": [
       {
         "person": "Bastien Henry",
         "rule": "Admin Coeur bancaire + Validateur Paiements",
         "access1": "CoreBanking:CoreBanking-Admin",
-        "access2": "Paiements-SEPA:Paiements-Validateur"
+        "access2": "Paiements-SEPA:Paiements-Validateur",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-11-29",
+        "overdue": false
       },
       {
         "person": "Bastien Henry",
         "rule": "Paiements — Initiateur + Validateur (4 yeux)",
         "access1": "Paiements-SEPA:Paiements-Initiateur",
-        "access2": "Paiements-SEPA:Paiements-Validateur"
+        "access2": "Paiements-SEPA:Paiements-Validateur",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Non recevable (règle Critique)",
+        "dueDate": "2026-11-29",
+        "overdue": false
       },
       {
         "person": "Cecile Durand",
         "rule": "Admin Coeur bancaire + Validateur Paiements",
         "access1": "CoreBanking:CoreBanking-Admin",
-        "access2": "Paiements-SEPA:Paiements-Validateur"
+        "access2": "Paiements-SEPA:Paiements-Validateur",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-11-29",
+        "overdue": false
       },
       {
         "person": "David Fabre",
         "rule": "Paiements — Initiateur + Validateur (4 yeux)",
         "access1": "Paiements-SEPA:Paiements-Initiateur",
-        "access2": "Paiements-SEPA:Paiements-Validateur"
+        "access2": "Paiements-SEPA:Paiements-Validateur",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-11-29",
+        "overdue": false
       },
       {
         "person": "Elodie Loiseau",
         "rule": "Trésorerie — Front-office + Back-office",
         "access1": "Tresorerie-Marches:Tresorerie-FrontOffice",
-        "access2": "Tresorerie-Marches:Tresorerie-BackOffice"
-      },
-      {
-        "person": "Enzo Riou",
-        "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
-        "access1": "DevOps:Dev-Admin",
-        "access2": "CoreBanking:CoreBanking-Admin"
-      },
-      {
-        "person": "hlemoine",
-        "rule": "ERP — Admin ERP + accès Comptabilite",
-        "access1": "ERP:ERP-Admin",
-        "access2": "Comptabilite:Comptabilite-Standard"
-      },
-      {
-        "person": "jdupont",
-        "rule": "Comptabilité — Admin Comptabilite + accès ERP",
-        "access1": "Comptabilite:Comptabilite-Admin",
-        "access2": "ERP:ERP-Utilisateur"
+        "access2": "Tresorerie-Marches:Tresorerie-BackOffice",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-11-29",
+        "overdue": false
       },
       {
         "person": "Jules Barre",
         "rule": "Approbateur Comptabilité + Initiateur Paiements",
         "access1": "Comptabilite:Comptabilite-Approbateur",
-        "access2": "Paiements-SEPA:Paiements-Initiateur"
+        "access2": "Paiements-SEPA:Paiements-Initiateur",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-11-29",
+        "overdue": false
       },
       {
         "person": "Julie Masson",
         "rule": "Opérateur Coeur bancaire + Validateur KYC",
         "access1": "CoreBanking:CoreBanking-Operateur",
-        "access2": "KYC-LCBFT:KYC-Validateur"
-      },
-      {
-        "person": "lrousseau",
-        "rule": "Admin cross-métier — CRM + SIRH",
-        "access1": "CRM:CRM-Admin",
-        "access2": "SIRH:SIRH-Admin"
+        "access2": "KYC-LCBFT:KYC-Validateur",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-11-29",
+        "overdue": false
       },
       {
         "person": "Maxime Chevalier",
         "rule": "Crédit — Analyste + Décisionnaire",
         "access1": "Credit:Credit-Analyste",
-        "access2": "Credit:Credit-Decisionnaire"
+        "access2": "Credit:Credit-Decisionnaire",
+        "level": "Critique",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-11-29",
+        "overdue": false
+      },
+      {
+        "person": "Sofia Brunet",
+        "rule": "KYC — Analyste + Validateur",
+        "access1": "KYC-LCBFT:KYC-Analyste",
+        "access2": "KYC-LCBFT:KYC-Validateur",
+        "level": "Critique",
+        "status": "À valider",
+        "criticality": "Très élevé",
+        "exception": "Aucune",
+        "dueDate": "",
+        "overdue": false
+      },
+      {
+        "person": "Enzo Riou",
+        "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
+        "access1": "DevOps:Dev-Admin",
+        "access2": "CoreBanking:CoreBanking-Admin",
+        "level": "Élevé",
+        "status": "Validée",
+        "criticality": "Très élevé",
+        "exception": "Expirée le 2026-10-31",
+        "dueDate": "2026-12-03",
+        "overdue": false
+      },
+      {
+        "person": "Fabien Guillot",
+        "rule": "Risques — Admin + Analyste",
+        "access1": "Risques:Risques-Admin",
+        "access2": "Risques:Risques-Analyste",
+        "level": "Élevé",
+        "status": "À valider",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "",
+        "overdue": false
+      },
+      {
+        "person": "hlemoine",
+        "rule": "ERP — Admin ERP + accès Comptabilite",
+        "access1": "ERP:ERP-Admin",
+        "access2": "Comptabilite:Comptabilite-Standard",
+        "level": "Élevé",
+        "status": "Validée",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-12-03",
+        "overdue": false
+      },
+      {
+        "person": "jdupont",
+        "rule": "Comptabilité — Admin Comptabilite + accès ERP",
+        "access1": "Comptabilite:Comptabilite-Admin",
+        "access2": "ERP:ERP-Utilisateur",
+        "level": "Élevé",
+        "status": "Validée",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-12-03",
+        "overdue": false
+      },
+      {
+        "person": "lrousseau",
+        "rule": "Admin cross-métier — CRM + SIRH",
+        "access1": "CRM:CRM-Admin",
+        "access2": "SIRH:SIRH-Admin",
+        "level": "Élevé",
+        "status": "Validée",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-12-03",
+        "overdue": false
+      },
+      {
+        "person": "Lucas Baron",
+        "rule": "SecOps — Admin Sécurité + Analyste",
+        "access1": "SecOps:Security-Admin",
+        "access2": "SecOps:SecOps-Analyste",
+        "level": "Élevé",
+        "status": "À valider",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "",
+        "overdue": false
       },
       {
         "person": "Nicolas Aubert",
         "rule": "IT — Admin IT + Admin Sécurité",
         "access1": "ITSM:IT-Admin",
-        "access2": "SecOps:Security-Admin"
+        "access2": "SecOps:Security-Admin",
+        "level": "Élevé",
+        "status": "Validée",
+        "criticality": "Élevé",
+        "exception": "Active jusqu'au 2027-04-30",
+        "dueDate": "2027-04-30",
+        "overdue": false
       },
       {
         "person": "Sabrina Lopes",
         "rule": "Achats — Manager + Approbateur Comptabilité",
         "access1": "Achats:Achats-Manager",
-        "access2": "Comptabilite:Comptabilite-Approbateur"
+        "access2": "Comptabilite:Comptabilite-Approbateur",
+        "level": "Élevé",
+        "status": "Validée",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "2026-12-03",
+        "overdue": false
       }
     ]
   },
@@ -427,6 +629,20 @@
       "applications": 20,
       "people": 92,
       "sodViolations": 14,
+      "alibiRoles": 24,
+      "campaignLines": 166,
+      "revocations": 15,
+      "riskAccounts": 7
+    },
+    {
+      "label": "SoD qualifiée",
+      "date": "2026-11-28",
+      "source": "calculé par Get-RiskMetrics.ps1",
+      "applications": 20,
+      "people": 92,
+      "sodViolations": 17,
+      "sodCritical": 9,
+      "sodOverdue": 0,
       "alibiRoles": 24,
       "campaignLines": 166,
       "revocations": 15,

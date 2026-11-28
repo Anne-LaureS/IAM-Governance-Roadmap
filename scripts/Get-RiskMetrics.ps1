@@ -6,7 +6,8 @@
 .DESCRIPTION
     Aucune saisie manuelle : tous les chiffres viennent des CSV produits par les outils du portfolio.
 
-      SoD_Violations.csv          violations de séparation des tâches
+      SoD_Violations.csv          violations de séparation des tâches (avec niveau, statut, criticité
+                                  de l'application, dérogation et échéance si présents)
       Alibi_Roles_Candidates.csv  rôles vides ou quasi-vides
       Dormant_Accounts.csv        comptes dormants, orphelins, leavers actifs, désactivés avec accès
       CertificationCampaign.csv   campagne de recertification (colonne Decision)
@@ -26,7 +27,8 @@
     Libellé de l'instantané enregistré dans l'historique (« Lab enrichi » par défaut).
 
 .PARAMETER SnapshotDate
-    Date de l'instantané (aujourd'hui par défaut).
+    Date de l'instantané (aujourd'hui par défaut). C'est aussi la date de référence des échéances :
+    une violation SoD validée ou une révocation dont l'échéance est antérieure est « hors délai ».
 
 .PARAMETER OutputFolder
     Dossier de données du site. docs\data par défaut.
@@ -84,6 +86,35 @@ foreach ($row in $roleRows) {
 # --- SoD ---
 $sodByRule = @($sod | Group-Object RuleName | Sort-Object Count -Descending | ForEach-Object { [PSCustomObject]@{ rule = $_.Name; count = $_.Count } })
 
+# Qualification des violations (colonnes Level, Status, AppCriticality, Exception, DueDate de
+# Find-SoDViolations.ps1). Absentes d'un ancien fichier : les indicateurs valent alors 0.
+$asOf = [datetime]$SnapshotDate
+function Get-Count { param($Items, [scriptblock]$Filter) @($Items | Where-Object $Filter).Count }
+$sodValidated = @($sod | Where-Object { -not $_.Status -or $_.Status -eq 'Validée' })
+$sodPending   = $sod.Count - $sodValidated.Count
+$sodOverdue   = Get-Count $sodValidated { $_.DueDate -and ([datetime]$_.DueDate) -lt $asOf }
+$sodByLevel = foreach ($lvl in 'Critique', 'Élevé', 'Modéré') {
+    [PSCustomObject]@{ level = $lvl; count = (Get-Count $sod { $_.Level -eq $lvl }) }
+}
+$sodByCriticality = foreach ($c in 'Très élevé', 'Élevé', 'Non sensible') {
+    [PSCustomObject]@{ criticality = $c; count = (Get-Count $sod { $_.AppCriticality -eq $c }) }
+}
+$exceptions = [ordered]@{
+    active  = Get-Count $sod { $_.Exception -like 'Active*' }
+    expired = Get-Count $sod { $_.Exception -like 'Expirée*' }
+    refused = Get-Count $sod { $_.Exception -like 'Non recevable*' }
+}
+
+# --- Remédiation : échéances (colonne DueDate de Complete-CertificationCampaign.ps1) ---
+$remByDue = @($remediation | Where-Object DueDate | Group-Object DueDate | Sort-Object Name |
+    ForEach-Object { [PSCustomObject]@{ dueDate = $_.Name; count = $_.Count } })
+$remOverdue = Get-Count $remediation { $_.DueDate -and ([datetime]$_.DueDate) -lt $asOf }
+
+# --- Campagne par criticité (colonnes AppCriticality, ReviewFrequency de New-CertificationCampaign.ps1) ---
+$campaignByCriticality = @($campaign | Where-Object AppCriticality | Group-Object AppCriticality |
+    ForEach-Object { [PSCustomObject]@{ criticality = $_.Name; count = $_.Count; frequency = $_.Group[0].ReviewFrequency } } |
+    Sort-Object @{ Expression = { @{ 'Très élevé' = 0; 'Élevé' = 1; 'Non sensible' = 2 }[$_.criticality] } })
+
 # --- Alibi ---
 $alibiEmpty = @($alibi | Where-Object { $_.Signal -match '^Vide' }).Count
 $alibiNear = $alibi.Count - $alibiEmpty
@@ -102,9 +133,16 @@ $decidedPct = if ($campaign.Count -gt 0) { [math]::Round(100 * ($approve + $revo
 $metrics = [ordered]@{
     generatedAt = (Get-Date -Format "yyyy-MM-dd HH:mm")
     scope       = [ordered]@{ applications = $applications.Count; roles = $roleRows.Count; people = $people.Count; privilegedPeople = $privPeople.Count }
+    asOf        = $SnapshotDate
     kpis        = [ordered]@{
         sodViolations = $sod.Count
         sodPeople     = @($sod | Select-Object -ExpandProperty Person -Unique).Count
+        sodCritical   = ($sodByLevel | Where-Object level -eq 'Critique').count
+        sodOverdue    = $sodOverdue
+        sodPending    = $sodPending
+        exceptionsActive  = $exceptions.active
+        exceptionsExpired = $exceptions.expired
+        revocationsOverdue = $remOverdue
         alibiRoles    = $alibi.Count
         alibiEmpty    = $alibiEmpty
         alibiNearEmpty = $alibiNear
@@ -114,10 +152,18 @@ $metrics = [ordered]@{
         campaignLines = $campaign.Count
         decidedPercent = $decidedPct
     }
-    campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated }
+    campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality }
+    remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue }
     sod         = [ordered]@{
-        byRule     = $sodByRule
-        violations = @($sod | ForEach-Object { [PSCustomObject]@{ person = $_.Person; rule = $_.RuleName; access1 = $_.Access1; access2 = $_.Access2 } })
+        byRule        = $sodByRule
+        byLevel       = @($sodByLevel)
+        byCriticality = @($sodByCriticality)
+        exceptions    = $exceptions
+        violations    = @($sod | ForEach-Object { [PSCustomObject]@{
+            person = $_.Person; rule = $_.RuleName; access1 = $_.Access1; access2 = $_.Access2
+            level = $_.Level; status = $_.Status; criticality = $_.AppCriticality
+            exception = $_.Exception; dueDate = $_.DueDate; overdue = [bool]($_.DueDate -and ([datetime]$_.DueDate) -lt $asOf -and (-not $_.Status -or $_.Status -eq 'Validée'))
+        } })
     }
     alibi       = @($alibi | ForEach-Object { [PSCustomObject]@{ application = $_.Application; role = $_.Role; members = [int]$_.MemberCount; signal = $_.Signal } })
     accounts    = [ordered]@{
@@ -139,6 +185,8 @@ $entry = [PSCustomObject]@{
     applications  = $applications.Count
     people        = $people.Count
     sodViolations = $sod.Count
+    sodCritical   = ($sodByLevel | Where-Object level -eq 'Critique').count
+    sodOverdue    = $sodOverdue
     alibiRoles    = $alibi.Count
     campaignLines = $campaign.Count
     revocations   = $remediation.Count
@@ -157,3 +205,4 @@ $json = $metrics | ConvertTo-Json -Depth 8
 Write-Host "=== Indicateurs calculés -> $OutputFolder ===" -ForegroundColor Green
 Write-Host ("  périmètre : {0} applications, {1} rôles, {2} personnes ({3} avec un rôle Admin)" -f $applications.Count, $roleRows.Count, $people.Count, $privPeople.Count)
 Write-Host ("  SoD : {0} ; alibi : {1} ; comptes à risque : {2} ; campagne : {3} lignes ({4} approuvées, {5} révoquées, {6} non traitées)" -f $sod.Count, $alibi.Count, $riskAccounts, $campaign.Count, $approve, $revoke, $untreated)
+Write-Host ("  au {0} : SoD Critique {1}, hors délai {2}, à valider {3} ; dérogations actives {4}, expirées {5} ; révocations hors délai {6}" -f $SnapshotDate, ($sodByLevel | Where-Object level -eq 'Critique').count, $sodOverdue, $sodPending, $exceptions.active, $exceptions.expired, $remOverdue)

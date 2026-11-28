@@ -83,6 +83,10 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Indicateur | Source |
 |---|---|
 | Nombre de violations SoD détectées / résolues | `SoD_Violations.csv` (IAM-Access-Recertification), suivi d'une campagne à l'autre |
+| Violations SoD par niveau (Critique, Élevé, Modéré) et par criticité de l'application ; violations hors délai ; règles « À valider » | `SoD_Violations.csv` : colonnes `Level`, `AppCriticality`, `DueDate`, `Status` |
+| Dérogations SoD actives et expirées | `SoD_Violations.csv` : colonne `Exception` (dérogations de `sod-exceptions.json`) |
+| Lignes de campagne par criticité d'application et fréquence de revue (semestrielle / annuelle) | `CertificationCampaign.csv` : colonnes `AppCriticality`, `ReviewFrequency` |
+| Révocations par échéance (15 ou 30 jours) et révocations hors délai | `Remediation_Actions.csv` : colonne `DueDate` |
 | Comptes dormants, orphelins, leavers encore actifs, désactivés avec accès | `Dormant_Accounts.csv` (IAM-Access-Recertification) |
 | Nombre de rôles "alibi" identifiés / nettoyés | `Alibi_Roles_Candidates.csv` (IAM-Access-Recertification) |
 | Taux de complétion d'une campagne de recertification | Lignes traitées (Approve/Revoke) ÷ total, dans le résumé de `Complete-CertificationCampaign.ps1` |
@@ -92,26 +96,35 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Nombre de retraits de secrets, fréquence de rotation | `Vault_Checkout_Ledger.csv`, `LastRotated` dans `Vault.json` (IAM-JIT-PAM) |
 | Couverture des scénarios de panne d'authentification documentés | Nombre de scénarios du runbook (`procedure-debug-bind.md`, `procedure-debug-sso.md`) effectivement adoptés par le support |
 
-**Snapshots du pilote** — deux instantanés sur deux périmètres différents (le lab initial, puis le
-lab enrichi), donc une comparaison de taille de périmètre et pas encore une tendance dans le temps :
+**Snapshots du pilote** — trois instantanés : le lab initial, le lab enrichi, puis le même lab enrichi
+avec des règles SoD qualifiées. Chaque écart s'explique par un changement de périmètre ou de règles :
+ce n'est pas encore une tendance dans le temps.
 
-![SoD Violations](https://img.shields.io/badge/Violations%20SoD-14-orange?style=for-the-badge)
+![SoD Violations](https://img.shields.io/badge/Violations%20SoD-17-orange?style=for-the-badge)
+![SoD Critique](https://img.shields.io/badge/dont%20Critique-9-b4302a?style=for-the-badge)
 ![Rôles alibi](https://img.shields.io/badge/R%C3%B4les%20alibi-24-0d1117?style=for-the-badge)
 ![Accès révoqués](https://img.shields.io/badge/Acc%C3%A8s%20r%C3%A9voqu%C3%A9s-15-0d1117?style=for-the-badge)
 ![JML succès](https://img.shields.io/badge/JML%20lab%20initial-100%25-2ea44f?style=for-the-badge)
 
-Les 3 premiers badges portent sur le lab enrichi ; le badge JML porte sur l'échantillon du lab
-initial (6 lignes traitées, 6 succès).
+Les 4 premiers badges portent sur l'instantané « SoD qualifiée » ; le badge JML porte sur l'échantillon
+du lab initial (6 lignes traitées, 6 succès).
 
-| Indicateur | Lab initial | Lab enrichi |
-|---|---|---|
-| Applications auditées | 8 | 20 |
-| Personnes distinctes | 21 | 92 |
-| Violations SoD | 3 | 14 |
-| Candidats rôles alibi | 12 | 24 |
-| Lignes de la campagne | 32 | 166 |
-| Révocations produites | 3 | 15 |
-| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | non mesuré | 7 |
+| Indicateur | Lab initial | Lab enrichi | SoD qualifiée |
+|---|---|---|---|
+| Applications auditées | 8 | 20 | 20 |
+| Personnes distinctes | 21 | 92 | 92 |
+| Violations SoD | 3 | 14 | 17 |
+| dont Critique | non mesuré | non mesuré | 9 |
+| SoD hors délai (au 28/11/2026) | non mesuré | non mesuré | 0 |
+| Candidats rôles alibi | 12 | 24 | 24 |
+| Lignes de la campagne | 32 | 166 | 166 |
+| Révocations produites | 3 | 15 | 15 |
+| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | non mesuré | 7 | 7 |
+
+Les 3 violations de plus de l'instantané « SoD qualifiée » viennent de 3 règles ajoutées au statut
+« À valider » (KYC, Risques, SecOps) : elles sont remontées sans échéance. Aucune violation validée
+n'est hors délai au 28/11/2026 ; relancé au 20/12/2026, le même calcul en compte 13 (toutes sauf
+celle couverte par une dérogation active).
 
 Répartition de la campagne du lab enrichi (166 lignes) :
 
@@ -153,9 +166,13 @@ IAM-Access-Recertification (CSV) --> scripts/Get-RiskMetrics.ps1 --> docs/data/r
   `CertificationCampaign.csv`, `Remediation_Actions.csv` et l'audit des rôles : tous produits par les
   outils du portfolio. Aucun chiffre n'est saisi à la main.
 - **Historique :** `docs/data/history.json` garde un instantané par libellé. Le « lab initial » a été
-  relevé dans l'historique git d'IAM-Access-Recertification (commit du 15/09) ; le « lab enrichi » est
-  calculé par le script. Les deux périmètres diffèrent : ce n'est pas encore une tendance dans le temps,
-  mais les instantanés suivants s'ajouteront à la même table.
+  relevé dans l'historique git d'IAM-Access-Recertification (commit du 15/09) ; le « lab enrichi » et
+  « SoD qualifiée » sont calculés par le script. Ce n'est pas encore une tendance dans le temps, mais
+  les instantanés suivants s'ajouteront à la même table.
+- **Échéances :** la date de l'instantané (`-SnapshotDate`) sert de date de référence. Une violation SoD
+  validée ou une révocation dont l'échéance est antérieure est comptée « hors délai ». Les colonnes de
+  qualification (niveau, criticité, dérogation, échéance) sont facultatives : avec un ancien
+  `SoD_Violations.csv` qui ne les a pas, le dashboard affiche la vue d'origine.
 - **Consulter le dashboard :** en ligne sur **https://anne-laures.github.io/IAM-Governance-Roadmap/**
   (GitHub Pages, publié depuis `main` / `/docs`), ou en local en ouvrant `docs/index.html`.
 
