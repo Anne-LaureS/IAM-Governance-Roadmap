@@ -12,6 +12,7 @@
       Dormant_Accounts.csv        comptes dormants, orphelins, leavers actifs, désactivés avec accès
       CertificationCampaign.csv   campagne de recertification (colonne Decision ; Priority, ReviewerRole si présentes)
       Review_Quality.csv, Untreated_Actions.csv   qualité de la revue, règle de clôture (facultatifs)
+      Remediation_Verification.csv  révocations vérifiées dans un nouvel audit de l'annuaire (facultatif)
       Remediation_Actions.csv     accès à révoquer
       sample-data\LDAP_Applications_Roles_Audit.csv   audit des rôles (périmètre : applications,
                                                      personnes, comptes à privilège)
@@ -144,6 +145,21 @@ $exceptions = [ordered]@{
 $remByDue = @($remediation | Where-Object DueDate | Group-Object DueDate | Sort-Object Name |
     ForEach-Object { [PSCustomObject]@{ dueDate = $_.Name; count = $_.Count } })
 $remOverdue = Get-Count $remediation { $_.DueDate -and ([datetime]$_.DueDate) -lt $asOf }
+# Vérification dans l'annuaire (Test-RemediationApplied.ps1) : une révocation décidée n'est pas faite.
+$verifRows = Read-Optional (Join-Path $SourcePath "Remediation_Verification.csv")
+$verification = $null
+if ($verifRows) {
+    $verification = [ordered]@{
+        verifiedOn = ($verifRows | Select-Object -First 1).VerifiedOn
+        byStatus   = @(foreach ($s in 'Vérifiée', 'Vérifiée, non tracée', 'En attente', 'Hors délai', 'Échec') {
+                        $c = @($verifRows | Where-Object Status -eq $s).Count
+                        if ($c) { [PSCustomObject]@{ status = $s; count = $c } } })
+        verified   = @($verifRows | Where-Object { $_.Status -like 'Vérifiée*' }).Count
+        failed     = @($verifRows | Where-Object Status -eq 'Échec').Count
+        items      = @($verifRows | Where-Object Status -ne 'En attente' | ForEach-Object {
+                        [PSCustomObject]@{ person = $_.Person; role = $_.Role; ticket = $_.Ticket; path = $_.AccessPath; status = $_.Status; detail = $_.Detail } })
+    }
+}
 
 # --- Modèle de rôles : criticité des applications, familles, nommage (sources facultatives) ---
 $critPath = Join-Path $SourcePath "app-criticality.json"
@@ -290,7 +306,7 @@ $metrics = [ordered]@{
         decidedPercent = $decidedPct
     }
     campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality; review = $review }
-    remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue }
+    remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue; verification = $verification }
     roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming }
     privileged  = $privileged
     leavers     = $leavers
