@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28 20:41",
+  "generatedAt": "2026-11-28 20:49",
   "scope": {
     "applications": 20,
     "roles": 61,
@@ -18,6 +18,7 @@
     "revocationsOverdue": 0,
     "namingRate": 86.9,
     "privilegedNominative": 15,
+    "leaversSlaRate": 50.0,
     "alibiRoles": 24,
     "alibiEmpty": 2,
     "alibiNearEmpty": 22,
@@ -311,6 +312,33 @@
         "type": "Test",
         "roles": "",
         "findings": "Compte de test actif"
+      }
+    ]
+  },
+  "leavers": {
+    "count": 2,
+    "measured": 2,
+    "withinSla": 1,
+    "slaHours": 24,
+    "rate": 50.0,
+    "avgDelay": 31.3,
+    "maxDelay": 59.8,
+    "items": [
+      {
+        "account": "tdelaiok",
+        "reason": "Fin de contrat",
+        "eventDate": "2026-11-28 18:00",
+        "disabledAt": "2026-11-28 20:47:00",
+        "delayHours": 2.8,
+        "slaRespected": "Oui"
+      },
+      {
+        "account": "tdelaiko",
+        "reason": "Rupture anticipée",
+        "eventDate": "2026-11-26 09:00",
+        "disabledAt": "2026-11-28 20:47:01",
+        "delayHours": 59.8,
+        "slaRespected": "Non"
       }
     ]
   },
@@ -899,6 +927,7 @@
       "sodOverdue": 0,
       "namingRate": 86.9,
       "privilegedNominative": 15,
+      "leaversSlaRate": 50.0,
       "alibiRoles": 24,
       "campaignLines": 166,
       "revocations": 15,

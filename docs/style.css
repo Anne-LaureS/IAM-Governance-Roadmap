@@ -83,7 +83,7 @@ td.overdue { color: var(--bad); font-weight: 600; }
 .bar-fill.lvl-low { background: var(--neutral); }
 
 /* --- KPI --- */
-.kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .app-lists { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
 .app-lists b { color: var(--ink); }
 .kpi {

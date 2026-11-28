@@ -51,6 +51,8 @@
     { label: "Accès à révoquer", value: n(k.revocations), sub: "issus de la campagne de recertification" },
     (M.roleModel && M.roleModel.naming) ? { label: "Rôles bien nommés", value: pct(k.namingRate),
       sub: n(M.roleModel.naming.compliant) + " sur " + n(M.roleModel.naming.total) + " ; " + n(M.roleModel.naming.issues.length) + " écarts" } : null,
+    (M.leavers && M.leavers.measured) ? { label: "Départs traités sous 24 h", value: n(M.leavers.withinSla) + " / " + n(M.leavers.measured),
+      sub: "délai moyen " + n(M.leavers.avgDelay) + " h, maximum " + n(M.leavers.maxDelay) + " h" } : null,
     M.privileged ? { label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
       sub: "sur " + n(M.privileged.withRoles) + " comptes avec un rôle Admin ; " + n(M.privileged.dedicated) + " comptes dédiés" } : null,
     { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) }
@@ -76,6 +78,7 @@
     ["SoD hors délai", "sodOverdue"],
     ["Rôles conformes au nommage (%)", "namingRate"],
     ["Rôle Admin sur compte nominatif", "privilegedNominative"],
+    ["Départs traités sous 24 h (%)", "leaversSlaRate"],
     ["Candidats rôles alibi", "alibiRoles"],
     ["Lignes de la campagne", "campaignLines"],
     ["Révocations produites", "revocations"],
@@ -170,6 +173,21 @@
     document.getElementById("remediation-hint").textContent =
       "15 jours pour une application Très élevé ou un rôle Admin, 30 jours sinon. Hors délai au " + asOf + " : " + n(rem.overdue) + ".";
     document.getElementById("remediation-block").hidden = false;
+  }
+
+  /* ---------- départs : délai de désactivation ---------- */
+  var lv = M.leavers;
+  if (lv && lv.items && lv.items.length) {
+    document.getElementById("leaver-hint").textContent =
+      "Cible : compte désactivé dans les " + n(lv.slaHours) + " h suivant l'évènement RH. " +
+      n(lv.withinSla) + " départ(s) dans la cible sur " + n(lv.measured) + " mesuré(s).";
+    table("leaver-table", ["Compte", "Motif", "Évènement RH", "Désactivé le", "Délai", "Cible"], lv.items,
+      function (d) {
+        var delay = d.delayHours == null ? "—" : n(d.delayHours) + " h";
+        return [d.account, d.reason, d.eventDate || "—", d.disabledAt, delay,
+          d.slaRespected === "Non" ? { text: "dépassée", cls: "overdue" } : (d.slaRespected === "Oui" ? "respectée" : "—")];
+      });
+    document.getElementById("leaver-block").hidden = false;
   }
 
   /* ---------- modèle de rôles : criticité, familles ---------- */
