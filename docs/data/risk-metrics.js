@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-28 22:28",
+  "generatedAt": "2026-11-28 22:34",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -93,27 +93,23 @@ window.RISK_METRICS = {
       "byStatus": [
         {
           "status": "Vérifiée",
-          "count": 3
+          "count": 4
         },
         {
           "status": "En attente",
           "count": 11
-        },
-        {
-          "status": "Échec",
-          "count": 1
         }
       ],
-      "verified": 3,
-      "failed": 1,
+      "verified": 4,
+      "failed": 0,
       "items": [
         {
           "person": "Cecile Durand",
           "role": "CoreBanking-Admin",
-          "ticket": "REM-2026-004",
-          "path": "Indirect",
-          "status": "Échec",
-          "detail": "Accès par un groupe imbriqué (G-ROLE-COREBANKING-ADMIN) : retirer la personne de ce groupe, pas du groupe de l'application."
+          "ticket": "REM-2026-005",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
         },
         {
           "person": "David Fabre",
