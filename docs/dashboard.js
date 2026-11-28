@@ -48,7 +48,8 @@
       sub: "au " + asOf + " ; " + n(k.sodPending) + " à valider, " + n(k.exceptionsActive) + " dérogation active, " + n(k.exceptionsExpired) + " expirée" } : null,
     { label: "Comptes à risque", value: n(k.riskAccounts), sub: n(k.riskFindings) + " constats (dormants, orphelins, leavers actifs)" },
     { label: "Rôles alibi", value: n(k.alibiRoles), sub: n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides" },
-    { label: "Accès à révoquer", value: n(k.revocations), sub: "issus de la campagne de recertification" },
+    { label: "Accès à révoquer", value: n(k.revocations), sub: "issus de la campagne de recertification" +
+      (M.remediation.verification ? " ; vérifiés dans l'annuaire : " + n(M.remediation.verification.verified) + ", échec : " + n(M.remediation.verification.failed) : "") },
     (M.roleModel && M.roleModel.naming) ? { label: "Rôles bien nommés", value: pct(k.namingRate),
       sub: n(M.roleModel.naming.compliant) + " sur " + n(M.roleModel.naming.total) + " ; " + n(M.roleModel.naming.issues.length) + " écarts" } : null,
     (M.leavers && M.leavers.measured) ? { label: "Départs traités sous 24 h", value: n(M.leavers.withinSla) + " / " + n(M.leavers.measured),
@@ -197,6 +198,19 @@
     }), "label");
     document.getElementById("remediation-hint").textContent =
       "15 jours pour une application Très élevé ou un rôle Admin, 30 jours sinon. Hors délai au " + asOf + " : " + n(rem.overdue) + ".";
+    var vf = rem.verification;
+    if (vf) {
+      document.getElementById("verif-hint").textContent =
+        "Contrôlé dans un nouvel audit de l'annuaire le " + vf.verifiedOn.split("-").reverse().join("/") + " : " +
+        vf.byStatus.map(function (s) { return s.status.toLowerCase() + " : " + n(s.count); }).join(", ") + ".";
+      table("verif-table", ["Personne", "Rôle", "Ticket", "Statut", "Constat"], vf.items,
+        function (i) {
+          return [i.person, i.role, i.ticket || "—",
+            i.status === "Échec" || i.status === "Hors délai" ? { text: i.status.toLowerCase(), cls: "overdue" } : i.status.toLowerCase(),
+            i.detail || "accès disparu de l'annuaire"];
+        });
+      document.getElementById("verif-block").hidden = false;
+    }
     document.getElementById("remediation-block").hidden = false;
   }
 

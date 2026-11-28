@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-28 22:18",
+  "generatedAt": "2026-11-28 22:28",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -87,7 +87,60 @@ window.RISK_METRICS = {
         "count": 4
       }
     ],
-    "overdue": 0
+    "overdue": 0,
+    "verification": {
+      "verifiedOn": "2026-11-28",
+      "byStatus": [
+        {
+          "status": "Vérifiée",
+          "count": 3
+        },
+        {
+          "status": "En attente",
+          "count": 11
+        },
+        {
+          "status": "Échec",
+          "count": 1
+        }
+      ],
+      "verified": 3,
+      "failed": 1,
+      "items": [
+        {
+          "person": "Cecile Durand",
+          "role": "CoreBanking-Admin",
+          "ticket": "REM-2026-004",
+          "path": "Indirect",
+          "status": "Échec",
+          "detail": "Accès par un groupe imbriqué (G-ROLE-COREBANKING-ADMIN) : retirer la personne de ce groupe, pas du groupe de l'application."
+        },
+        {
+          "person": "David Fabre",
+          "role": "Paiements-Validateur",
+          "ticket": "REM-2026-001",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Elodie Loiseau",
+          "role": "Tresorerie-BackOffice",
+          "ticket": "REM-2026-002",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Hugo Guerin",
+          "role": "CRM-Lecture",
+          "ticket": "REM-2026-003",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        }
+      ]
+    }
   },
   "roleModel": {
     "criticality": [
