@@ -22,5 +22,19 @@
     "campaignLines": 166,
     "revocations": 15,
     "riskAccounts": 7
+  },
+  {
+    "label": "SoD qualifiée",
+    "date": "2026-11-28",
+    "source": "calculé par Get-RiskMetrics.ps1",
+    "applications": 20,
+    "people": 92,
+    "sodViolations": 17,
+    "sodCritical": 9,
+    "sodOverdue": 0,
+    "alibiRoles": 24,
+    "campaignLines": 166,
+    "revocations": 15,
+    "riskAccounts": 7
   }
 ]

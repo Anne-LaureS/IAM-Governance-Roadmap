@@ -31,6 +31,9 @@
   }
 
   var k = M.kpis, s = M.scope;
+  // Les violations sont-elles qualifiées (niveau, statut, échéance) ? Faux pour un ancien jeu de données.
+  var qualified = !!(M.sod && M.sod.byLevel && M.sod.violations.some(function (v) { return v.level; }));
+  var asOf = M.asOf ? M.asOf.split("-").reverse().join("/") : "";
 
   /* ---------- en-tête ---------- */
   document.getElementById("scope-line").textContent =
@@ -39,7 +42,10 @@
 
   /* ---------- KPI ---------- */
   var kpiDefs = [
-    { label: "Violations SoD", value: n(k.sodViolations), sub: n(k.sodPeople) + " personnes concernées" },
+    { label: "Violations SoD", value: n(k.sodViolations),
+      sub: n(k.sodPeople) + " personnes concernées" + (qualified ? ", dont " + n(k.sodCritical) + " Critique" : "") },
+    qualified ? { label: "SoD hors délai", value: n(k.sodOverdue),
+      sub: "au " + asOf + " ; " + n(k.sodPending) + " à valider, " + n(k.exceptionsActive) + " dérogation active, " + n(k.exceptionsExpired) + " expirée" } : null,
     { label: "Comptes à risque", value: n(k.riskAccounts), sub: n(k.riskFindings) + " constats (dormants, orphelins, leavers actifs)" },
     { label: "Rôles alibi", value: n(k.alibiRoles), sub: n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides" },
     { label: "Accès à révoquer", value: n(k.revocations), sub: "issus de la campagne de recertification" },
@@ -47,6 +53,7 @@
   ];
   var kpis = document.getElementById("kpis");
   kpiDefs.forEach(function (d) {
+    if (!d) return;
     kpis.appendChild(el("div", { class: "kpi" }, [
       el("div", { class: "label", text: d.label }),
       el("div", { class: "value", text: d.value }),
@@ -61,6 +68,8 @@
     ["Applications auditées", "applications"],
     ["Personnes distinctes", "people"],
     ["Violations SoD", "sodViolations"],
+    ["dont Critique", "sodCritical"],
+    ["SoD hors délai", "sodOverdue"],
     ["Candidats rôles alibi", "alibiRoles"],
     ["Lignes de la campagne", "campaignLines"],
     ["Révocations produites", "revocations"],
@@ -126,7 +135,7 @@
   function bars(container, items, labelKey) {
     var max = Math.max.apply(null, items.map(function (i) { return i.count; }).concat([1]));
     items.forEach(function (it) {
-      var fill = el("div", { class: "bar-fill" });
+      var fill = el("div", { class: "bar-fill" + (it.cls ? " " + it.cls : "") });
       fill.style.width = (100 * it.count / max) + "%";
       container.appendChild(el("div", { class: "bar" }, [
         el("span", { class: "bar-label", text: it[labelKey] }),
@@ -137,6 +146,43 @@
   }
   bars(document.getElementById("account-bars"), M.accounts.bySignal, "signal");
   bars(document.getElementById("sod-bars"), M.sod.byRule, "rule");
+
+  /* ---------- campagne par criticité, révocations par échéance ---------- */
+  var critCls = { "Très élevé": "lvl-high", "Élevé": "lvl-mid", "Non sensible": "lvl-low" };
+  var byCrit = (M.campaign.byCriticality || []);
+  if (byCrit.length) {
+    bars(document.getElementById("campaign-crit-bars"), byCrit.map(function (c) {
+      return { label: c.criticality + " — revue " + (c.frequency || "").toLowerCase(), count: c.count, cls: critCls[c.criticality] };
+    }), "label");
+    document.getElementById("campaign-crit-block").hidden = false;
+  }
+  var rem = M.remediation;
+  if (rem && rem.byDue && rem.byDue.length) {
+    bars(document.getElementById("remediation-bars"), rem.byDue.map(function (d) {
+      return { label: "échéance " + d.dueDate.split("-").reverse().join("/"), count: d.count };
+    }), "label");
+    document.getElementById("remediation-hint").textContent =
+      "15 jours pour une application Très élevé ou un rôle Admin, 30 jours sinon. Hors délai au " + asOf + " : " + n(rem.overdue) + ".";
+    document.getElementById("remediation-block").hidden = false;
+  }
+
+  /* ---------- SoD qualifiée : niveaux, criticité ---------- */
+  if (qualified) {
+    var lvlChip = { "Critique": ["sev-high", "▲"], "Élevé": ["sev-mid", "◆"], "Modéré": ["sev-low", "●"] };
+    var lc = document.getElementById("sod-level-chips");
+    M.sod.byLevel.forEach(function (x) {
+      var c = lvlChip[x.level] || ["sev-low", "●"];
+      lc.appendChild(el("span", { class: "chip " + c[0], text: c[1] + " " + x.level + " : " + n(x.count) }));
+    });
+    bars(document.getElementById("sod-crit-bars"), M.sod.byCriticality.map(function (c) {
+      return { label: c.criticality, count: c.count, cls: critCls[c.criticality] };
+    }), "label");
+    document.getElementById("sod-hint").textContent =
+      "Échéance comptée depuis la première détection : 1 jour pour une règle Critique (sans dérogation possible), 5 jours pour Élevé. " +
+      "Les violations issues d'une règle « À valider » sont remontées sans échéance. Au " + asOf + " : " + n(k.sodOverdue) + " hors délai.";
+    document.getElementById("sod-bars-slot").appendChild(document.getElementById("sod-bars"));
+    document.getElementById("sod-qualif").hidden = false;
+  }
 
   var sevClass = { "Élevée": "sev-high", "Moyenne": "sev-mid", "Faible": "sev-low" };
   var sevIcon = { "Élevée": "▲", "Moyenne": "◆", "Faible": "●" };
@@ -157,9 +203,11 @@
       var needle = (q || "").trim().toLowerCase();
       data.forEach(function (row) {
         var cs = cells(row);
-        if (needle && cs.join(" ").toLowerCase().indexOf(needle) === -1) return;
+        // Une cellule est un texte, ou { text, cls } pour la mettre en évidence.
+        var texts = cs.map(function (c) { return c && c.text !== undefined ? c.text : c; });
+        if (needle && texts.join(" ").toLowerCase().indexOf(needle) === -1) return;
         body.appendChild(el("tr", null, cs.map(function (c) {
-          return el("td", { text: c });
+          return c && c.text !== undefined ? el("td", { text: c.text, class: c.cls || "" }) : el("td", { text: c });
         })));
       });
     }
@@ -168,8 +216,17 @@
   }
 
   document.getElementById("sod-count").textContent = n(M.sod.violations.length);
-  table("sod-table", ["Personne", "Règle", "Accès 1", "Accès 2"], M.sod.violations,
-    function (v) { return [v.person, v.rule, v.access1, v.access2]; }, "sod-filter");
+  if (qualified) {
+    table("sod-table", ["Personne", "Règle", "Niveau", "Criticité app.", "Statut", "Dérogation", "Échéance"], M.sod.violations,
+      function (v) {
+        var due = v.dueDate ? v.dueDate.split("-").reverse().join("/") : "—";
+        return [v.person, v.rule, v.level || "—", v.criticality || "—", v.status || "—", v.exception || "—",
+          v.overdue ? { text: due + " (dépassée)", cls: "overdue" } : due];
+      }, "sod-filter");
+  } else {
+    table("sod-table", ["Personne", "Règle", "Accès 1", "Accès 2"], M.sod.violations,
+      function (v) { return [v.person, v.rule, v.access1, v.access2]; }, "sod-filter");
+  }
 
   table("risk-table", ["Compte", "Signal", "Gravité", "Accès détenus", "Détail"], M.accounts.items,
     function (a) { return [a.account, a.signal, (sevIcon[a.severity] || "") + " " + a.severity, a.roles || "—", a.detail]; }, "risk-filter");
