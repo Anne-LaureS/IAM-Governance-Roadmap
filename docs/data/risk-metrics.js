@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-28 21:29",
+  "generatedAt": "2026-11-28 22:18",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -49,7 +49,32 @@ window.RISK_METRICS = {
         "count": 4,
         "frequency": "Annuelle"
       }
-    ]
+    ],
+    "review": {
+      "reviewers": 39,
+      "selfReviewAvoided": 29,
+      "byPriority": [
+        {
+          "priority": "Haute",
+          "count": 34,
+          "decided": 25
+        },
+        {
+          "priority": "Moyenne",
+          "count": 28,
+          "decided": 2
+        },
+        {
+          "priority": "Basse",
+          "count": 115,
+          "decided": 2
+        }
+      ],
+      "qualityFindings": 0,
+      "qualityByType": [],
+      "defaultRevocations": 81,
+      "escalations": 67
+    }
   },
   "remediation": {
     "byDue": [
