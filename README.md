@@ -98,6 +98,7 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Taux de rôles conformes à la convention de nommage, écarts et noms suggérés | `Naming_Convention_Report.csv` (LDAP-App-Role-Audit) |
 | Comptes à privilèges : rôle Admin sur compte nominatif, hors catalogue, de test actifs | `Privileged_Account_Review.csv` (IAM-JIT-PAM) |
 | Départs désactivés dans les 24 h suivant l'évènement RH, délai moyen et maximum | `sample-data/Leaver_Evidence.csv` (IAM-JML-Lifecycle) |
+| Applications dont la politique d'authentification Okta exige le MFA attendu par leur criticité | `mfa-par-criticite/sample-data/Okta_Mfa_Compliance.csv` (Okta-SSO-Debug-Lab) |
 | Volume de Joiners/Movers/Leavers traités, taux de succès | `JML_Run_Report.csv` (IAM-JML-Lifecycle) |
 | Nombre d'accès à privilège actifs / expirés, durée moyenne accordée | `JIT_Access_Ledger.csv` (IAM-JIT-PAM) |
 | Nombre de retraits de secrets, fréquence de rotation | `Vault_Checkout_Ledger.csv`, `LastRotated` dans `Vault.json` (IAM-JIT-PAM) |
@@ -126,6 +127,7 @@ l'échantillon du lab initial (6 lignes traitées, 6 succès).
 | Rôles conformes à la convention de nommage | non mesuré | non mesuré | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) |
 | Rôle Admin sur un compte nominatif | non mesuré | non mesuré | 15 (sur 23) | 15 (sur 23) |
 | Départs désactivés sous 24 h | non mesuré | non mesuré | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
+| Applications Okta avec le MFA exigé par leur criticité | non mesuré | non mesuré | non mesuré | 2 sur 3 (66,7 %) |
 | Candidats rôles alibi | 12 | 24 | 24 | 26 |
 | Lignes de la campagne | 32 | 166 | 166 | 177 |
 | Révocations produites | 3 | 15 | 15 | 15 |
@@ -138,6 +140,9 @@ déployer, chacun contre l'approbation) : une application `IAM-Portail` et 6 rô
 lab, avec un cumul de démonstration par archétype. Toutes ces violations sont remontées sans échéance
 tant que leur règle n'est pas validée. Aucune violation validée n'est hors délai au 28/11/2026 ; relancé
 au 20/12/2026, le même calcul en compte 13 (toutes sauf celle couverte par une dérogation active).
+Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur les 3 applications du lab
+déclarées dans Okta, CRM (Élevé) n'exige qu'un facteur, un écart volontaire pour vérifier que le
+contrôle le détecte.
 
 Répartition de la campagne du lab enrichi (166 lignes) :
 
@@ -179,8 +184,8 @@ IAM-Access-Recertification (CSV) --> scripts/Get-RiskMetrics.ps1 --> docs/data/r
   `CertificationCampaign.csv`, `Remediation_Actions.csv`, `app-criticality.json` et l'audit des rôles
   (IAM-Access-Recertification), plus, s'ils sont présents dans les dépôts voisins,
   `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` (LDAP-App-Role-Audit, `-RoleAuditPath`) et
-  `Privileged_Account_Review.csv` (IAM-JIT-PAM, `-PamPath`) et `sample-data/Leaver_Evidence.csv`
-  (IAM-JML-Lifecycle, `-JmlPath`) : tous produits par les outils du portfolio. Aucun chiffre n'est
+  `Privileged_Account_Review.csv` (IAM-JIT-PAM, `-PamPath`), `sample-data/Leaver_Evidence.csv`
+  (IAM-JML-Lifecycle, `-JmlPath`) et `Okta_Mfa_Compliance.csv` (Okta-SSO-Debug-Lab, `-OktaPath`) : tous produits par les outils du portfolio. Aucun chiffre n'est
   saisi à la main.
 - **Historique :** `docs/data/history.json` garde un instantané par libellé. Le « lab initial » a été
   relevé dans l'historique git d'IAM-Access-Recertification (commit du 15/09) ; le « lab enrichi » et

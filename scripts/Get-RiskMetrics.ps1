@@ -20,6 +20,7 @@
       LDAP-App-Role-Audit   Role_Family_Mapping.csv (familles), Naming_Convention_Report.csv (nommage)
       IAM-JIT-PAM           Privileged_Account_Review.csv (comptes à privilèges)
       IAM-JML-Lifecycle     sample-data\Leaver_Evidence.csv (délai de désactivation des départs)
+      Okta-SSO-Debug-Lab    mfa-par-criticite\sample-data\Okta_Mfa_Compliance.csv (MFA exigé par criticité)
 
     Produit docs\data\risk-metrics.js (chargé par la page) et docs\data\risk-metrics.json (même
     contenu, pour d'autres consommateurs), et met à jour docs\data\history.json : une entrée par
@@ -48,6 +49,9 @@
 .PARAMETER JmlPath
     Dossier d'IAM-JML-Lifecycle (..\..\IAM-JML-Lifecycle par défaut).
 
+.PARAMETER OktaPath
+    Dossier d'Okta-SSO-Debug-Lab (..\..\Okta-SSO-Debug-Lab par défaut).
+
 .EXAMPLE
     .\scripts\Get-RiskMetrics.ps1
 #>
@@ -60,7 +64,8 @@ param(
     [string]$OutputFolder = (Join-Path $PSScriptRoot "..\docs\data"),
     [string]$RoleAuditPath,
     [string]$PamPath,
-    [string]$JmlPath
+    [string]$JmlPath,
+    [string]$OktaPath
 )
 
 $SourcePath = (Resolve-Path $SourcePath).Path
@@ -69,6 +74,7 @@ $SourcePath = (Resolve-Path $SourcePath).Path
 if (-not $RoleAuditPath) { $RoleAuditPath = Join-Path $PSScriptRoot "..\..\LDAP-App-Role-Audit" }
 if (-not $PamPath)       { $PamPath       = Join-Path $PSScriptRoot "..\..\IAM-JIT-PAM" }
 if (-not $JmlPath)       { $JmlPath       = Join-Path $PSScriptRoot "..\..\IAM-JML-Lifecycle" }
+if (-not $OktaPath)      { $OktaPath      = Join-Path $PSScriptRoot "..\..\Okta-SSO-Debug-Lab" }
 function Read-Optional { param([string]$Path) if (Test-Path $Path) { @(Import-Csv $Path) } else { Write-Host "Source facultative absente : $Path" -ForegroundColor Yellow; $null } }
 $files = @{
     Sod        = "SoD_Violations.csv"
@@ -201,6 +207,21 @@ if ($leaverRows) {
     }
 }
 
+# --- MFA exigé selon la criticité (source facultative : Okta-SSO-Debug-Lab) ---
+$mfaRows = Read-Optional (Join-Path $OktaPath "mfa-par-criticite\sample-data\Okta_Mfa_Compliance.csv")
+$mfa = $null
+if ($mfaRows) {
+    $ok = @($mfaRows | Where-Object Status -eq 'Conforme').Count
+    $mfa = [ordered]@{
+        checked   = $mfaRows.Count
+        compliant = $ok
+        rate      = [math]::Round(100 * $ok / $mfaRows.Count, 1)
+        items     = @($mfaRows | ForEach-Object { [PSCustomObject]@{
+                        application = $_.Application; criticality = $_.Criticality; required = $_.RequiredFactors
+                        policy = $_.Policy; effective = $_.EffectiveFactors; status = $_.Status; weakRules = $_.WeakRules } })
+    }
+}
+
 # --- Campagne par criticité (colonnes AppCriticality, ReviewFrequency de New-CertificationCampaign.ps1) ---
 $campaignByCriticality = @($campaign | Where-Object AppCriticality | Group-Object AppCriticality |
     ForEach-Object { [PSCustomObject]@{ criticality = $_.Name; count = $_.Count; frequency = $_.Group[0].ReviewFrequency } } |
@@ -237,6 +258,7 @@ $metrics = [ordered]@{
         namingRate         = if ($naming) { $naming.rate } else { $null }
         privilegedNominative = if ($privileged) { $privileged.nominative } else { $null }
         leaversSlaRate       = if ($leavers) { $leavers.rate } else { $null }
+        mfaRate              = if ($mfa) { $mfa.rate } else { $null }
         alibiRoles    = $alibi.Count
         alibiEmpty    = $alibiEmpty
         alibiNearEmpty = $alibiNear
@@ -251,6 +273,7 @@ $metrics = [ordered]@{
     roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming }
     privileged  = $privileged
     leavers     = $leavers
+    mfa         = $mfa
     sod         = [ordered]@{
         byRule        = $sodByRule
         byLevel       = @($sodByLevel)
@@ -287,6 +310,7 @@ $entry = [PSCustomObject]@{
     namingRate    = if ($naming) { $naming.rate } else { $null }
     privilegedNominative = if ($privileged) { $privileged.nominative } else { $null }
     leaversSlaRate = if ($leavers) { $leavers.rate } else { $null }
+    mfaRate        = if ($mfa) { $mfa.rate } else { $null }
     alibiRoles    = $alibi.Count
     campaignLines = $campaign.Count
     revocations   = $remediation.Count
@@ -308,5 +332,6 @@ Write-Host ("  SoD : {0} ; alibi : {1} ; comptes à risque : {2} ; campagne : {3
 if ($naming) { Write-Host ("  nommage : {0} / {1} rôles conformes ({2} %)" -f $naming.compliant, $naming.total, $naming.rate) }
 if ($privileged) { Write-Host ("  privilèges : {0} comptes avec un rôle Admin, dont {1} nominatifs ; {2} / {3} comptes conformes" -f $privileged.withRoles, $privileged.nominative, $privileged.compliant, $privileged.examined) }
 if ($leavers) { Write-Host ("  départs : {0} / {1} sous {2} h ; délai moyen {3} h, maximum {4} h" -f $leavers.withinSla, $leavers.measured, $leavers.slaHours, $leavers.avgDelay, $leavers.maxDelay) }
+if ($mfa) { Write-Host ("  MFA : {0} / {1} applications Okta conformes à leur criticité ({2} %)" -f $mfa.compliant, $mfa.checked, $mfa.rate) }
 if ($criticality) { Write-Host ("  criticité : " + (($criticality | ForEach-Object { "$($_.level) $($_.count)" }) -join ', ')) }
 Write-Host ("  au {0} : SoD Critique {1}, hors délai {2}, à valider {3} ; dérogations actives {4}, expirées {5} ; révocations hors délai {6}" -f $SnapshotDate, ($sodByLevel | Where-Object level -eq 'Critique').count, $sodOverdue, $sodPending, $exceptions.active, $exceptions.expired, $remOverdue)
