@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-28 22:34",
+  "generatedAt": "2026-11-28 22:43",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -73,7 +73,9 @@ window.RISK_METRICS = {
       "qualityFindings": 0,
       "qualityByType": [],
       "defaultRevocations": 81,
-      "escalations": 67
+      "escalations": 67,
+      "microCertPending": 2,
+      "microCertLines": 2
     }
   },
   "remediation": {

@@ -188,6 +188,10 @@
       txt += "À la clôture, les lignes non traitées donneraient " + n(rv.defaultRevocations) + " révocations par défaut (Très élevé, rôle Admin ou priorité Haute) et " +
         n(rv.escalations) + " escalades.";
     }
+    if (rv.microCertLines != null) {
+      txt += " Revue au fil de l'eau : " + n(rv.microCertLines) + " accès de movers en micro-certification, dont " +
+        n(rv.microCertPending) + " à décider (échéance à 5 jours après le mouvement).";
+    }
     document.getElementById("review-hint").textContent = txt;
     document.getElementById("review-block").hidden = false;
   }
