@@ -5,15 +5,15 @@ ce qui rend une application critique, quelles combinaisons de rôles sont interd
 quoi. Chaque élément renvoie au fichier ou au script qui l'applique : le modèle n'est pas une
 intention, il est exécuté.
 
-Les exemples et les chiffres viennent du lab Active Directory du portfolio (20 applications,
-61 rôles, 92 personnes). Toutes les données sont fictives.
+Les exemples et les chiffres viennent du lab Active Directory du portfolio (21 applications,
+67 rôles, 92 personnes). Toutes les données sont fictives.
 
 ## 1. Trois niveaux
 
 | Niveau | Définition | Exemple | Stabilité |
 |---|---|---|---|
-| **Famille de rôles** | Regroupement fonctionnel transverse, indépendant d'une application | Approbation / validation | Stable : 9 familles |
-| **Rôle applicatif** | Le rôle tel qu'il existe dans une application (un groupe de l'annuaire) | `Paiements-Validateur` | Évolue avec les applications : 61 rôles |
+| **Famille de rôles** | Regroupement fonctionnel transverse, indépendant d'une application | Approbation / validation | Stable : 13 familles |
+| **Rôle applicatif** | Le rôle tel qu'il existe dans une application (un groupe de l'annuaire) | `Paiements-Validateur` | Évolue avec les applications : 67 rôles |
 | **Attribution** | Une personne détient un rôle | `dfabre` détient `Paiements-Validateur` | Change à chaque mouvement : recertifiée |
 
 Chaque rôle applicatif est rattaché à **exactement une famille**. C'est ce rattachement qui permet
@@ -28,7 +28,11 @@ Rattachement proposé par `Get-RoleFamilyMapping.ps1`, à confirmer par le propr
 |---|---|---|---|
 | Administration | Élevé | Compte d'administration dédié, revue renforcée | 20 |
 | Exécution financière | Critique | Jamais cumulée avec l'approbation ou une autre étape du même flux ; aucune dérogation | 3 |
-| Approbation / validation | Élevé | Jamais cumulée avec la création ou l'exécution qu'elle contrôle | 5 |
+| Approbation / validation | Élevé | Jamais cumulée avec la création ou l'exécution qu'elle contrôle | 7 |
+| Attribution des accès | Élevé | N'approuve jamais les demandes d'accès qu'elle exécute | 1 |
+| Création de comptes | Élevé | N'approuve jamais les accès des comptes qu'elle crée | 1 |
+| Modification de données de référence | Élevé | Ne valide jamais les opérations qui s'appuient sur les données qu'elle modifie | 1 |
+| Déploiement / mise en production | Élevé | N'approuve jamais les changements qu'elle déploie | 1 |
 | Création / saisie | Standard | Séparée de l'approbation et de l'exécution | 6 |
 | Contrôle / surveillance | Standard | Indépendante de l'administration du périmètre contrôlé | 2 |
 | Pilotage métier | Standard | Revue par le propriétaire de l'application | 2 |
@@ -58,7 +62,7 @@ La criticité fixe le rythme du contrôle :
 | Criticité | Recertification | Correction d'un écart de campagne | Lab |
 |---|---|---|---|
 | Très élevé | semestrielle | 15 jours | 6 applications |
-| Élevé | semestrielle | 30 jours (15 pour un rôle Admin) | 13 applications |
+| Élevé | semestrielle | 30 jours (15 pour un rôle Admin) | 14 applications |
 | Non sensible | annuelle | 30 jours | 1 application |
 
 ## 4. Combinaisons interdites (séparation des tâches)
@@ -69,8 +73,12 @@ côté. Référentiel : [`sod-archetypes.json`](https://github.com/Anne-LaureS/I
 | Archétype | Familles opposées | Niveau proposé |
 |---|---|---|
 | A1 Créer vs Approuver | Création / saisie — Approbation / validation | Critique |
+| A2 Attribuer un accès vs Approuver la demande | Attribution des accès — Approbation / validation | Critique |
+| A3 Modifier une donnée de référence vs Valider | Modification de données de référence — Approbation / validation | Élevé |
 | A4 Administrer vs Contrôler | Administration — Contrôle / surveillance | Élevé |
+| A5 Déployer vs Approuver le changement | Déploiement / mise en production — Approbation / validation | Élevé |
 | A6 Payer vs Approuver | Exécution financière — Approbation / validation | Critique |
+| A7 Créer des comptes vs Approuver les accès | Création de comptes — Approbation / validation | Élevé |
 | N2 Administrer vs Exécuter | Administration — Exécution financière ou Création / saisie | Élevé |
 | N3 Initier vs Clôturer un même flux | Exécution financière — Exécution financière | Élevé |
 
@@ -94,8 +102,8 @@ Un rôle s'appelle `<Préfixe application>-<Fonction>`, la fonction appartenant 
 (`Admin`, `Validateur`, `Consultation`…), et le préfixe pouvant être un code court déclaré dans un
 dictionnaire de correspondance. Un nom lisible est la condition d'une recertification qui ait un sens :
 le valideur doit comprendre ce qu'il approuve. Contrôle : `Test-RoleNamingConvention.ps1`
-([LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)) ; lab : 53 rôles conformes
-sur 61.
+([LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)) ; lab : 59 rôles conformes
+sur 67.
 
 ## 6. Comptes à privilèges
 
@@ -170,8 +178,5 @@ A : approuve ; R : réalise ; C : consulté ; I : informé.
 - Le rattachement à une famille se fait par mots-clés : il propose, le propriétaire décide.
 - Les critères métier de criticité (impact financier, réglementaire, données sensibles) sont déclarés :
   aucun outil ne peut les déduire de l'annuaire.
-- Quatre archétypes classiques n'ont pas d'exemple dans le lab (attribuer un accès vs l'approuver,
-  modifier vs valider, déployer vs approuver un changement, créer des utilisateurs vs approuver leurs
-  accès) : aucun rôle du lab n'en porte les familles.
 - L'annuaire du lab n'enregistre presque aucune date de connexion : la dormance des comptes y est peu
   mesurable.

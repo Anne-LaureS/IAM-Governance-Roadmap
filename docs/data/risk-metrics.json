@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-11-28 20:49",
+  "generatedAt": "2026-11-28 21:06",
   "scope": {
-    "applications": 20,
-    "roles": 61,
+    "applications": 21,
+    "roles": 67,
     "people": 92,
     "privilegedPeople": 23
   },
   "asOf": "2026-11-28",
   "kpis": {
-    "sodViolations": 17,
-    "sodPeople": 16,
-    "sodCritical": 9,
+    "sodViolations": 21,
+    "sodPeople": 20,
+    "sodCritical": 10,
     "sodOverdue": 0,
-    "sodPending": 3,
+    "sodPending": 7,
     "exceptionsActive": 1,
     "exceptionsExpired": 1,
     "revocationsOverdue": 0,
-    "namingRate": 86.9,
+    "namingRate": 88.1,
     "privilegedNominative": 15,
     "leaversSlaRate": 50.0,
-    "alibiRoles": 24,
+    "alibiRoles": 26,
     "alibiEmpty": 2,
-    "alibiNearEmpty": 22,
+    "alibiNearEmpty": 24,
     "riskAccounts": 7,
     "riskFindings": 8,
     "revocations": 15,
-    "campaignLines": 166,
-    "decidedPercent": 17.5
+    "campaignLines": 177,
+    "decidedPercent": 16.4
   },
   "campaign": {
     "approved": 14,
     "revoked": 15,
-    "untreated": 137,
+    "untreated": 148,
     "byCriticality": [
       {
         "criticality": "Très élevé",
@@ -40,7 +40,7 @@
       },
       {
         "criticality": "Élevé",
-        "count": 75,
+        "count": 86,
         "frequency": "Semestrielle"
       },
       {
@@ -72,8 +72,8 @@
       },
       {
         "level": "Élevé",
-        "count": 13,
-        "applications": "Achats, Comptabilite, CRM, DevOps, ERP, Helpdesk, ITSM, Juridique, RH, Risques, SecOps, SIRH, Support-N3"
+        "count": 14,
+        "applications": "Achats, Comptabilite, CRM, DevOps, ERP, Helpdesk, IAM-Portail, ITSM, Juridique, RH, Risques, SecOps, SIRH, Support-N3"
       },
       {
         "level": "Non sensible",
@@ -98,14 +98,14 @@
         "count": 11
       },
       {
+        "family": "Approbation / validation",
+        "privilegeLevel": "Élevé",
+        "count": 7
+      },
+      {
         "family": "Création / saisie",
         "privilegeLevel": "Standard",
         "count": 6
-      },
-      {
-        "family": "Approbation / validation",
-        "privilegeLevel": "Élevé",
-        "count": 5
       },
       {
         "family": "Exécution financière",
@@ -123,15 +123,35 @@
         "count": 2
       },
       {
+        "family": "Attribution des accès",
+        "privilegeLevel": "Élevé",
+        "count": 1
+      },
+      {
+        "family": "Création de comptes",
+        "privilegeLevel": "Élevé",
+        "count": 1
+      },
+      {
+        "family": "Déploiement / mise en production",
+        "privilegeLevel": "Élevé",
+        "count": 1
+      },
+      {
+        "family": "Modification de données de référence",
+        "privilegeLevel": "Élevé",
+        "count": 1
+      },
+      {
         "family": "Test / technique",
         "privilegeLevel": "À qualifier",
         "count": 1
       }
     ],
     "naming": {
-      "total": 61,
-      "compliant": 53,
-      "rate": 86.9,
+      "total": 67,
+      "compliant": 59,
+      "rate": 88.1,
       "issues": [
         {
           "application": "Credit",
@@ -357,35 +377,7 @@
         "count": 1
       },
       {
-        "rule": "Admin cross-métier — CRM + SIRH",
-        "count": 1
-      },
-      {
-        "rule": "Approbateur Comptabilité + Initiateur Paiements",
-        "count": 1
-      },
-      {
-        "rule": "Comptabilité — Admin Comptabilite + accès ERP",
-        "count": 1
-      },
-      {
-        "rule": "Crédit — Analyste + Décisionnaire",
-        "count": 1
-      },
-      {
-        "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
-        "count": 1
-      },
-      {
-        "rule": "ERP — Admin ERP + accès Comptabilite",
-        "count": 1
-      },
-      {
-        "rule": "IT — Admin IT + Admin Sécurité",
-        "count": 1
-      },
-      {
-        "rule": "KYC — Analyste + Validateur",
+        "rule": "Risques — Admin + Analyste",
         "count": 1
       },
       {
@@ -393,7 +385,51 @@
         "count": 1
       },
       {
-        "rule": "Risques — Admin + Analyste",
+        "rule": "KYC — Analyste + Validateur",
+        "count": 1
+      },
+      {
+        "rule": "ITSM — Déploiement + Approbateur des changements",
+        "count": 1
+      },
+      {
+        "rule": "IT — Admin IT + Admin Sécurité",
+        "count": 1
+      },
+      {
+        "rule": "IAM — Provisioning + Approbateur des accès",
+        "count": 1
+      },
+      {
+        "rule": "IAM — Création de comptes + Approbateur des accès",
+        "count": 1
+      },
+      {
+        "rule": "ERP — Modification des tiers + Approbateur",
+        "count": 1
+      },
+      {
+        "rule": "ERP — Admin ERP + accès Comptabilite",
+        "count": 1
+      },
+      {
+        "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
+        "count": 1
+      },
+      {
+        "rule": "Crédit — Analyste + Décisionnaire",
+        "count": 1
+      },
+      {
+        "rule": "Comptabilité — Admin Comptabilite + accès ERP",
+        "count": 1
+      },
+      {
+        "rule": "Approbateur Comptabilité + Initiateur Paiements",
+        "count": 1
+      },
+      {
+        "rule": "Admin cross-métier — CRM + SIRH",
         "count": 1
       },
       {
@@ -408,11 +444,11 @@
     "byLevel": [
       {
         "level": "Critique",
-        "count": 9
+        "count": 10
       },
       {
         "level": "Élevé",
-        "count": 8
+        "count": 11
       },
       {
         "level": "Modéré",
@@ -426,7 +462,7 @@
       },
       {
         "criticality": "Élevé",
-        "count": 7
+        "count": 11
       },
       {
         "criticality": "Non sensible",
@@ -548,6 +584,18 @@
         "overdue": false
       },
       {
+        "person": "Lucie Gaillard",
+        "rule": "IAM — Provisioning + Approbateur des accès",
+        "access1": "IAM-Portail:IAM-Provisioning",
+        "access2": "IAM-Portail:IAM-ApprobateurAcces",
+        "level": "Critique",
+        "status": "À valider",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "",
+        "overdue": false
+      },
+      {
         "person": "Enzo Riou",
         "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
         "access1": "DevOps:Dev-Admin",
@@ -564,6 +612,18 @@
         "rule": "Risques — Admin + Analyste",
         "access1": "Risques:Risques-Admin",
         "access2": "Risques:Risques-Analyste",
+        "level": "Élevé",
+        "status": "À valider",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "",
+        "overdue": false
+      },
+      {
+        "person": "Gaspard Fleury",
+        "rule": "ERP — Modification des tiers + Approbateur",
+        "access1": "ERP:ERP-ModificationTiers",
+        "access2": "ERP:ERP-Approbateur",
         "level": "Élevé",
         "status": "À valider",
         "criticality": "Élevé",
@@ -620,6 +680,18 @@
         "overdue": false
       },
       {
+        "person": "Mehdi Kaci",
+        "rule": "ITSM — Déploiement + Approbateur des changements",
+        "access1": "ITSM:ITSM-Deploiement",
+        "access2": "ITSM:ITSM-ApprobateurChangement",
+        "level": "Élevé",
+        "status": "À valider",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "",
+        "overdue": false
+      },
+      {
         "person": "Nicolas Aubert",
         "rule": "IT — Admin IT + Admin Sécurité",
         "access1": "ITSM:IT-Admin",
@@ -641,6 +713,18 @@
         "criticality": "Élevé",
         "exception": "Aucune",
         "dueDate": "2026-12-03",
+        "overdue": false
+      },
+      {
+        "person": "Zoe Petit",
+        "rule": "IAM — Création de comptes + Approbateur des accès",
+        "access1": "IAM-Portail:IAM-CreationComptes",
+        "access2": "IAM-Portail:IAM-ApprobateurAcces",
+        "level": "Élevé",
+        "status": "À valider",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "",
         "overdue": false
       }
     ]
@@ -708,6 +792,12 @@
     },
     {
       "application": "ERP",
+      "role": "ERP-ModificationTiers",
+      "members": 1,
+      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+    },
+    {
+      "application": "ERP",
       "role": "ERP-Support",
       "members": 1,
       "signal": "Quasi-vide — 1 membre(s), à vérifier"
@@ -715,6 +805,12 @@
     {
       "application": "Helpdesk",
       "role": "Helpdesk-Admin",
+      "members": 1,
+      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+    },
+    {
+      "application": "IAM-Portail",
+      "role": "IAM-CreationComptes",
       "members": 1,
       "signal": "Quasi-vide — 1 membre(s), à vérifier"
     },
@@ -930,6 +1026,23 @@
       "leaversSlaRate": 50.0,
       "alibiRoles": 24,
       "campaignLines": 166,
+      "revocations": 15,
+      "riskAccounts": 7
+    },
+    {
+      "label": "Archétypes complets",
+      "date": "2026-11-28",
+      "source": "calculé par Get-RiskMetrics.ps1",
+      "applications": 21,
+      "people": 92,
+      "sodViolations": 21,
+      "sodCritical": 10,
+      "sodOverdue": 0,
+      "namingRate": 88.1,
+      "privilegedNominative": 15,
+      "leaversSlaRate": 50.0,
+      "alibiRoles": 26,
+      "campaignLines": 177,
       "revocations": 15,
       "riskAccounts": 7
     }
