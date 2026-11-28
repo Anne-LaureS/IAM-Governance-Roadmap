@@ -34,17 +34,18 @@ reste s'appuie.
 mindmap
   root((Programme IAM))
     Cadrage
-      "IAM-Governance-Roadmap<br/>synthèse et KPI"
+      "IAM-Governance-Roadmap<br/>modèle de rôles, KPI,<br/>dashboard Access Risk"
     Visibilité
-      "LDAP-App-Role-Audit<br/>audit rôles / annuaire"
+      "LDAP-App-Role-Audit<br/>audit des rôles, familles,<br/>convention de nommage"
     Gouvernance
-      "IAM-Access-Recertification<br/>recertification + IGA midPoint"
+      "IAM-Access-Recertification<br/>SoD, recertification,<br/>révocations vérifiées"
+      "midPoint, outil IGA<br/>SoD native, certification,<br/>révocation appliquée dans l'AD"
     Automatisation
-      "IAM-JML-Lifecycle<br/>joiner / mover / leaver"
+      "IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers"
     PAM
-      "IAM-JIT-PAM<br/>accès privilégiés juste-à-temps"
+      "IAM-JIT-PAM<br/>accès juste-à-temps,<br/>revue des comptes à privilèges"
     Authentification
-      "Okta-SSO-Debug-Lab<br/>SSO / MFA Okta"
+      "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité"
       "AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP"
       "Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s"
 ```
