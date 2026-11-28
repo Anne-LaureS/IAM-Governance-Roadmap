@@ -80,6 +80,37 @@
     </details>
   </section>
 
+  <div class="grid-2" id="role-model" hidden>
+    <section class="card" aria-labelledby="h-crit">
+      <h2 id="h-crit">Criticité des applications</h2>
+      <p class="hint">Déduite de critères : impact financier ou réglementaire (Très élevé) ; données sensibles, rôles d'administration ou règle SoD validée (Élevé). Elle fixe la fréquence de revue et les délais.</p>
+      <div id="crit-bars" class="bars"></div>
+      <ul class="app-lists" id="crit-apps"></ul>
+    </section>
+    <section class="card" aria-labelledby="h-families">
+      <h2 id="h-families">Familles de rôles</h2>
+      <p class="hint">Chaque rôle applicatif est rattaché à une famille ; les règles de séparation des tâches opposent des familles. Couleur : niveau de privilège.</p>
+      <div id="family-bars" class="bars"></div>
+    </section>
+  </div>
+
+  <div class="grid-2" id="catalog" hidden>
+    <section class="card" aria-labelledby="h-naming">
+      <h2 id="h-naming">Convention de nommage des rôles</h2>
+      <p class="hint" id="naming-hint"></p>
+      <div class="table-wrap"><table id="naming-table"></table></div>
+    </section>
+    <section class="card" aria-labelledby="h-priv">
+      <h2 id="h-priv">Comptes à privilèges</h2>
+      <p class="hint" id="priv-hint"></p>
+      <div id="priv-bars" class="bars"></div>
+      <details>
+        <summary>Voir les <span id="priv-count"></span> comptes à traiter</summary>
+        <div class="table-wrap"><table id="priv-table"></table></div>
+      </details>
+    </section>
+  </div>
+
   <section class="card" aria-labelledby="h-risk">
     <h2 id="h-risk">Détail des comptes à risque</h2>
     <label class="filter">Filtrer <input type="search" id="risk-filter" placeholder="compte, signal ou gravité"></label>

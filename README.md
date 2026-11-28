@@ -11,6 +11,8 @@ technique réellement construit et testé pour la livrer (pas une maquette théo
 
 📈 **[Voir le dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/)** — indicateurs calculés automatiquement depuis les sorties des outils du portfolio.
 
+🧩 **[Modèle de rôles](MODELE-DE-ROLES.md)** — familles de rôles, criticité des applications, combinaisons interdites, cycles de vie et RACI : le modèle commun à tous les outils, avec le fichier ou le script qui applique chaque élément.
+
 ## 📋 Résumé exécutif
 
 Sans gouvernance IAM structurée, une organisation accumule des accès non maîtrisés : personne
@@ -65,7 +67,7 @@ de l'audit d'accès.
 
 ## 👥 Gouvernance du programme
 
-**RACI simplifié :**
+**RACI simplifié** (le RACI détaillé, activité par activité, est dans le [modèle de rôles](MODELE-DE-ROLES.md#8-raci)) **:**
 
 | Rôle | Responsabilité |
 |---|---|
@@ -91,6 +93,10 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Nombre de rôles "alibi" identifiés / nettoyés | `Alibi_Roles_Candidates.csv` (IAM-Access-Recertification) |
 | Taux de complétion d'une campagne de recertification | Lignes traitées (Approve/Revoke) ÷ total, dans le résumé de `Complete-CertificationCampaign.ps1` |
 | Volume d'accès révoqués par campagne | `Remediation_Actions.csv` (IAM-Access-Recertification) |
+| Criticité des applications (Très élevé, Élevé, Non sensible), déduite de critères | `app-criticality.json` (IAM-Access-Recertification) |
+| Rôles par famille et par niveau de privilège | `Role_Family_Mapping.csv` (LDAP-App-Role-Audit) |
+| Taux de rôles conformes à la convention de nommage, écarts et noms suggérés | `Naming_Convention_Report.csv` (LDAP-App-Role-Audit) |
+| Comptes à privilèges : rôle Admin sur compte nominatif, hors catalogue, de test actifs | `Privileged_Account_Review.csv` (IAM-JIT-PAM) |
 | Volume de Joiners/Movers/Leavers traités, taux de succès | `JML_Run_Report.csv` (IAM-JML-Lifecycle) |
 | Nombre d'accès à privilège actifs / expirés, durée moyenne accordée | `JIT_Access_Ledger.csv` (IAM-JIT-PAM) |
 | Nombre de retraits de secrets, fréquence de rotation | `Vault_Checkout_Ledger.csv`, `LastRotated` dans `Vault.json` (IAM-JIT-PAM) |
@@ -116,6 +122,8 @@ du lab initial (6 lignes traitées, 6 succès).
 | Violations SoD | 3 | 14 | 17 |
 | dont Critique | non mesuré | non mesuré | 9 |
 | SoD hors délai (au 28/11/2026) | non mesuré | non mesuré | 0 |
+| Rôles conformes à la convention de nommage | non mesuré | non mesuré | 86,9 % (53 sur 61) |
+| Rôle Admin sur un compte nominatif | non mesuré | non mesuré | 15 (sur 23 comptes avec un rôle Admin) |
 | Candidats rôles alibi | 12 | 24 | 24 |
 | Lignes de la campagne | 32 | 166 | 166 |
 | Révocations produites | 3 | 15 | 15 |
@@ -163,8 +171,11 @@ IAM-Access-Recertification (CSV) --> scripts/Get-RiskMetrics.ps1 --> docs/data/r
 ```
 
 - **Sources :** `SoD_Violations.csv`, `Alibi_Roles_Candidates.csv`, `Dormant_Accounts.csv`,
-  `CertificationCampaign.csv`, `Remediation_Actions.csv` et l'audit des rôles : tous produits par les
-  outils du portfolio. Aucun chiffre n'est saisi à la main.
+  `CertificationCampaign.csv`, `Remediation_Actions.csv`, `app-criticality.json` et l'audit des rôles
+  (IAM-Access-Recertification), plus, s'ils sont présents dans les dépôts voisins,
+  `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` (LDAP-App-Role-Audit, `-RoleAuditPath`) et
+  `Privileged_Account_Review.csv` (IAM-JIT-PAM, `-PamPath`) : tous produits par les outils du
+  portfolio. Aucun chiffre n'est saisi à la main.
 - **Historique :** `docs/data/history.json` garde un instantané par libellé. Le « lab initial » a été
   relevé dans l'historique git d'IAM-Access-Recertification (commit du 15/09) ; le « lab enrichi » et
   « SoD qualifiée » sont calculés par le script. Ce n'est pas encore une tendance dans le temps, mais
@@ -179,7 +190,9 @@ IAM-Access-Recertification (CSV) --> scripts/Get-RiskMetrics.ps1 --> docs/data/r
 **Ce que ce dashboard ne couvre pas, volontairement :** les indicateurs de couverture du programme
 (applications avec SSO ou provisioning, propriétaires d'application identifiés) et le suivi de
 l'exécution JML (temps moyen, matériel non restitué) ne sont produits par aucun outil du portfolio ;
-les afficher reviendrait à les inventer. La régénération automatique par GitHub Actions n'est pas encore
+les afficher reviendrait à les inventer. Le délai de traitement des départs est mesuré par
+`Disable-Leaver.ps1`, mais son registre (`Leaver_Evidence.csv`) n'est pas publié : il n'alimente donc
+pas le dashboard public. La régénération automatique par GitHub Actions n'est pas encore
 en place : le calcul se lance à la main avec la commande ci-dessus.
 
 ## ⚠️ Risques & dépendances
