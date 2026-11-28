@@ -53,6 +53,8 @@
       sub: n(M.roleModel.naming.compliant) + " sur " + n(M.roleModel.naming.total) + " ; " + n(M.roleModel.naming.issues.length) + " écarts" } : null,
     (M.leavers && M.leavers.measured) ? { label: "Départs traités sous 24 h", value: n(M.leavers.withinSla) + " / " + n(M.leavers.measured),
       sub: "délai moyen " + n(M.leavers.avgDelay) + " h, maximum " + n(M.leavers.maxDelay) + " h" } : null,
+    (M.mfa && M.mfa.checked) ? { label: "MFA conforme à la criticité", value: n(M.mfa.compliant) + " / " + n(M.mfa.checked),
+      sub: "applications Okta ; 2 facteurs exigés si Très élevé ou Élevé" } : null,
     M.privileged ? { label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
       sub: "sur " + n(M.privileged.withRoles) + " comptes avec un rôle Admin ; " + n(M.privileged.dedicated) + " comptes dédiés" } : null,
     { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) }
@@ -79,6 +81,7 @@
     ["Rôles conformes au nommage (%)", "namingRate"],
     ["Rôle Admin sur compte nominatif", "privilegedNominative"],
     ["Départs traités sous 24 h (%)", "leaversSlaRate"],
+    ["Applications Okta avec MFA conforme (%)", "mfaRate"],
     ["Candidats rôles alibi", "alibiRoles"],
     ["Lignes de la campagne", "campaignLines"],
     ["Révocations produites", "revocations"],
@@ -205,6 +208,17 @@
         li.appendChild(document.createTextNode(c.applications));
         ul.appendChild(li);
       });
+    }
+    var mf = M.mfa;
+    if (mf && mf.items && mf.items.length) {
+      document.getElementById("mfa-hint").textContent =
+        "Politique d'authentification Okta lue par l'API : " + n(mf.compliant) + " application(s) conforme(s) sur " + n(mf.checked) + ".";
+      table("mfa-table", ["Application", "Criticité", "Exigé", "Obtenu", "Statut"], mf.items,
+        function (i) {
+          return [i.application, i.criticality, i.required || "—", i.effective,
+            i.status === "Non conforme" ? { text: "non conforme", cls: "overdue" } : i.status.toLowerCase()];
+        });
+      document.getElementById("mfa-block").hidden = false;
     }
     var privCls = { "Critique": "lvl-high", "Élevé": "lvl-mid", "Faible": "lvl-low", "À qualifier": "lvl-low" };
     bars(document.getElementById("family-bars"), (rm.families || []).map(function (f) {
