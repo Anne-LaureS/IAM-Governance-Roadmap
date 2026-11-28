@@ -92,6 +92,7 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Comptes dormants, orphelins, leavers encore actifs, désactivés avec accès | `Dormant_Accounts.csv` (IAM-Access-Recertification) |
 | Nombre de rôles "alibi" identifiés / nettoyés | `Alibi_Roles_Candidates.csv` (IAM-Access-Recertification) |
 | Taux de complétion d'une campagne de recertification | Lignes traitées (Approve/Revoke) ÷ total, dans le résumé de `Complete-CertificationCampaign.ps1` |
+| Qualité de la revue : lignes de priorité Haute décidées, auto-revues évitées, constats (auto-revue, cumul SoD maintenu, approbation systématique…), révocations par défaut et escalades prévues à la clôture | `CertificationCampaign.csv` (colonnes `Priority`, `ReviewerRole`), `Review_Quality.csv`, `Untreated_Actions.csv` (IAM-Access-Recertification) |
 | Volume d'accès révoqués par campagne | `Remediation_Actions.csv` (IAM-Access-Recertification) |
 | Criticité des applications (Très élevé, Élevé, Non sensible), déduite de critères | `app-criticality.json` (IAM-Access-Recertification) |
 | Rôles par famille et par niveau de privilège | `Role_Family_Mapping.csv` (LDAP-App-Role-Audit) |
@@ -183,7 +184,8 @@ IAM-Access-Recertification (CSV)
 ```
 
 - **Sources :** `SoD_Violations.csv`, `Alibi_Roles_Candidates.csv`, `Dormant_Accounts.csv`,
-  `CertificationCampaign.csv`, `Remediation_Actions.csv`, `app-criticality.json` et l'audit des rôles
+  `CertificationCampaign.csv`, `Remediation_Actions.csv`, `Review_Quality.csv`, `Untreated_Actions.csv`,
+  `app-criticality.json` et l'audit des rôles
   (IAM-Access-Recertification), plus, s'ils sont présents dans les dépôts voisins,
   `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` (LDAP-App-Role-Audit, `-RoleAuditPath`) et
   `Privileged_Account_Review.csv` (IAM-JIT-PAM, `-PamPath`), `sample-data/Leaver_Evidence.csv`

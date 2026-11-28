@@ -57,7 +57,11 @@
       sub: "applications Okta ; 2 facteurs exigés si Très élevé ou Élevé" } : null,
     M.privileged ? { label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
       sub: "sur " + n(M.privileged.withRoles) + " comptes avec un rôle Admin ; " + n(M.privileged.dedicated) + " comptes dédiés" } : null,
-    { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) }
+    { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) +
+      (function () {
+        var hp = M.campaign.review && (M.campaign.review.byPriority || []).filter(function (p) { return p.priority === "Haute"; })[0];
+        return hp ? " ; priorité Haute : " + n(hp.decided) + " sur " + n(hp.count) : "";
+      })() }
   ];
   var kpis = document.getElementById("kpis");
   kpiDefs.forEach(function (d) {
@@ -167,6 +171,24 @@
       return { label: c.criticality + " — revue " + (c.frequency || "").toLowerCase(), count: c.count, cls: critCls[c.criticality] };
     }), "label");
     document.getElementById("campaign-crit-block").hidden = false;
+  }
+  var rv = M.campaign.review;
+  if (rv && rv.byPriority && rv.byPriority.length) {
+    var prioCls = { "Haute": "lvl-high", "Moyenne": "lvl-mid", "Basse": "lvl-low" };
+    bars(document.getElementById("review-bars"), rv.byPriority.map(function (p) {
+      return { label: p.priority + " — " + n(p.decided) + " décidée(s)", count: p.count, cls: prioCls[p.priority] };
+    }), "label");
+    var txt = n(rv.reviewers) + " reviewers ; " + n(rv.selfReviewAvoided) + " lignes confiées au suppléant pour éviter une auto-revue. ";
+    if (rv.qualityFindings != null) {
+      txt += "Qualité de la revue : " + (rv.qualityFindings ? n(rv.qualityFindings) + " constat(s) (" +
+        rv.qualityByType.map(function (q) { return q.finding.toLowerCase() + " " + n(q.count); }).join(", ") + "). " : "aucun constat. ");
+    }
+    if (rv.defaultRevocations != null) {
+      txt += "À la clôture, les lignes non traitées donneraient " + n(rv.defaultRevocations) + " révocations par défaut (Très élevé, rôle Admin ou priorité Haute) et " +
+        n(rv.escalations) + " escalades.";
+    }
+    document.getElementById("review-hint").textContent = txt;
+    document.getElementById("review-block").hidden = false;
   }
   var rem = M.remediation;
   if (rem && rem.byDue && rem.byDue.length) {

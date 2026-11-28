@@ -10,7 +10,8 @@
                                   de l'application, dérogation et échéance si présents)
       Alibi_Roles_Candidates.csv  rôles vides ou quasi-vides
       Dormant_Accounts.csv        comptes dormants, orphelins, leavers actifs, désactivés avec accès
-      CertificationCampaign.csv   campagne de recertification (colonne Decision)
+      CertificationCampaign.csv   campagne de recertification (colonne Decision ; Priority, ReviewerRole si présentes)
+      Review_Quality.csv, Untreated_Actions.csv   qualité de la revue, règle de clôture (facultatifs)
       Remediation_Actions.csv     accès à révoquer
       sample-data\LDAP_Applications_Roles_Audit.csv   audit des rôles (périmètre : applications,
                                                      personnes, comptes à privilège)
@@ -58,16 +59,20 @@
 
 [CmdletBinding()]
 param(
-    [string]$SourcePath = (Join-Path $PSScriptRoot "..\..\IAM-Access-Recertification"),
+    [string]$SourcePath,
     [string]$SnapshotLabel = "Lab enrichi",
     [string]$SnapshotDate = (Get-Date -Format "yyyy-MM-dd"),
-    [string]$OutputFolder = (Join-Path $PSScriptRoot "..\docs\data"),
+    [string]$OutputFolder,
     [string]$RoleAuditPath,
     [string]$PamPath,
     [string]$JmlPath,
     [string]$OktaPath
 )
 
+# Valeurs par défaut calculées ici : sous Windows PowerShell 5.1, $PSScriptRoot est vide dans le
+# bloc param.
+if (-not $SourcePath)   { $SourcePath   = Join-Path $PSScriptRoot "..\..\IAM-Access-Recertification" }
+if (-not $OutputFolder) { $OutputFolder = Join-Path $PSScriptRoot "..\docs\data" }
 $SourcePath = (Resolve-Path $SourcePath).Path
 # Sources complémentaires, facultatives (dépôts voisins) : calculées ici, $PSScriptRoot pouvant
 # être vide dans le bloc param sous Windows PowerShell 5.1.
@@ -240,6 +245,22 @@ $riskAccounts = @($dormant | Select-Object -ExpandProperty SamAccountName -Uniqu
 $approve = @($campaign | Where-Object { $_.Decision.Trim().ToLower() -eq 'approve' }).Count
 $revoke = @($campaign | Where-Object { $_.Decision.Trim().ToLower() -eq 'revoke' }).Count
 $untreated = $campaign.Count - $approve - $revoke
+# Revue : priorités, reviewers, qualité, règle de clôture (colonnes et fichiers facultatifs)
+$byPriority = @(foreach ($p in 'Haute', 'Moyenne', 'Basse') {
+    $g = @($campaign | Where-Object Priority -eq $p)
+    if ($g.Count) { [PSCustomObject]@{ priority = $p; count = $g.Count; decided = @($g | Where-Object { $_.Decision.Trim() }).Count } }
+})
+$qualityRows = Read-Optional (Join-Path $SourcePath "Review_Quality.csv")
+$untreatedRows = Read-Optional (Join-Path $SourcePath "Untreated_Actions.csv")
+$review = [ordered]@{
+    reviewers         = @($campaign | Where-Object Reviewer | Select-Object -ExpandProperty Reviewer -Unique).Count
+    selfReviewAvoided = @($campaign | Where-Object { $_.ReviewerRole -like '*auto-revue*' }).Count
+    byPriority        = $byPriority
+    qualityFindings   = if (Test-Path (Join-Path $SourcePath "Review_Quality.csv")) { @($qualityRows | Where-Object { $_ }).Count } else { $null }   # fichier vide = 0 constat
+    qualityByType     = @($qualityRows | Where-Object { $_ } | Group-Object Finding | ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
+    defaultRevocations = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Révocation par défaut').Count } else { $null }
+    escalations        = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Escalade').Count } else { $null }
+}
 $decidedPct = if ($campaign.Count -gt 0) { [math]::Round(100 * ($approve + $revoke) / $campaign.Count, 1) } else { 0 }
 
 $metrics = [ordered]@{
@@ -268,7 +289,7 @@ $metrics = [ordered]@{
         campaignLines = $campaign.Count
         decidedPercent = $decidedPct
     }
-    campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality }
+    campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality; review = $review }
     remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue }
     roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming }
     privileged  = $privileged
@@ -297,7 +318,8 @@ $metrics = [ordered]@{
 New-Item -ItemType Directory -Path $OutputFolder -Force | Out-Null
 $historyPath = Join-Path $OutputFolder "history.json"
 $history = @()
-if (Test-Path $historyPath) { $history = @(Get-Content $historyPath -Raw -Encoding UTF8 | ConvertFrom-Json) }
+# ForEach-Object énumère le tableau : Windows PowerShell 5.1 le renvoie comme un seul objet.
+if (Test-Path $historyPath) { $history = @(Get-Content $historyPath -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ }) }
 $entry = [PSCustomObject]@{
     label         = $SnapshotLabel
     date          = $SnapshotDate
@@ -317,7 +339,9 @@ $entry = [PSCustomObject]@{
     riskAccounts  = $riskAccounts
 }
 $history = @($history | Where-Object { $_.label -ne $SnapshotLabel }) + $entry
-$history = @($history | Sort-Object date)
+# Tri par date, puis dans l'ordre d'origine : le tri de Windows PowerShell 5.1 n'est pas stable.
+$position = @{}; for ($i = 0; $i -lt $history.Count; $i++) { $position[$history[$i].label] = $i }
+$history = @($history | Sort-Object date, @{ Expression = { $position[$_.label] } })
 $metrics["history"] = $history
 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
