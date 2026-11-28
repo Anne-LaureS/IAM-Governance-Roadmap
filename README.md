@@ -144,18 +144,18 @@ Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur
 déclarées dans Okta, CRM (Élevé) n'exige qu'un facteur, un écart volontaire pour vérifier que le
 contrôle le détecte.
 
-Répartition de la campagne du lab enrichi (166 lignes) :
+Répartition de la campagne de l'instantané « Archétypes complets » (177 lignes) :
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#2da44e","pie2":"#e5534b","pie3":"#adb5bd","pieTitleTextColor":"#6e7781","pieSectionTextColor":"#1f2328","pieLegendTextColor":"#6e7781","pieStrokeColor":"#ffffff","pieOuterStrokeColor":"#ffffff","pieStrokeWidth":"2px","pieOpacity":"1"}}}%%
 pie title Décisions de la campagne de recertification
     "Approuvé (14)" : 14
     "Révoqué (15)" : 15
-    "Non traité (137)" : 137
+    "Non traité (148)" : 148
 ```
 
 Seules les lignes liées aux violations SoD (et un mover mal traité) ont été décidées, à titre
-d'exemple : 137 lignes sur 166 restent à revoir par les propriétaires d'accès. Détail des
+d'exemple : 148 lignes sur 177 restent à revoir par les propriétaires d'accès. Détail des
 anomalies attendues et de l'outil qui doit chacune les trouver :
 [`Lab_ANOMALIES.md`](https://github.com/Anne-LaureS/IAM-JML-Lifecycle/blob/main/sample-data/Lab_ANOMALIES.md).
 
@@ -172,7 +172,9 @@ sombre et une version tableau de chaque graphique.
 **Chaîne de production, sans saisie manuelle :**
 
 ```
-IAM-Access-Recertification (CSV) --> scripts/Get-RiskMetrics.ps1 --> docs/data/risk-metrics.js --> docs/index.html
+IAM-Access-Recertification (CSV)
++ LDAP-App-Role-Audit, IAM-JIT-PAM, IAM-JML-Lifecycle, Okta-SSO-Debug-Lab (facultatifs)
+    --> scripts/Get-RiskMetrics.ps1 --> docs/data/risk-metrics.js --> docs/index.html
 ```
 
 ```powershell
@@ -188,8 +190,8 @@ IAM-Access-Recertification (CSV) --> scripts/Get-RiskMetrics.ps1 --> docs/data/r
   (IAM-JML-Lifecycle, `-JmlPath`) et `Okta_Mfa_Compliance.csv` (Okta-SSO-Debug-Lab, `-OktaPath`) : tous produits par les outils du portfolio. Aucun chiffre n'est
   saisi à la main.
 - **Historique :** `docs/data/history.json` garde un instantané par libellé. Le « lab initial » a été
-  relevé dans l'historique git d'IAM-Access-Recertification (commit du 15/09) ; le « lab enrichi » et
-  « SoD qualifiée » sont calculés par le script. Ce n'est pas encore une tendance dans le temps, mais
+  relevé dans l'historique git d'IAM-Access-Recertification (commit du 15/09) ; le « lab enrichi »,
+  « SoD qualifiée » et « Archétypes complets » sont calculés par le script. Ce n'est pas encore une tendance dans le temps, mais
   les instantanés suivants s'ajouteront à la même table.
 - **Échéances :** la date de l'instantané (`-SnapshotDate`) sert de date de référence. Une violation SoD
   validée ou une révocation dont l'échéance est antérieure est comptée « hors délai ». Les colonnes de
