@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28 19:36",
+  "generatedAt": "2026-11-28 20:41",
   "scope": {
     "applications": 20,
     "roles": 61,
@@ -16,6 +16,8 @@
     "exceptionsActive": 1,
     "exceptionsExpired": 1,
     "revocationsOverdue": 0,
+    "namingRate": 86.9,
+    "privilegedNominative": 15,
     "alibiRoles": 24,
     "alibiEmpty": 2,
     "alibiNearEmpty": 22,
@@ -37,12 +39,12 @@
       },
       {
         "criticality": "Élevé",
-        "count": 71,
+        "count": 75,
         "frequency": "Semestrielle"
       },
       {
         "criticality": "Non sensible",
-        "count": 8,
+        "count": 4,
         "frequency": "Annuelle"
       }
     ]
@@ -59,6 +61,258 @@
       }
     ],
     "overdue": 0
+  },
+  "roleModel": {
+    "criticality": [
+      {
+        "level": "Très élevé",
+        "count": 6,
+        "applications": "CoreBanking, Credit, KYC-LCBFT, Monetique, Paiements-SEPA, Tresorerie-Marches"
+      },
+      {
+        "level": "Élevé",
+        "count": 13,
+        "applications": "Achats, Comptabilite, CRM, DevOps, ERP, Helpdesk, ITSM, Juridique, RH, Risques, SecOps, SIRH, Support-N3"
+      },
+      {
+        "level": "Non sensible",
+        "count": 1,
+        "applications": "Marketing"
+      }
+    ],
+    "families": [
+      {
+        "family": "Administration",
+        "privilegeLevel": "Élevé",
+        "count": 20
+      },
+      {
+        "family": "Consultation",
+        "privilegeLevel": "Faible",
+        "count": 11
+      },
+      {
+        "family": "Usage courant",
+        "privilegeLevel": "Faible",
+        "count": 11
+      },
+      {
+        "family": "Création / saisie",
+        "privilegeLevel": "Standard",
+        "count": 6
+      },
+      {
+        "family": "Approbation / validation",
+        "privilegeLevel": "Élevé",
+        "count": 5
+      },
+      {
+        "family": "Exécution financière",
+        "privilegeLevel": "Critique",
+        "count": 3
+      },
+      {
+        "family": "Contrôle / surveillance",
+        "privilegeLevel": "Standard",
+        "count": 2
+      },
+      {
+        "family": "Pilotage métier",
+        "privilegeLevel": "Standard",
+        "count": 2
+      },
+      {
+        "family": "Test / technique",
+        "privilegeLevel": "À qualifier",
+        "count": 1
+      }
+    ],
+    "naming": {
+      "total": 61,
+      "compliant": 53,
+      "rate": 86.9,
+      "issues": [
+        {
+          "application": "Credit",
+          "role": "Credit-Legacy-Admin",
+          "issues": "Rôle historique (Legacy) : à retirer ou à renommer",
+          "suggestion": "Fusionner dans Credit-Admin (existe déjà)"
+        },
+        {
+          "application": "DevOps",
+          "role": "Dev-Admin",
+          "issues": "Préfixe : attendu « DevOps-… »",
+          "suggestion": "DevOps-Admin"
+        },
+        {
+          "application": "DevOps",
+          "role": "Dev-Standard",
+          "issues": "Préfixe : attendu « DevOps-… »",
+          "suggestion": "DevOps-Standard"
+        },
+        {
+          "application": "ITSM",
+          "role": "IT-Admin",
+          "issues": "Préfixe : attendu « ITSM-… »",
+          "suggestion": "ITSM-Admin"
+        },
+        {
+          "application": "ITSM",
+          "role": "IT-Standard",
+          "issues": "Préfixe : attendu « ITSM-… »",
+          "suggestion": "ITSM-Standard"
+        },
+        {
+          "application": "Juridique",
+          "role": "PAM-Privileged-Test",
+          "issues": "Préfixe : attendu « Juridique-… » ; Rôle de test : à supprimer en production ; Description métier absente",
+          "suggestion": ""
+        },
+        {
+          "application": "Monetique",
+          "role": "Monetique-Legacy-Operateur",
+          "issues": "Rôle historique (Legacy) : à retirer ou à renommer",
+          "suggestion": "Fusionner dans Monetique-Operateur (existe déjà)"
+        },
+        {
+          "application": "SecOps",
+          "role": "Security-Admin",
+          "issues": "Préfixe : attendu « SecOps-… »",
+          "suggestion": "SecOps-Admin"
+        }
+      ]
+    }
+  },
+  "privileged": {
+    "examined": 32,
+    "compliant": 14,
+    "withRoles": 23,
+    "nominative": 15,
+    "dedicated": 7,
+    "byFinding": [
+      {
+        "finding": "Compte nominatif avec privilège",
+        "count": 15
+      },
+      {
+        "finding": "Compte de test actif",
+        "count": 2
+      },
+      {
+        "finding": "Compte privilégié absent du catalogue",
+        "count": 1
+      }
+    ],
+    "items": [
+      {
+        "account": "acolas",
+        "type": "Nominatif",
+        "roles": "Dev-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "bcaron",
+        "type": "Nominatif",
+        "roles": "Support-N3-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "bhenry",
+        "type": "Nominatif",
+        "roles": "CoreBanking-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "cbenali",
+        "type": "Nominatif",
+        "roles": "Juridique-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "cdurand",
+        "type": "Nominatif",
+        "roles": "CoreBanking-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "eriou",
+        "type": "Nominatif",
+        "roles": "CoreBanking-Admin; Dev-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "fguillot",
+        "type": "Nominatif",
+        "roles": "Monetique-Admin; Risques-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "hlemoine",
+        "type": "Nominatif",
+        "roles": "ERP-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "jdupont",
+        "type": "Nominatif",
+        "roles": "Comptabilite-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "lbaron",
+        "type": "Nominatif",
+        "roles": "Security-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "lgaillard",
+        "type": "Nominatif",
+        "roles": "Helpdesk-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "lrousseau",
+        "type": "Nominatif",
+        "roles": "CRM-Admin; SIRH-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "mkaci",
+        "type": "Nominatif",
+        "roles": "IT-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "naubert",
+        "type": "Nominatif",
+        "roles": "IT-Admin; Security-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "rmoreau",
+        "type": "Nominatif",
+        "roles": "RH-Admin",
+        "findings": "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      },
+      {
+        "account": "legacy-admin",
+        "type": "Non catalogué",
+        "roles": "CoreBanking-Admin",
+        "findings": "Compte privilégié absent du catalogue"
+      },
+      {
+        "account": "btest",
+        "type": "Test",
+        "roles": "",
+        "findings": "Compte de test actif"
+      },
+      {
+        "account": "svc-vault-test",
+        "type": "Test",
+        "roles": "",
+        "findings": "Compte de test actif"
+      }
+    ]
   },
   "sod": {
     "byRule": [
@@ -643,6 +897,8 @@
       "sodViolations": 17,
       "sodCritical": 9,
       "sodOverdue": 0,
+      "namingRate": 86.9,
+      "privilegedNominative": 15,
       "alibiRoles": 24,
       "campaignLines": 166,
       "revocations": 15,

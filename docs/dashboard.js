@@ -49,6 +49,10 @@
     { label: "Comptes à risque", value: n(k.riskAccounts), sub: n(k.riskFindings) + " constats (dormants, orphelins, leavers actifs)" },
     { label: "Rôles alibi", value: n(k.alibiRoles), sub: n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides" },
     { label: "Accès à révoquer", value: n(k.revocations), sub: "issus de la campagne de recertification" },
+    (M.roleModel && M.roleModel.naming) ? { label: "Rôles bien nommés", value: pct(k.namingRate),
+      sub: n(M.roleModel.naming.compliant) + " sur " + n(M.roleModel.naming.total) + " ; " + n(M.roleModel.naming.issues.length) + " écarts" } : null,
+    M.privileged ? { label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
+      sub: "sur " + n(M.privileged.withRoles) + " comptes avec un rôle Admin ; " + n(M.privileged.dedicated) + " comptes dédiés" } : null,
     { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) }
   ];
   var kpis = document.getElementById("kpis");
@@ -70,6 +74,8 @@
     ["Violations SoD", "sodViolations"],
     ["dont Critique", "sodCritical"],
     ["SoD hors délai", "sodOverdue"],
+    ["Rôles conformes au nommage (%)", "namingRate"],
+    ["Rôle Admin sur compte nominatif", "privilegedNominative"],
     ["Candidats rôles alibi", "alibiRoles"],
     ["Lignes de la campagne", "campaignLines"],
     ["Révocations produites", "revocations"],
@@ -164,6 +170,53 @@
     document.getElementById("remediation-hint").textContent =
       "15 jours pour une application Très élevé ou un rôle Admin, 30 jours sinon. Hors délai au " + asOf + " : " + n(rem.overdue) + ".";
     document.getElementById("remediation-block").hidden = false;
+  }
+
+  /* ---------- modèle de rôles : criticité, familles ---------- */
+  var rm = M.roleModel;
+  if (rm && ((rm.criticality && rm.criticality.length) || (rm.families && rm.families.length))) {
+    if (rm.criticality && rm.criticality.length) {
+      bars(document.getElementById("crit-bars"), rm.criticality.map(function (c) {
+        return { label: c.level, count: c.count, cls: critCls[c.level] };
+      }), "label");
+      var ul = document.getElementById("crit-apps");
+      rm.criticality.forEach(function (c) {
+        if (!c.count) return;
+        var li = el("li");
+        li.appendChild(el("b", { text: c.level + " : " }));
+        li.appendChild(document.createTextNode(c.applications));
+        ul.appendChild(li);
+      });
+    }
+    var privCls = { "Critique": "lvl-high", "Élevé": "lvl-mid", "Faible": "lvl-low", "À qualifier": "lvl-low" };
+    bars(document.getElementById("family-bars"), (rm.families || []).map(function (f) {
+      return { label: f.family + " (" + f.privilegeLevel + ")", count: f.count, cls: privCls[f.privilegeLevel] };
+    }), "label");
+    document.getElementById("role-model").hidden = false;
+  }
+
+  /* ---------- catalogue : nommage, comptes à privilèges ---------- */
+  var nm = rm && rm.naming, pv = M.privileged;
+  if (nm || pv) {
+    if (nm) {
+      document.getElementById("naming-hint").textContent =
+        "Format attendu : <préfixe application>-<fonction>. " + n(nm.compliant) + " rôles conformes sur " + n(nm.total) +
+        " (" + pct(nm.rate) + "). Écarts et noms suggérés :";
+      table("naming-table", ["Rôle", "Écart", "Suggestion"], nm.issues,
+        function (i) { return [i.role, i.issues, i.suggestion || "à supprimer ou à qualifier"]; });
+    }
+    if (pv) {
+      document.getElementById("priv-hint").textContent =
+        n(pv.withRoles) + " comptes détiennent un rôle Admin : " + n(pv.dedicated) + " comptes d'administration dédiés, " +
+        n(pv.nominative) + " comptes nominatifs. " + n(pv.compliant) + " comptes conformes sur " + n(pv.examined) + " examinés.";
+      bars(document.getElementById("priv-bars"), pv.byFinding.map(function (b) {
+        return { label: b.finding, count: b.count, cls: "lvl-high" };
+      }), "label");
+      document.getElementById("priv-count").textContent = n(pv.items.length);
+      table("priv-table", ["Compte", "Type", "Rôles Admin", "Constat"], pv.items,
+        function (i) { return [i.account, i.type, i.roles || "—", i.findings]; });
+    }
+    document.getElementById("catalog").hidden = false;
   }
 
   /* ---------- SoD qualifiée : niveaux, criticité ---------- */

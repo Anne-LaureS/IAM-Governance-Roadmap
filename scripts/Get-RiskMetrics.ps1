@@ -14,6 +14,11 @@
       Remediation_Actions.csv     accès à révoquer
       sample-data\LDAP_Applications_Roles_Audit.csv   audit des rôles (périmètre : applications,
                                                      personnes, comptes à privilège)
+      app-criticality.json        criticité des applications (facultatif)
+
+    Sources facultatives des dépôts voisins (ignorées si absentes) :
+      LDAP-App-Role-Audit   Role_Family_Mapping.csv (familles), Naming_Convention_Report.csv (nommage)
+      IAM-JIT-PAM           Privileged_Account_Review.csv (comptes à privilèges)
 
     Produit docs\data\risk-metrics.js (chargé par la page) et docs\data\risk-metrics.json (même
     contenu, pour d'autres consommateurs), et met à jour docs\data\history.json : une entrée par
@@ -33,6 +38,12 @@
 .PARAMETER OutputFolder
     Dossier de données du site. docs\data par défaut.
 
+.PARAMETER RoleAuditPath
+    Dossier de LDAP-App-Role-Audit (..\..\LDAP-App-Role-Audit par défaut).
+
+.PARAMETER PamPath
+    Dossier d'IAM-JIT-PAM (..\..\IAM-JIT-PAM par défaut).
+
 .EXAMPLE
     .\scripts\Get-RiskMetrics.ps1
 #>
@@ -42,10 +53,17 @@ param(
     [string]$SourcePath = (Join-Path $PSScriptRoot "..\..\IAM-Access-Recertification"),
     [string]$SnapshotLabel = "Lab enrichi",
     [string]$SnapshotDate = (Get-Date -Format "yyyy-MM-dd"),
-    [string]$OutputFolder = (Join-Path $PSScriptRoot "..\docs\data")
+    [string]$OutputFolder = (Join-Path $PSScriptRoot "..\docs\data"),
+    [string]$RoleAuditPath,
+    [string]$PamPath
 )
 
 $SourcePath = (Resolve-Path $SourcePath).Path
+# Sources complémentaires, facultatives (dépôts voisins) : calculées ici, $PSScriptRoot pouvant
+# être vide dans le bloc param sous Windows PowerShell 5.1.
+if (-not $RoleAuditPath) { $RoleAuditPath = Join-Path $PSScriptRoot "..\..\LDAP-App-Role-Audit" }
+if (-not $PamPath)       { $PamPath       = Join-Path $PSScriptRoot "..\..\IAM-JIT-PAM" }
+function Read-Optional { param([string]$Path) if (Test-Path $Path) { @(Import-Csv $Path) } else { Write-Host "Source facultative absente : $Path" -ForegroundColor Yellow; $null } }
 $files = @{
     Sod        = "SoD_Violations.csv"
     Alibi      = "Alibi_Roles_Candidates.csv"
@@ -110,6 +128,50 @@ $remByDue = @($remediation | Where-Object DueDate | Group-Object DueDate | Sort-
     ForEach-Object { [PSCustomObject]@{ dueDate = $_.Name; count = $_.Count } })
 $remOverdue = Get-Count $remediation { $_.DueDate -and ([datetime]$_.DueDate) -lt $asOf }
 
+# --- Modèle de rôles : criticité des applications, familles, nommage (sources facultatives) ---
+$critPath = Join-Path $SourcePath "app-criticality.json"
+$criticality = @()
+if (Test-Path $critPath) {
+    $apps = (Get-Content $critPath -Raw -Encoding UTF8 | ConvertFrom-Json).Applications
+    $criticality = @(foreach ($c in 'Très élevé', 'Élevé', 'Non sensible') {
+        $g = @($apps | Where-Object Criticality -eq $c)
+        [PSCustomObject]@{ level = $c; count = $g.Count; applications = (($g.Application | Sort-Object) -join ', ') }
+    })
+}
+$familyRows = Read-Optional (Join-Path $RoleAuditPath "Role_Family_Mapping.csv")
+$families = @($familyRows | Group-Object Family | Sort-Object Count -Descending |
+    ForEach-Object { [PSCustomObject]@{ family = $_.Name; privilegeLevel = $_.Group[0].PrivilegeLevel; count = $_.Count } })
+$namingRows = Read-Optional (Join-Path $RoleAuditPath "Naming_Convention_Report.csv")
+$naming = $null
+if ($namingRows) {
+    $ok = @($namingRows | Where-Object Compliant -eq 'Oui').Count
+    $naming = [ordered]@{
+        total     = $namingRows.Count
+        compliant = $ok
+        rate      = [math]::Round(100 * $ok / $namingRows.Count, 1)
+        issues    = @($namingRows | Where-Object Compliant -eq 'Non' | ForEach-Object {
+            [PSCustomObject]@{ application = $_.Application; role = $_.Role; issues = $_.Issues; suggestion = $_.SuggestedName } })
+    }
+}
+
+# --- Comptes à privilèges (source facultative : IAM-JIT-PAM) ---
+$pamRows = Read-Optional (Join-Path $PamPath "Privileged_Account_Review.csv")
+$privileged = $null
+if ($pamRows) {
+    $withRoles = @($pamRows | Where-Object PrivilegedRoles)
+    $privileged = [ordered]@{
+        examined     = $pamRows.Count
+        compliant    = @($pamRows | Where-Object Compliant -eq 'Oui').Count
+        withRoles    = $withRoles.Count
+        nominative   = @($pamRows | Where-Object { $_.Findings -like 'Compte nominatif*' }).Count
+        dedicated    = @($withRoles | Where-Object AccountType -eq 'Admin').Count
+        byFinding    = @($pamRows | Where-Object Compliant -eq 'Non' | Group-Object { ($_.Findings -split ' ; ')[0] -replace ' :.*', '' } |
+                        Sort-Object Count -Descending | ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
+        items        = @($pamRows | Where-Object Compliant -eq 'Non' | ForEach-Object {
+                        [PSCustomObject]@{ account = $_.SamAccountName; type = $_.AccountType; roles = $_.PrivilegedRoles; findings = $_.Findings } })
+    }
+}
+
 # --- Campagne par criticité (colonnes AppCriticality, ReviewFrequency de New-CertificationCampaign.ps1) ---
 $campaignByCriticality = @($campaign | Where-Object AppCriticality | Group-Object AppCriticality |
     ForEach-Object { [PSCustomObject]@{ criticality = $_.Name; count = $_.Count; frequency = $_.Group[0].ReviewFrequency } } |
@@ -143,6 +205,8 @@ $metrics = [ordered]@{
         exceptionsActive  = $exceptions.active
         exceptionsExpired = $exceptions.expired
         revocationsOverdue = $remOverdue
+        namingRate         = if ($naming) { $naming.rate } else { $null }
+        privilegedNominative = if ($privileged) { $privileged.nominative } else { $null }
         alibiRoles    = $alibi.Count
         alibiEmpty    = $alibiEmpty
         alibiNearEmpty = $alibiNear
@@ -154,6 +218,8 @@ $metrics = [ordered]@{
     }
     campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality }
     remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue }
+    roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming }
+    privileged  = $privileged
     sod         = [ordered]@{
         byRule        = $sodByRule
         byLevel       = @($sodByLevel)
@@ -187,6 +253,8 @@ $entry = [PSCustomObject]@{
     sodViolations = $sod.Count
     sodCritical   = ($sodByLevel | Where-Object level -eq 'Critique').count
     sodOverdue    = $sodOverdue
+    namingRate    = if ($naming) { $naming.rate } else { $null }
+    privilegedNominative = if ($privileged) { $privileged.nominative } else { $null }
     alibiRoles    = $alibi.Count
     campaignLines = $campaign.Count
     revocations   = $remediation.Count
@@ -205,4 +273,7 @@ $json = $metrics | ConvertTo-Json -Depth 8
 Write-Host "=== Indicateurs calculés -> $OutputFolder ===" -ForegroundColor Green
 Write-Host ("  périmètre : {0} applications, {1} rôles, {2} personnes ({3} avec un rôle Admin)" -f $applications.Count, $roleRows.Count, $people.Count, $privPeople.Count)
 Write-Host ("  SoD : {0} ; alibi : {1} ; comptes à risque : {2} ; campagne : {3} lignes ({4} approuvées, {5} révoquées, {6} non traitées)" -f $sod.Count, $alibi.Count, $riskAccounts, $campaign.Count, $approve, $revoke, $untreated)
+if ($naming) { Write-Host ("  nommage : {0} / {1} rôles conformes ({2} %)" -f $naming.compliant, $naming.total, $naming.rate) }
+if ($privileged) { Write-Host ("  privilèges : {0} comptes avec un rôle Admin, dont {1} nominatifs ; {2} / {3} comptes conformes" -f $privileged.withRoles, $privileged.nominative, $privileged.compliant, $privileged.examined) }
+if ($criticality) { Write-Host ("  criticité : " + (($criticality | ForEach-Object { "$($_.level) $($_.count)" }) -join ', ')) }
 Write-Host ("  au {0} : SoD Critique {1}, hors délai {2}, à valider {3} ; dérogations actives {4}, expirées {5} ; révocations hors délai {6}" -f $SnapshotDate, ($sodByLevel | Where-Object level -eq 'Critique').count, $sodOverdue, $sodPending, $exceptions.active, $exceptions.expired, $remOverdue)
