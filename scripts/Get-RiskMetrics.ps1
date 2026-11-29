@@ -21,6 +21,7 @@
     Sources facultatives des dépôts voisins (ignorées si absentes) :
       LDAP-App-Role-Audit   Role_Family_Mapping.csv (familles), Naming_Convention_Report.csv (nommage)
       IAM-JIT-PAM           Privileged_Account_Review.csv (comptes à privilèges)
+                            bastion-lab\Bastion_Session_Audit.csv (sessions du bastion)
       IAM-JML-Lifecycle     sample-data\Leaver_Evidence.csv (délai de désactivation des départs)
       Okta-SSO-Debug-Lab    mfa-par-criticite\sample-data\Okta_Mfa_Compliance.csv (MFA exigé par criticité)
 
@@ -218,6 +219,20 @@ if ($pamRows) {
     }
 }
 
+# --- Bastion : sessions à privilèges (source facultative : IAM-JIT-PAM\bastion-lab) ---
+$bastionRows = Read-Optional (Join-Path $PamPath "bastion-lab\Bastion_Session_Audit.csv")
+$bastion = $null
+if ($bastionRows) {
+    $sessions = @($bastionRows | Where-Object Source -eq 'Bastion')
+    $bastion = [ordered]@{
+        sessions   = $sessions.Count
+        compliant  = @($sessions | Where-Object Status -eq 'Conforme').Count
+        recorded   = @($sessions | Where-Object Recording -eq 'Oui').Count
+        breakGlass = @($sessions | Where-Object Status -eq 'Accès de secours').Count
+        directRdp  = @($bastionRows | Where-Object Status -eq 'RDP hors bastion').Count
+        dcLogons   = @($bastionRows | Where-Object Source -ne 'Bastion').Count
+    }
+}
 # --- Départs : délai de désactivation contre la cible (source facultative : IAM-JML-Lifecycle) ---
 $leaverRows = Read-Optional (Join-Path $JmlPath "sample-data\Leaver_Evidence.csv")
 $leavers = $null
@@ -329,6 +344,7 @@ $metrics = [ordered]@{
     roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming; owners = $owners }
     privileged  = $privileged
     leavers     = $leavers
+    bastion     = $bastion
     mfa         = $mfa
     sod         = [ordered]@{
         byRule        = $sodByRule
@@ -392,6 +408,7 @@ if ($naming) { Write-Host ("  nommage : {0} / {1} rôles conformes ({2} %)" -f $
 if ($privileged) { Write-Host ("  privilèges : {0} comptes avec un rôle Admin, dont {1} nominatifs ; {2} / {3} comptes conformes" -f $privileged.withRoles, $privileged.nominative, $privileged.compliant, $privileged.examined) }
 if ($leavers) { Write-Host ("  départs : {0} / {1} sous {2} h ; délai moyen {3} h, maximum {4} h" -f $leavers.withinSla, $leavers.measured, $leavers.slaHours, $leavers.avgDelay, $leavers.maxDelay) }
 if ($owners) { Write-Host ("  propriétaires : {0} / {1} applications avec propriétaire, {2} avec suppléant" -f $owners.withOwner, $owners.applications, $owners.withBackup) }
+if ($bastion) { Write-Host ("  bastion : {0} / {1} sessions conformes, {2} enregistrées ; RDP hors bastion : {3}" -f $bastion.compliant, $bastion.sessions, $bastion.recorded, $bastion.directRdp) }
 if ($mfa) { Write-Host ("  MFA : {0} / {1} applications Okta conformes à leur criticité ({2} %)" -f $mfa.compliant, $mfa.checked, $mfa.rate) }
 if ($criticality) { Write-Host ("  criticité : " + (($criticality | ForEach-Object { "$($_.level) $($_.count)" }) -join ', ')) }
 Write-Host ("  au {0} : SoD Critique {1}, hors délai {2}, à valider {3} ; dérogations actives {4}, expirées {5} ; révocations hors délai {6}" -f $SnapshotDate, ($sodByLevel | Where-Object level -eq 'Critique').count, $sodOverdue, $sodPending, $exceptions.active, $exceptions.expired, $remOverdue)

@@ -44,7 +44,7 @@ mindmap
     Automatisation
       "IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers"
     PAM
-      "IAM-JIT-PAM<br/>accès juste-à-temps,<br/>revue des comptes à privilèges"
+      "IAM-JIT-PAM<br/>accès juste-à-temps, coffre,<br/>bastion d'administration"
     Authentification
       "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint"
       "AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP"
@@ -102,6 +102,7 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Rôles par famille et par niveau de privilège | `Role_Family_Mapping.csv` (LDAP-App-Role-Audit) |
 | Taux de rôles conformes à la convention de nommage, écarts et noms suggérés | `Naming_Convention_Report.csv` (LDAP-App-Role-Audit) |
 | Comptes à privilèges : rôle Admin sur compte nominatif, hors catalogue, de test actifs | `Privileged_Account_Review.csv` (IAM-JIT-PAM) |
+| Sessions d'administration par le bastion : conformes (ticket valide, enregistrées), accès de secours, RDP sur le DC hors bastion | `bastion-lab/Bastion_Session_Audit.csv` (IAM-JIT-PAM) |
 | Départs désactivés dans les 24 h suivant l'évènement RH, délai moyen et maximum | `sample-data/Leaver_Evidence.csv` (IAM-JML-Lifecycle) |
 | Applications dont la politique d'authentification Okta exige le MFA attendu par leur criticité | `mfa-par-criticite/sample-data/Okta_Mfa_Compliance.csv` (Okta-SSO-Debug-Lab) |
 | Volume de Joiners/Movers/Leavers traités, taux de succès | `JML_Run_Report.csv` (IAM-JML-Lifecycle) |
@@ -132,7 +133,7 @@ l'échantillon du lab initial (6 lignes traitées, 6 succès).
 | Rôles conformes à la convention de nommage | non mesuré | non mesuré | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) |
 | Rôle Admin sur un compte nominatif | non mesuré | non mesuré | 15 (sur 23) | 15 (sur 23) |
 | Départs désactivés sous 24 h | non mesuré | non mesuré | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
-| Applications Okta avec le MFA exigé par leur criticité | non mesuré | non mesuré | non mesuré | 3 sur 4 (75 %) |
+| Applications Okta avec le MFA exigé par leur criticité | non mesuré | non mesuré | non mesuré | 4 sur 5 (80 %) |
 | Candidats rôles alibi | 12 | 24 | 24 | 26 |
 | Lignes de la campagne | 32 | 166 | 166 | 177 |
 | Révocations produites | 3 | 15 | 15 | 15 |
@@ -145,8 +146,8 @@ déployer, chacun contre l'approbation) : une application `IAM-Portail` et 6 rô
 lab, avec un cumul de démonstration par archétype. Toutes ces violations sont remontées sans échéance
 tant que leur règle n'est pas validée. Aucune violation validée n'est hors délai au 28/11/2026 ; relancé
 au 20/12/2026, le même calcul en compte 13 (toutes sauf celle couverte par une dérogation active).
-Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur les 4 applications
-déclarées dans Okta, dont la connexion à midPoint (outil IGA, Très élevé, deux facteurs), CRM (Élevé)
+Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur les 5 applications
+déclarées dans Okta, dont la connexion à midPoint et au bastion d'administration (Très élevé, deux facteurs), CRM (Élevé)
 n'exige qu'un facteur, un écart volontaire pour vérifier que le contrôle le détecte.
 
 Répartition de la campagne de l'instantané « Archétypes complets » (177 lignes) :
@@ -192,7 +193,7 @@ IAM-Access-Recertification (CSV)
   `app-criticality.json` et l'audit des rôles
   (IAM-Access-Recertification), plus, s'ils sont présents dans les dépôts voisins,
   `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` (LDAP-App-Role-Audit, `-RoleAuditPath`) et
-  `Privileged_Account_Review.csv` (IAM-JIT-PAM, `-PamPath`), `sample-data/Leaver_Evidence.csv`
+  `Privileged_Account_Review.csv` et `bastion-lab/Bastion_Session_Audit.csv` (IAM-JIT-PAM, `-PamPath`), `sample-data/Leaver_Evidence.csv`
   (IAM-JML-Lifecycle, `-JmlPath`) et `Okta_Mfa_Compliance.csv` (Okta-SSO-Debug-Lab, `-OktaPath`) : tous produits par les outils du portfolio. Aucun chiffre n'est
   saisi à la main.
 - **Historique :** `docs/data/history.json` garde un instantané par libellé. Le « lab initial » a été

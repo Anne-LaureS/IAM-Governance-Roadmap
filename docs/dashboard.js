@@ -292,6 +292,20 @@
       bars(document.getElementById("priv-bars"), pv.byFinding.map(function (b) {
         return { label: b.finding, count: b.count, cls: "lvl-high" };
       }), "label");
+      var bs = M.bastion;
+      if (bs && bs.sessions != null) {
+        bars(document.getElementById("bastion-bars"), [
+          { label: "Sessions conformes (ticket valide, enregistrées)", count: bs.compliant, cls: "lvl-low" },
+          { label: "Sessions hors ticket ou sans enregistrement", count: bs.sessions - bs.compliant - bs.breakGlass, cls: "lvl-high" },
+          { label: "Accès de secours (compte local du bastion)", count: bs.breakGlass, cls: "lvl-mid" },
+          { label: "RDP sur le DC hors bastion", count: bs.directRdp, cls: "lvl-high" }
+        ], "label");
+        document.getElementById("bastion-hint").textContent =
+          n(bs.compliant) + " session(s) conforme(s) sur " + n(bs.sessions) + " : connexion par Okta avec deux facteurs, accès juste-à-temps, " +
+          "mot de passe injecté depuis le coffre puis changé, session enregistrée. Sur le DC, " + n(bs.dcLogons) +
+          " ouverture(s) de session RDP, " + (bs.directRdp ? n(bs.directRdp) + " hors bastion." : "toutes par le compte du bastion.");
+        document.getElementById("bastion-block").hidden = false;
+      }
       document.getElementById("priv-count").textContent = n(pv.items.length);
       table("priv-table", ["Compte", "Type", "Rôles Admin", "Constat"], pv.items,
         function (i) { return [i.account, i.type, i.roles || "—", i.findings]; });
