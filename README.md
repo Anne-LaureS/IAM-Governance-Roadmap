@@ -119,6 +119,8 @@ s'explique par un changement de périmètre ou de règles : ce n'est pas encore 
 ![Rôles alibi](https://img.shields.io/badge/R%C3%B4les%20alibi-26-0d1117?style=for-the-badge)
 ![Accès révoqués](https://img.shields.io/badge/Acc%C3%A8s%20r%C3%A9voqu%C3%A9s-15-0d1117?style=for-the-badge)
 ![JML succès](https://img.shields.io/badge/JML%20lab%20initial-100%25-2ea44f?style=for-the-badge)
+![MFA](https://img.shields.io/badge/MFA%20par%20criticit%C3%A9-4%2F5%20conformes-007DC1?style=for-the-badge&logo=okta&logoColor=white)
+![Bastion](https://img.shields.io/badge/Sessions%20bastion-4%2F4%20conformes-2ea44f?style=for-the-badge)
 
 Les 4 premiers badges portent sur l'instantané « Archétypes complets » ; le badge JML porte sur
 l'échantillon du lab initial (6 lignes traitées, 6 succès).
