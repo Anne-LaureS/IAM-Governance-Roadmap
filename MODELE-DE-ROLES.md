@@ -61,8 +61,8 @@ La criticité fixe le rythme du contrôle :
 
 | Criticité | Recertification | Correction d'un écart de campagne | Lab |
 |---|---|---|---|
-| Très élevé | semestrielle | 15 jours | 6 applications |
-| Élevé | semestrielle | 30 jours (15 pour un rôle Admin) | 14 applications |
+| Très élevé | semestrielle | 15 jours | 7 applications (dont ERP depuis le 29/11/2026, déclaré dans la CMDB) |
+| Élevé | semestrielle | 30 jours (15 pour un rôle Admin) | 13 applications |
 | Non sensible | annuelle | 30 jours | 1 application |
 
 ## 4. Combinaisons interdites (séparation des tâches)

@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 01:04",
+  "generatedAt": "2026-11-29 01:22",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -36,12 +36,12 @@ window.RISK_METRICS = {
     "byCriticality": [
       {
         "criticality": "Très élevé",
-        "count": 87,
+        "count": 96,
         "frequency": "Semestrielle"
       },
       {
         "criticality": "Élevé",
-        "count": 86,
+        "count": 77,
         "frequency": "Semestrielle"
       },
       {
@@ -72,8 +72,8 @@ window.RISK_METRICS = {
       ],
       "qualityFindings": 0,
       "qualityByType": [],
-      "defaultRevocations": 81,
-      "escalations": 67,
+      "defaultRevocations": 88,
+      "escalations": 60,
       "microCertPending": 2,
       "microCertLines": 2
     }
@@ -82,11 +82,11 @@ window.RISK_METRICS = {
     "byDue": [
       {
         "dueDate": "2026-12-13",
-        "count": 11
+        "count": 12
       },
       {
         "dueDate": "2026-12-28",
-        "count": 4
+        "count": 3
       }
     ],
     "overdue": 0,
@@ -144,13 +144,13 @@ window.RISK_METRICS = {
     "criticality": [
       {
         "level": "Très élevé",
-        "count": 6,
-        "applications": "CoreBanking, Credit, KYC-LCBFT, Monetique, Paiements-SEPA, Tresorerie-Marches"
+        "count": 7,
+        "applications": "CoreBanking, Credit, ERP, KYC-LCBFT, Monetique, Paiements-SEPA, Tresorerie-Marches"
       },
       {
         "level": "Élevé",
-        "count": 14,
-        "applications": "Achats, Comptabilite, CRM, DevOps, ERP, Helpdesk, IAM-Portail, ITSM, Juridique, RH, Risques, SecOps, SIRH, Support-N3"
+        "count": 13,
+        "applications": "Achats, Comptabilite, CRM, DevOps, Helpdesk, IAM-Portail, ITSM, Juridique, RH, Risques, SecOps, SIRH, Support-N3"
       },
       {
         "level": "Non sensible",
@@ -575,11 +575,11 @@ window.RISK_METRICS = {
     "byCriticality": [
       {
         "criticality": "Très élevé",
-        "count": 10
+        "count": 13
       },
       {
         "criticality": "Élevé",
-        "count": 11
+        "count": 8
       },
       {
         "criticality": "Non sensible",
@@ -725,25 +725,13 @@ window.RISK_METRICS = {
         "overdue": false
       },
       {
-        "person": "Fabien Guillot",
-        "rule": "Risques — Admin + Analyste",
-        "access1": "Risques:Risques-Admin",
-        "access2": "Risques:Risques-Analyste",
-        "level": "Élevé",
-        "status": "À valider",
-        "criticality": "Élevé",
-        "exception": "Aucune",
-        "dueDate": "",
-        "overdue": false
-      },
-      {
         "person": "Gaspard Fleury",
         "rule": "ERP — Modification des tiers + Approbateur",
         "access1": "ERP:ERP-ModificationTiers",
         "access2": "ERP:ERP-Approbateur",
         "level": "Élevé",
         "status": "À valider",
-        "criticality": "Élevé",
+        "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "",
         "overdue": false
@@ -755,7 +743,7 @@ window.RISK_METRICS = {
         "access2": "Comptabilite:Comptabilite-Standard",
         "level": "Élevé",
         "status": "Validée",
-        "criticality": "Élevé",
+        "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-12-03",
         "overdue": false
@@ -767,9 +755,21 @@ window.RISK_METRICS = {
         "access2": "ERP:ERP-Utilisateur",
         "level": "Élevé",
         "status": "Validée",
-        "criticality": "Élevé",
+        "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-12-03",
+        "overdue": false
+      },
+      {
+        "person": "Fabien Guillot",
+        "rule": "Risques — Admin + Analyste",
+        "access1": "Risques:Risques-Admin",
+        "access2": "Risques:Risques-Analyste",
+        "level": "Élevé",
+        "status": "À valider",
+        "criticality": "Élevé",
+        "exception": "Aucune",
+        "dueDate": "",
         "overdue": false
       },
       {
