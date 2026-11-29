@@ -271,9 +271,10 @@ if ($nhiRows) {
         compliant = @($nhiRows | Where-Object Risk -eq 'Conforme').Count
         high      = @($nhiRows | Where-Object Risk -eq 'Élevé').Count
         medium    = @($nhiRows | Where-Object Risk -eq 'Moyen').Count
+        disabled  = @($nhiRows | Where-Object Risk -eq 'Désactivé').Count
         byKind    = @(ConvertTo-CountOrder ($nhiRows | Group-Object Kind) | ForEach-Object {
                         [PSCustomObject]@{ kind = $_.Name; count = $_.Count; compliant = @($_.Group | Where-Object Risk -eq 'Conforme').Count } })
-        items     = @($nhiRows | Where-Object Risk -ne 'Conforme' | ForEach-Object {
+        items     = @($nhiRows | Where-Object Risk -in 'Élevé', 'Moyen' | ForEach-Object {
                         [PSCustomObject]@{ identity = $_.Identity; kind = $_.Kind; risk = $_.Risk; findings = $_.Findings; reviewer = $_.Reviewer } })
     }
 }
@@ -456,7 +457,7 @@ if ($privileged) { Write-Host ("  privilèges : {0} comptes avec un rôle Admin,
 if ($leavers) { Write-Host ("  départs : {0} / {1} sous {2} h ; délai moyen {3} h, maximum {4} h" -f $leavers.withinSla, $leavers.measured, $leavers.slaHours, $leavers.avgDelay, $leavers.maxDelay) }
 if ($owners) { Write-Host ("  propriétaires : {0} / {1} applications avec propriétaire, {2} avec suppléant" -f $owners.withOwner, $owners.applications, $owners.withBackup) }
 if ($bastion) { Write-Host ("  bastion : {0} / {1} sessions conformes, {2} enregistrées ; RDP hors bastion : {3}" -f $bastion.compliant, $bastion.sessions, $bastion.recorded, $bastion.directRdp) }
-if ($nhi) { Write-Host ("  identités non humaines : {0} / {1} conformes, {2} à risque élevé, {3} moyen" -f $nhi.compliant, $nhi.total, $nhi.high, $nhi.medium) }
+if ($nhi) { Write-Host ("  identités non humaines : {0} / {1} conformes, {2} à risque élevé, {3} moyen, {4} désactivées" -f $nhi.compliant, $nhi.total, $nhi.high, $nhi.medium, $nhi.disabled) }
 if ($mfa) { Write-Host ("  MFA : {0} / {1} applications Okta conformes à leur criticité ({2} %)" -f $mfa.compliant, $mfa.checked, $mfa.rate) }
 if ($criticality) { Write-Host ("  criticité : " + (($criticality | ForEach-Object { "$($_.level) $($_.count)" }) -join ', ')) }
 Write-Host ("  au {0} : SoD Critique {1}, hors délai {2}, à valider {3} ; dérogations actives {4}, expirées {5} ; révocations hors délai {6}" -f $SnapshotDate, ($sodByLevel | Where-Object level -eq 'Critique').count, $sodOverdue, $sodPending, $exceptions.active, $exceptions.expired, $remOverdue)
