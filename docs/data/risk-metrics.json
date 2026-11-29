@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29 01:58",
+  "generatedAt": "2026-11-29 12:50",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -19,7 +19,7 @@
     "namingRate": 88.1,
     "privilegedNominative": 15,
     "leaversSlaRate": 50.0,
-    "mfaRate": 75.0,
+    "mfaRate": 80.0,
     "alibiRoles": 26,
     "alibiEmpty": 2,
     "alibiNearEmpty": 24,
@@ -445,11 +445,28 @@
       }
     ]
   },
+  "bastion": {
+    "sessions": 4,
+    "compliant": 4,
+    "recorded": 4,
+    "breakGlass": 0,
+    "directRdp": 0,
+    "dcLogons": 8
+  },
   "mfa": {
-    "checked": 4,
-    "compliant": 3,
-    "rate": 75.0,
+    "checked": 5,
+    "compliant": 4,
+    "rate": 80.0,
     "items": [
+      {
+        "application": "Bastion",
+        "criticality": "Très élevé",
+        "required": "2FA",
+        "policy": "Lab - MFA obligatoire",
+        "effective": "2FA",
+        "status": "Conforme",
+        "weakRules": ""
+      },
       {
         "application": "CoreBanking",
         "criticality": "Très élevé",
@@ -1167,7 +1184,7 @@
       "namingRate": 88.1,
       "privilegedNominative": 15,
       "leaversSlaRate": 50.0,
-      "mfaRate": 75.0,
+      "mfaRate": 80.0,
       "alibiRoles": 26,
       "campaignLines": 177,
       "revocations": 15,
