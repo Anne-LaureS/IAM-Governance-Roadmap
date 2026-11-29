@@ -50,7 +50,7 @@ mindmap
     Authentification
       "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint"
       "AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP"
-      "Kubernetes-Kind-HA-Lab<br/>SSO Okta devant les services,<br/>SIEM Wazuh, RDP hors bastion"
+      "Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s,<br/>SIEM Wazuh : RDP hors bastion"
 ```
 
 ## 🛣️ Roadmap en phases
