@@ -19,7 +19,7 @@ technique réellement construit et testé pour la livrer (pas une maquette théo
 Le risque traité (en rouge), ce que fait le dépôt, ce qu'il apporte. Une couleur par dépôt, la même dans tout le portfolio.
 
 ```mermaid
-%%{init: {"theme":"base","flowchart":{"wrappingWidth":300,"nodeSpacing":30,"rankSpacing":45},"themeVariables":{"fontSize":"17px","lineColor":"#8c959f","primaryTextColor":"#1f2328","edgeLabelBackground":"#ffffff"}}}%%
+%%{init: {"flowchart":{"wrappingWidth":220}}}%%
 flowchart TB
   R["❓ Un programme IAM piloté<br/>à l'intuition : avancement<br/>et risques non mesurés"]:::risk
   subgraph S[" Sorties des outils "]
@@ -67,26 +67,26 @@ reste s'appuie.
 ## 🗺️ Vue d'ensemble
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dbeafe","primaryTextColor":"#1f2328","primaryBorderColor":"#93c5fd","lineColor":"#8c959f","cScale0":"#bfdbfe","cScale1":"#bbf7d0","cScale2":"#fde68a","cScale3":"#fbcfe8","cScale4":"#c7d2fe","cScale5":"#ddd6fe","cScaleLabel0":"#1f2328","cScaleLabel1":"#1f2328","cScaleLabel2":"#1f2328","cScaleLabel3":"#1f2328","cScaleLabel4":"#1f2328","cScaleLabel5":"#1f2328"}}}%%
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dbeafe","primaryTextColor":"#1f2328","primaryBorderColor":"#93c5fd","lineColor":"#8c959f","cScale0":"#e2e8f0","cScale1":"#e2e8f0","cScale2":"#ccfbf1","cScale3":"#dcfce7","cScale4":"#fef9c3","cScale5":"#ffedd5","cScale6":"#dbeafe","cScaleLabel0":"#1f2328","cScaleLabel1":"#1f2328","cScaleLabel2":"#1f2328","cScaleLabel3":"#1f2328","cScaleLabel4":"#1f2328","cScaleLabel5":"#1f2328","cScaleLabel6":"#1f2328"}}}%%
 mindmap
   root((Programme IAM))
     Cadrage
-      "IAM-Governance-Roadmap<br/>modèle de rôles, KPI,<br/>dashboard Access Risk"
+      IAM-Governance-Roadmap<br/>modèle de rôles, KPI,<br/>dashboard Access Risk
     Visibilité
-      "LDAP-App-Role-Audit<br/>audit des rôles, familles,<br/>convention de nommage"
+      LDAP-App-Role-Audit<br/>audit des rôles, familles,<br/>convention de nommage
     Gouvernance
-      "IAM-Access-Recertification<br/>SoD, recertification, révocations<br/>vérifiées, identités non humaines"
-      "midPoint, outil IGA<br/>SoD native, certification,<br/>révocation appliquée dans l'AD"
-      "CMDB de lab<br/>catalogue des applications,<br/>propriétaires, relances par courrier"
+      IAM-Access-Recertification<br/>SoD, recertification, révocations<br/>vérifiées, identités non humaines
+      midPoint, outil IGA<br/>SoD native, certification,<br/>révocation appliquée dans l'AD
+      CMDB de lab<br/>catalogue des applications,<br/>propriétaires, relances par courrier
     Automatisation
-      "IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers"
+      IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers
     PAM
-      "IAM-JIT-PAM<br/>accès juste-à-temps, coffre,<br/>alerte Wazuh si hors JIT"
-      "Bastion Apache Guacamole<br/>sessions RDP enregistrées,<br/>Okta + MFA, alerte Wazuh si contourné"
+      IAM-JIT-PAM<br/>accès juste-à-temps, coffre,<br/>alerte Wazuh si hors JIT
+      Bastion Apache Guacamole<br/>sessions RDP enregistrées,<br/>Okta + MFA, alerte Wazuh si contourné
     Authentification
-      "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint"
-      "AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP"
-      "Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s, SIEM Wazuh :<br/>RDP hors bastion, journal Okta"
+      Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint
+      AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP
+      Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s, SIEM Wazuh :<br/>RDP hors bastion, journal Okta
 ```
 
 ## 🛣️ Roadmap en phases
