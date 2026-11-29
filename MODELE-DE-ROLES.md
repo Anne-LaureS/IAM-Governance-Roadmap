@@ -65,6 +65,11 @@ La criticité fixe le rythme du contrôle :
 | Élevé | semestrielle | 30 jours (15 pour un rôle Admin) | 13 applications |
 | Non sensible | annuelle | 30 jours | 1 application |
 
+**Outils d'administration des accès** (midPoint, bastion, coffre et JIT, Okta, Wazuh) : déclarés dans la CMDB à
+part des applications métier, hors campagnes. Un outil qui attribue ou ouvre des accès hérite de la criticité la
+plus haute de ce qu'il administre ; les autres sont classés sur leurs critères déclarés. Sur le lab : 4 outils
+Très élevé, Wazuh (lecture seule, données sensibles) Élevé. Cette criticité fixe le MFA exigé par Okta.
+
 ## 4. Combinaisons interdites (séparation des tâches)
 
 Un **archétype** oppose deux familles ; il s'applique à toute application qui expose un rôle de chaque

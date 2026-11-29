@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 22:20",
+  "generatedAt": "2026-11-29 23:04",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -160,14 +160,29 @@ window.RISK_METRICS = {
     ],
     "iamTools": [
       {
-        "application": "midPoint",
-        "criticality": "Très élevé",
-        "reason": "Outil IGA : attribue et retire les rôles, y compris ceux des applications Très élevé (Paiements-SEPA, CoreBanking…), et écrit dans l'Active Directory."
-      },
-      {
         "application": "Bastion",
         "criticality": "Très élevé",
-        "reason": "Bastion d'administration (Guacamole) : ouvre des sessions sur le contrôleur de domaine avec un compte administrateur du domaine injecté depuis le coffre."
+        "reason": "Bastion d'administration (Apache Guacamole) : sessions RDP sur le contrôleur de domaine, mot de passe injecté depuis le coffre ; attribue ou ouvre des accès : toutes les applications de l'annuaire, dont Très élevé (CoreBanking, Credit, ERP…) ; données sensibles"
+      },
+      {
+        "application": "Coffre et JIT",
+        "criticality": "Très élevé",
+        "reason": "Accès juste-à-temps aux groupes à privilège et coffre des secrets des comptes de service et d'administration ; attribue ou ouvre des accès : toutes les applications de l'annuaire, dont Très élevé (CoreBanking, Credit, ERP…) ; données sensibles"
+      },
+      {
+        "application": "midPoint",
+        "criticality": "Très élevé",
+        "reason": "Outil IGA : attribue et retire les rôles, écrit dans l'annuaire ; attribue ou ouvre des accès : toutes les applications de l'annuaire, dont Très élevé (CoreBanking, Credit, ERP…) ; données sensibles"
+      },
+      {
+        "application": "Okta",
+        "criticality": "Très élevé",
+        "reason": "Fournisseur d'identité : SSO et MFA de midPoint, du bastion, de Wazuh et des applications du lab ; attribue ou ouvre des accès : midPoint, Bastion, Wazuh, CoreBanking, CRM, Marketing, dont Très élevé (Bastion, CoreBanking, midPoint) ; données sensibles"
+      },
+      {
+        "application": "Wazuh",
+        "criticality": "Élevé",
+        "reason": "SIEM : journaux de sécurité de l'annuaire et d'Okta, alertes de contournement (RDP hors bastion, privilège hors JIT) ; données sensibles"
       }
     ],
     "families": [
@@ -296,7 +311,10 @@ window.RISK_METRICS = {
       "applications": 21,
       "withOwner": 21,
       "withBackup": 21,
-      "fromCmdb": true
+      "fromCmdb": true,
+      "tools": 5,
+      "toolsWithOwner": 5,
+      "toolsWithBackup": 5
     }
   },
   "privileged": {
