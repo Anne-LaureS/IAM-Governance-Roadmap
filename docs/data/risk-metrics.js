@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 14:27",
+  "generatedAt": "2026-11-29 17:46",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -1153,7 +1153,19 @@ window.RISK_METRICS = {
       "alibiRoles": 12,
       "campaignLines": 32,
       "revocations": 3,
-      "riskAccounts": null
+      "riskAccounts": null,
+      "namingRate": 100.0,
+      "recomputed": {
+        "namingRate": "recalculé le 2026-11-29 par scripts/Get-HistoricalReplay.ps1 : outil actuel sur les données du commit 0282773 (20 rôles sur 20)"
+      },
+      "unavailable": {
+        "sodCritical": "règles sans niveau",
+        "sodOverdue": "règles sans niveau",
+        "privilegedNominative": "pas d'inventaire",
+        "leaversSlaRate": "aucun départ horodaté",
+        "mfaRate": "contrôle ultérieur",
+        "riskAccounts": "pas d'inventaire"
+      }
     },
     {
       "label": "Lab enrichi",
@@ -1165,7 +1177,19 @@ window.RISK_METRICS = {
       "alibiRoles": 24,
       "campaignLines": 166,
       "revocations": 15,
-      "riskAccounts": 7
+      "riskAccounts": 7,
+      "namingRate": 86.9,
+      "privilegedNominative": 15,
+      "recomputed": {
+        "namingRate": "recalculé le 2026-11-29 par scripts/Get-HistoricalReplay.ps1 : outils actuels sur les données du commit f65dd94 (53 rôles sur 61)",
+        "privilegedNominative": "recalculé le 2026-11-29 par scripts/Get-HistoricalReplay.ps1 : outils actuels sur les données du commit f65dd94"
+      },
+      "unavailable": {
+        "sodCritical": "règles sans niveau",
+        "sodOverdue": "règles sans niveau",
+        "leaversSlaRate": "aucun départ horodaté",
+        "mfaRate": "contrôle ultérieur"
+      }
     },
     {
       "label": "SoD qualifiée",
@@ -1182,7 +1206,10 @@ window.RISK_METRICS = {
       "alibiRoles": 24,
       "campaignLines": 166,
       "revocations": 15,
-      "riskAccounts": 7
+      "riskAccounts": 7,
+      "unavailable": {
+        "mfaRate": "contrôle ultérieur"
+      }
     },
     {
       "label": "Archétypes complets",

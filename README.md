@@ -132,16 +132,20 @@ l'échantillon du lab initial (6 lignes traitées, 6 succès).
 | Applications auditées | 8 | 20 | 20 | 21 |
 | Personnes distinctes | 21 | 92 | 92 | 92 |
 | Violations SoD | 3 | 14 | 17 | 21 |
-| dont Critique | non mesuré | non mesuré | 9 | 10 |
-| SoD hors délai (au 28/11/2026) | non mesuré | non mesuré | 0 | 0 |
-| Rôles conformes à la convention de nommage | non mesuré | non mesuré | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) |
-| Rôle Admin sur un compte nominatif | non mesuré | non mesuré | 15 (sur 23) | 15 (sur 23) |
-| Départs désactivés sous 24 h | non mesuré | non mesuré | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
-| Applications Okta avec le MFA exigé par leur criticité | non mesuré | non mesuré | non mesuré | 4 sur 5 (80 %) |
+| dont Critique | — ¹ | — ¹ | 9 | 10 |
+| SoD hors délai (au 28/11/2026) | — ¹ | — ¹ | 0 | 0 |
+| Rôles conformes à la convention de nommage | 100 % (20 sur 20) * | 86,9 % (53 sur 61) * | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) |
+| Rôle Admin sur un compte nominatif | — ² | 15 * | 15 (sur 23) | 15 (sur 23) |
+| Départs désactivés sous 24 h | — ³ | — ³ | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
+| Applications Okta avec le MFA exigé par leur criticité | — ⁴ | — ⁴ | — ⁴ | 4 sur 5 (80 %) |
 | Candidats rôles alibi | 12 | 24 | 24 | 26 |
 | Lignes de la campagne | 32 | 166 | 166 | 177 |
 | Révocations produites | 3 | 15 | 15 | 15 |
-| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | non mesuré | 7 | 7 | 7 |
+| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | — ² | 7 | 7 | 7 |
+
+\* Recalculé a posteriori : les outils actuels rejoués sur les données de l'époque, extraites de l'historique git ([`scripts/Get-HistoricalReplay.ps1`](scripts/Get-HistoricalReplay.ps1), qui vérifie d'abord que le périmètre reconstitué redonne celui publié).
+
+Non mesurable à cette date : ¹ les règles SoD n'avaient pas encore de niveau (le leur attribuer aujourd'hui serait une reconstruction) ; ² pas encore d'inventaire des comptes ni de registre des comptes techniques ; ³ aucun départ horodaté ; ⁴ contrôle du MFA introduit après cet instantané (les politiques Okta de l'époque n'ont pas été relevées).
 
 Les 3 violations de plus de l'instantané « SoD qualifiée » viennent de 3 règles ajoutées au statut
 « À valider » (KYC, Risques, SecOps). Les 4 de plus d'« Archétypes complets » viennent des 4 archétypes
