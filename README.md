@@ -124,7 +124,7 @@ s'explique par un changement de périmètre ou de règles : ce n'est pas encore 
 ![JML succès](https://img.shields.io/badge/JML%20lab%20initial-100%25-2ea44f?style=for-the-badge)
 ![MFA](https://img.shields.io/badge/MFA%20par%20criticit%C3%A9-4%2F5%20conformes-007DC1?style=for-the-badge&logo=okta&logoColor=white)
 ![Bastion](https://img.shields.io/badge/Sessions%20bastion-4%2F4%20conformes-2ea44f?style=for-the-badge)
-![Identités non humaines](https://img.shields.io/badge/Identit%C3%A9s%20non%20humaines-4%2F11%20conformes-orange?style=for-the-badge)
+![Identités non humaines](https://img.shields.io/badge/Identit%C3%A9s%20non%20humaines-5%2F11%20conformes-orange?style=for-the-badge)
 
 Les 4 premiers badges portent sur l'instantané « Archétypes complets » ; le badge JML porte sur
 l'échantillon du lab initial (6 lignes traitées, 6 succès).

@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 19:34",
+  "generatedAt": "2026-11-29 20:50",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -467,8 +467,8 @@ window.RISK_METRICS = {
   },
   "nhi": {
     "total": 11,
-    "compliant": 4,
-    "high": 4,
+    "compliant": 5,
+    "high": 3,
     "medium": 1,
     "disabled": 2,
     "byKind": [
@@ -478,18 +478,13 @@ window.RISK_METRICS = {
         "compliant": 3
       },
       {
+        "kind": "Application de service Okta",
+        "count": 2,
+        "compliant": 2
+      },
+      {
         "kind": "Compte de test de l'annuaire",
         "count": 2,
-        "compliant": 0
-      },
-      {
-        "kind": "Application de service Okta",
-        "count": 1,
-        "compliant": 1
-      },
-      {
-        "kind": "Jeton d'API Okta",
-        "count": 1,
         "compliant": 0
       }
     ],
@@ -514,13 +509,6 @@ window.RISK_METRICS = {
         "risk": "Élevé",
         "findings": "Jamais utilisé",
         "reviewer": "Olivier Bourgeois"
-      },
-      {
-        "identity": "iam-lab-nhi-inventaire",
-        "kind": "Jeton d'API Okta",
-        "risk": "Élevé",
-        "findings": "Sans propriétaire ; Jeton avec les droits d'un super administrateur (SUPER_ADMIN) ; Utilisable depuis n'importe quel réseau (ANYWHERE) ; Absent du registre des comptes techniques",
-        "reviewer": "Comité des accès (RSSI)"
       },
       {
         "identity": "svc-monitoring",
