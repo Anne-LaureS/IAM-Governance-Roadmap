@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 12:50",
+  "generatedAt": "2026-11-29 13:14",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -156,6 +156,18 @@ window.RISK_METRICS = {
         "level": "Non sensible",
         "count": 1,
         "applications": "Marketing"
+      }
+    ],
+    "iamTools": [
+      {
+        "application": "midPoint",
+        "criticality": "Très élevé",
+        "reason": "Outil IGA : attribue et retire les rôles, y compris ceux des applications Très élevé (Paiements-SEPA, CoreBanking…), et écrit dans l'Active Directory."
+      },
+      {
+        "application": "Bastion",
+        "criticality": "Très élevé",
+        "reason": "Bastion d'administration (Guacamole) : ouvre des sessions sur le contrôleur de domaine avec un compte administrateur du domaine injecté depuis le coffre."
       }
     ],
     "families": [

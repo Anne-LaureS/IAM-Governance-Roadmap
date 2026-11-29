@@ -44,7 +44,8 @@ mindmap
     Automatisation
       "IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers"
     PAM
-      "IAM-JIT-PAM<br/>accès juste-à-temps, coffre,<br/>bastion d'administration"
+      "IAM-JIT-PAM<br/>accès juste-à-temps,<br/>coffre de secrets, rotation"
+      "Bastion Apache Guacamole<br/>sessions RDP enregistrées,<br/>connexion Okta + MFA"
     Authentification
       "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint"
       "AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP"
@@ -59,7 +60,7 @@ mindmap
 | **1. Visibilité** | Savoir qui a accès à quoi, sans supposition | [LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit) | Export d'audit couvrant 100% du périmètre pilote |
 | **2. Gouvernance** | Détecter les cumuls à risque, nettoyer les rôles inutilisés, faire arbitrer les propriétaires d'accès | [IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification) | 1<sup>ère</sup> campagne de recertification bouclée, violations SoD ramenées à zéro sur le pilote |
 | **3. Automatisation** | Ne plus dépendre d'une action manuelle pour créer, modifier ou couper un accès | [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle) | Cycle Joiner/Mover/Leaver exécuté sans intervention manuelle sur le périmètre pilote |
-| **4. PAM** | Maîtriser les accès à privilège dans la durée (accès temporaire) et les secrets partagés (stockage, rotation) | [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM) | Accès juste-à-temps opérationnel + au moins un secret de compte de service géré (stocké, retiré, tourné) sur le périmètre pilote |
+| **4. PAM** | Maîtriser les accès à privilège dans la durée (accès temporaire), les secrets partagés (stockage, rotation) et les sessions d'administration (bastion) | [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM), bastion Apache Guacamole | Accès juste-à-temps opérationnel + au moins un secret de compte de service géré (stocké, retiré, tourné) + administration du contrôleur de domaine uniquement par le bastion, sessions enregistrées |
 | **5. Authentification** | Fiabiliser et documenter le diagnostic de la porte d'entrée, moderne et legacy | [Okta-SSO-Debug-Lab](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab), [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab) | Runbooks de debug adoptés par le support N2, temps de résolution d'incident d'auth réduit |
 | **6. Pilotage continu** | Maintenir la gouvernance dans la durée, pas juste au lancement | Comité de pilotage + KPIs (voir plus bas) | Cycle de recertification récurrent, KPIs suivis en continu |
 
