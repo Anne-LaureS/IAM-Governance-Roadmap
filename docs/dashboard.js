@@ -248,6 +248,12 @@
         li.appendChild(document.createTextNode(c.applications));
         ul.appendChild(li);
       });
+      (rm.iamTools || []).forEach(function (t) {
+        var li = el("li");
+        li.appendChild(el("b", { text: t.criticality + ", outil d'administration des accès : " }));
+        li.appendChild(document.createTextNode(t.application + " — " + t.reason));
+        ul.appendChild(li);
+      });
     }
     var ow = rm.owners;
     if (ow) {

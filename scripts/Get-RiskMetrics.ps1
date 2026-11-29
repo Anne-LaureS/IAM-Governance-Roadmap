@@ -24,6 +24,7 @@
                             bastion-lab\Bastion_Session_Audit.csv (sessions du bastion)
       IAM-JML-Lifecycle     sample-data\Leaver_Evidence.csv (délai de désactivation des départs)
       Okta-SSO-Debug-Lab    mfa-par-criticite\sample-data\Okta_Mfa_Compliance.csv (MFA exigé par criticité)
+                            mfa-par-criticite\iam-tools-criticality.json (criticité de midPoint et du bastion)
 
     Produit docs\data\risk-metrics.js (chargé par la page) et docs\data\risk-metrics.json (même
     contenu, pour d'autres consommateurs), et met à jour docs\data\history.json : une entrée par
@@ -171,6 +172,14 @@ if (Test-Path $critPath) {
         $g = @($apps | Where-Object Criticality -eq $c)
         [PSCustomObject]@{ level = $c; count = $g.Count; applications = (($g.Application | Sort-Object) -join ', ') }
     })
+}
+# Outils d'administration des accès (midPoint, bastion) : hors du catalogue métier, ils héritent de la
+# criticité la plus haute des applications qu'ils administrent (Okta-SSO-Debug-Lab, facultatif).
+$toolsPath = Join-Path $OktaPath "mfa-par-criticite\iam-tools-criticality.json"
+$iamTools = @()
+if (Test-Path $toolsPath) {
+    $iamTools = @((Get-Content $toolsPath -Raw -Encoding UTF8 | ConvertFrom-Json).Applications | ForEach-Object {
+        [PSCustomObject]@{ application = $_.Application; criticality = $_.Criticality; reason = $_.Reason } })
 }
 # Propriétaires des applications (app-owners.json, régénéré depuis la CMDB par Sync-FromCmdb.ps1)
 $ownersPath = Join-Path $SourcePath "app-owners.json"
@@ -341,7 +350,7 @@ $metrics = [ordered]@{
     }
     campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality; review = $review }
     remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue; verification = $verification }
-    roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming; owners = $owners }
+    roleModel   = [ordered]@{ criticality = $criticality; iamTools = @($iamTools); families = $families; naming = $naming; owners = $owners }
     privileged  = $privileged
     leavers     = $leavers
     bastion     = $bastion
