@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-28 22:43",
+  "generatedAt": "2026-11-29 01:04",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -279,6 +279,12 @@ window.RISK_METRICS = {
           "suggestion": "SecOps-Admin"
         }
       ]
+    },
+    "owners": {
+      "applications": 21,
+      "withOwner": 21,
+      "withBackup": 21,
+      "fromCmdb": true
     }
   },
   "privileged": {

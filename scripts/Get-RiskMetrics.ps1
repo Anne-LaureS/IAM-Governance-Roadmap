@@ -171,6 +171,19 @@ if (Test-Path $critPath) {
         [PSCustomObject]@{ level = $c; count = $g.Count; applications = (($g.Application | Sort-Object) -join ', ') }
     })
 }
+# Propriétaires des applications (app-owners.json, régénéré depuis la CMDB par Sync-FromCmdb.ps1)
+$ownersPath = Join-Path $SourcePath "app-owners.json"
+$owners = $null
+if (Test-Path $ownersPath) {
+    $ownerApps = @((Get-Content $ownersPath -Raw -Encoding UTF8 | ConvertFrom-Json).Applications)
+    $known = @($applications)
+    $owners = [ordered]@{
+        applications = $known.Count
+        withOwner    = @($known | Where-Object { $a = $_; $ownerApps | Where-Object { $_.Application -eq $a -and $_.Owner } }).Count
+        withBackup   = @($known | Where-Object { $a = $_; $ownerApps | Where-Object { $_.Application -eq $a -and $_.Backup } }).Count
+        fromCmdb     = [bool](Get-Content $ownersPath -Raw -Encoding UTF8).Contains('Sync-FromCmdb.ps1')
+    }
+}
 $familyRows = Read-Optional (Join-Path $RoleAuditPath "Role_Family_Mapping.csv")
 $families = @($familyRows | Group-Object Family | Sort-Object Count -Descending |
     ForEach-Object { [PSCustomObject]@{ family = $_.Name; privilegeLevel = $_.Group[0].PrivilegeLevel; count = $_.Count } })
@@ -313,7 +326,7 @@ $metrics = [ordered]@{
     }
     campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality; review = $review }
     remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue; verification = $verification }
-    roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming }
+    roleModel   = [ordered]@{ criticality = $criticality; families = $families; naming = $naming; owners = $owners }
     privileged  = $privileged
     leavers     = $leavers
     mfa         = $mfa
@@ -378,6 +391,7 @@ Write-Host ("  SoD : {0} ; alibi : {1} ; comptes à risque : {2} ; campagne : {3
 if ($naming) { Write-Host ("  nommage : {0} / {1} rôles conformes ({2} %)" -f $naming.compliant, $naming.total, $naming.rate) }
 if ($privileged) { Write-Host ("  privilèges : {0} comptes avec un rôle Admin, dont {1} nominatifs ; {2} / {3} comptes conformes" -f $privileged.withRoles, $privileged.nominative, $privileged.compliant, $privileged.examined) }
 if ($leavers) { Write-Host ("  départs : {0} / {1} sous {2} h ; délai moyen {3} h, maximum {4} h" -f $leavers.withinSla, $leavers.measured, $leavers.slaHours, $leavers.avgDelay, $leavers.maxDelay) }
+if ($owners) { Write-Host ("  propriétaires : {0} / {1} applications avec propriétaire, {2} avec suppléant" -f $owners.withOwner, $owners.applications, $owners.withBackup) }
 if ($mfa) { Write-Host ("  MFA : {0} / {1} applications Okta conformes à leur criticité ({2} %)" -f $mfa.compliant, $mfa.checked, $mfa.rate) }
 if ($criticality) { Write-Host ("  criticité : " + (($criticality | ForEach-Object { "$($_.level) $($_.count)" }) -join ', ')) }
 Write-Host ("  au {0} : SoD Critique {1}, hors délai {2}, à valider {3} ; dérogations actives {4}, expirées {5} ; révocations hors délai {6}" -f $SnapshotDate, ($sodByLevel | Where-Object level -eq 'Critique').count, $sodOverdue, $sodPending, $exceptions.active, $exceptions.expired, $remOverdue)
