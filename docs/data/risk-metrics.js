@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 13:14",
+  "generatedAt": "2026-11-29 14:27",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -532,51 +532,7 @@ window.RISK_METRICS = {
         "count": 1
       },
       {
-        "rule": "Risques — Admin + Analyste",
-        "count": 1
-      },
-      {
-        "rule": "Opérateur Coeur bancaire + Validateur KYC",
-        "count": 1
-      },
-      {
-        "rule": "KYC — Analyste + Validateur",
-        "count": 1
-      },
-      {
-        "rule": "ITSM — Déploiement + Approbateur des changements",
-        "count": 1
-      },
-      {
-        "rule": "IT — Admin IT + Admin Sécurité",
-        "count": 1
-      },
-      {
-        "rule": "IAM — Provisioning + Approbateur des accès",
-        "count": 1
-      },
-      {
-        "rule": "IAM — Création de comptes + Approbateur des accès",
-        "count": 1
-      },
-      {
-        "rule": "ERP — Modification des tiers + Approbateur",
-        "count": 1
-      },
-      {
-        "rule": "ERP — Admin ERP + accès Comptabilite",
-        "count": 1
-      },
-      {
-        "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
-        "count": 1
-      },
-      {
-        "rule": "Crédit — Analyste + Décisionnaire",
-        "count": 1
-      },
-      {
-        "rule": "Comptabilité — Admin Comptabilite + accès ERP",
+        "rule": "Admin cross-métier — CRM + SIRH",
         "count": 1
       },
       {
@@ -584,7 +540,51 @@ window.RISK_METRICS = {
         "count": 1
       },
       {
-        "rule": "Admin cross-métier — CRM + SIRH",
+        "rule": "Comptabilité — Admin Comptabilite + accès ERP",
+        "count": 1
+      },
+      {
+        "rule": "Crédit — Analyste + Décisionnaire",
+        "count": 1
+      },
+      {
+        "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
+        "count": 1
+      },
+      {
+        "rule": "ERP — Admin ERP + accès Comptabilite",
+        "count": 1
+      },
+      {
+        "rule": "ERP — Modification des tiers + Approbateur",
+        "count": 1
+      },
+      {
+        "rule": "IAM — Création de comptes + Approbateur des accès",
+        "count": 1
+      },
+      {
+        "rule": "IAM — Provisioning + Approbateur des accès",
+        "count": 1
+      },
+      {
+        "rule": "IT — Admin IT + Admin Sécurité",
+        "count": 1
+      },
+      {
+        "rule": "ITSM — Déploiement + Approbateur des changements",
+        "count": 1
+      },
+      {
+        "rule": "KYC — Analyste + Validateur",
+        "count": 1
+      },
+      {
+        "rule": "Opérateur Coeur bancaire + Validateur KYC",
+        "count": 1
+      },
+      {
+        "rule": "Risques — Admin + Analyste",
         "count": 1
       },
       {
@@ -1067,12 +1067,12 @@ window.RISK_METRICS = {
         "count": 1
       },
       {
-        "severity": "Faible",
-        "count": 1
-      },
-      {
         "severity": "Moyenne",
         "count": 6
+      },
+      {
+        "severity": "Faible",
+        "count": 1
       }
     ],
     "items": [
