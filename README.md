@@ -39,7 +39,7 @@ mindmap
     Visibilité
       "LDAP-App-Role-Audit<br/>audit des rôles, familles,<br/>convention de nommage"
     Gouvernance
-      "IAM-Access-Recertification<br/>SoD, recertification,<br/>révocations vérifiées"
+      "IAM-Access-Recertification<br/>SoD, recertification, révocations<br/>vérifiées, identités non humaines"
       "midPoint, outil IGA<br/>SoD native, certification,<br/>révocation appliquée dans l'AD"
       "CMDB de lab<br/>catalogue des applications,<br/>propriétaires, relances par courrier"
     Automatisation
