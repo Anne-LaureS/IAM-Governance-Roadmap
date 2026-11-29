@@ -46,11 +46,11 @@ mindmap
       "IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers"
     PAM
       "IAM-JIT-PAM<br/>accès juste-à-temps,<br/>coffre de secrets, rotation"
-      "Bastion Apache Guacamole<br/>sessions RDP enregistrées,<br/>connexion Okta + MFA"
+      "Bastion Apache Guacamole<br/>sessions RDP enregistrées,<br/>Okta + MFA, alerte Wazuh si contourné"
     Authentification
       "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint"
       "AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP"
-      "Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s"
+      "Kubernetes-Kind-HA-Lab<br/>SSO Okta devant les services,<br/>SIEM Wazuh, RDP hors bastion"
 ```
 
 ## 🛣️ Roadmap en phases
