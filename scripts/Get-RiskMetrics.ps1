@@ -25,7 +25,7 @@
                             bastion-lab\Bastion_Session_Audit.csv (sessions du bastion)
       IAM-JML-Lifecycle     sample-data\Leaver_Evidence.csv (délai de désactivation des départs)
       Okta-SSO-Debug-Lab    mfa-par-criticite\sample-data\Okta_Mfa_Compliance.csv (MFA exigé par criticité)
-                            mfa-par-criticite\iam-tools-criticality.json (criticité de midPoint et du bastion)
+                            (criticité des outils d'administration des accès : app-criticality.json, AdminTools)
 
     Produit docs\data\risk-metrics.js (chargé par la page) et docs\data\risk-metrics.json (même
     contenu, pour d'autres consommateurs), et met à jour docs\data\history.json : une entrée par
@@ -193,13 +193,12 @@ if (Test-Path $critPath) {
         [PSCustomObject]@{ level = $c; count = $g.Count; applications = (($g.Application | Sort-Object) -join ', ') }
     })
 }
-# Outils d'administration des accès (midPoint, bastion) : hors du catalogue métier, ils héritent de la
-# criticité la plus haute des applications qu'ils administrent (Okta-SSO-Debug-Lab, facultatif).
-$toolsPath = Join-Path $OktaPath "mfa-par-criticite\iam-tools-criticality.json"
+# Outils d'administration des accès (midPoint, bastion, coffre, Okta, Wazuh) : déclarés dans la CMDB à part
+# du catalogue métier, classés par Update-AppCriticality.ps1 (AdminTools de app-criticality.json).
 $iamTools = @()
-if (Test-Path $toolsPath) {
-    $iamTools = @((Get-Content $toolsPath -Raw -Encoding UTF8 | ConvertFrom-Json).Applications | ForEach-Object {
-        [PSCustomObject]@{ application = $_.Application; criticality = $_.Criticality; reason = $_.Reason } })
+if (Test-Path $critPath) {
+    $iamTools = @(@((Get-Content $critPath -Raw -Encoding UTF8 | ConvertFrom-Json).AdminTools) | Where-Object { $_ } | ForEach-Object {
+        [PSCustomObject]@{ application = $_.Application; criticality = $_.Criticality; reason = "$($_.Note) ; $($_.Criteria)" } })
 }
 # Propriétaires des applications (app-owners.json, régénéré depuis la CMDB par Sync-FromCmdb.ps1)
 $ownersPath = Join-Path $SourcePath "app-owners.json"
@@ -212,6 +211,14 @@ if (Test-Path $ownersPath) {
         withOwner    = @($known | Where-Object { $a = $_; $ownerApps | Where-Object { $_.Application -eq $a -and $_.Owner } }).Count
         withBackup   = @($known | Where-Object { $a = $_; $ownerApps | Where-Object { $_.Application -eq $a -and $_.Backup } }).Count
         fromCmdb     = [bool](Get-Content $ownersPath -Raw -Encoding UTF8).Contains('Sync-FromCmdb.ps1')
+    }
+    # Outils d'administration des accès : propriétaire et suppléant tenus dans la même CMDB.
+    $toolsPath = Join-Path $SourcePath "admin-tools.json"
+    if (Test-Path $toolsPath) {
+        $toolDefs = @((Get-Content $toolsPath -Raw -Encoding UTF8 | ConvertFrom-Json).Tools)
+        $owners.tools           = $toolDefs.Count
+        $owners.toolsWithOwner  = @($toolDefs | Where-Object Owner).Count
+        $owners.toolsWithBackup = @($toolDefs | Where-Object Backup).Count
     }
 }
 $familyRows = Read-Optional (Join-Path $RoleAuditPath "Role_Family_Mapping.csv")
@@ -455,7 +462,7 @@ Write-Host ("  SoD : {0} ; alibi : {1} ; comptes à risque : {2} ; campagne : {3
 if ($naming) { Write-Host ("  nommage : {0} / {1} rôles conformes ({2} %)" -f $naming.compliant, $naming.total, $naming.rate) }
 if ($privileged) { Write-Host ("  privilèges : {0} comptes avec un rôle Admin, dont {1} nominatifs ; {2} / {3} comptes conformes" -f $privileged.withRoles, $privileged.nominative, $privileged.compliant, $privileged.examined) }
 if ($leavers) { Write-Host ("  départs : {0} / {1} sous {2} h ; délai moyen {3} h, maximum {4} h" -f $leavers.withinSla, $leavers.measured, $leavers.slaHours, $leavers.avgDelay, $leavers.maxDelay) }
-if ($owners) { Write-Host ("  propriétaires : {0} / {1} applications avec propriétaire, {2} avec suppléant" -f $owners.withOwner, $owners.applications, $owners.withBackup) }
+if ($owners) { Write-Host ("  propriétaires : {0} / {1} applications avec propriétaire, {2} avec suppléant ; {3} / {4} outils d'administration des accès" -f $owners.withOwner, $owners.applications, $owners.withBackup, $owners.toolsWithOwner, $owners.tools) }
 if ($bastion) { Write-Host ("  bastion : {0} / {1} sessions conformes, {2} enregistrées ; RDP hors bastion : {3}" -f $bastion.compliant, $bastion.sessions, $bastion.recorded, $bastion.directRdp) }
 if ($nhi) { Write-Host ("  identités non humaines : {0} / {1} conformes, {2} à risque élevé, {3} moyen, {4} désactivées" -f $nhi.compliant, $nhi.total, $nhi.high, $nhi.medium, $nhi.disabled) }
 if ($mfa) { Write-Host ("  MFA : {0} / {1} applications Okta conformes à leur criticité ({2} %)" -f $mfa.compliant, $mfa.checked, $mfa.rate) }
