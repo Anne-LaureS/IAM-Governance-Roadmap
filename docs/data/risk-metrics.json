@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29 18:45",
+  "generatedAt": "2026-11-29 19:34",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -467,14 +467,15 @@
   },
   "nhi": {
     "total": 11,
-    "compliant": 2,
-    "high": 6,
-    "medium": 3,
+    "compliant": 4,
+    "high": 4,
+    "medium": 1,
+    "disabled": 2,
     "byKind": [
       {
         "kind": "Compte de service de l'annuaire",
         "count": 7,
-        "compliant": 2
+        "compliant": 3
       },
       {
         "kind": "Compte de test de l'annuaire",
@@ -484,7 +485,7 @@
       {
         "kind": "Application de service Okta",
         "count": 1,
-        "compliant": 0
+        "compliant": 1
       },
       {
         "kind": "Jeton d'API Okta",
@@ -494,39 +495,25 @@
     ],
     "items": [
       {
-        "identity": "iam-debug-m2m",
-        "kind": "Application de service Okta",
-        "risk": "Élevé",
-        "findings": "Sans propriétaire ; Absent du registre des comptes techniques",
-        "reviewer": "Comité des accès (RSSI)"
-      },
-      {
         "identity": "svc-backup",
         "kind": "Compte de service de l'annuaire",
         "risk": "Élevé",
-        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
-        "reviewer": "Comité des accès (RSSI)"
+        "findings": "Jamais utilisé",
+        "reviewer": "Olivier Bourgeois"
       },
       {
         "identity": "svc-batch-sepa",
         "kind": "Compte de service de l'annuaire",
         "risk": "Élevé",
-        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
-        "reviewer": "Comité des accès (RSSI)"
+        "findings": "Jamais utilisé",
+        "reviewer": "Marion Riviere"
       },
       {
         "identity": "svc-deploy",
         "kind": "Compte de service de l'annuaire",
         "risk": "Élevé",
-        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
-        "reviewer": "Comité des accès (RSSI)"
-      },
-      {
-        "identity": "svc-midpoint",
-        "kind": "Compte de service de l'annuaire",
-        "risk": "Élevé",
-        "findings": "Secret hors coffre",
-        "reviewer": "Lucas Baron"
+        "findings": "Jamais utilisé",
+        "reviewer": "Olivier Bourgeois"
       },
       {
         "identity": "iam-lab-nhi-inventaire",
@@ -539,22 +526,8 @@
         "identity": "svc-monitoring",
         "kind": "Compte de service de l'annuaire",
         "risk": "Moyen",
-        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
-        "reviewer": "Comité des accès (RSSI)"
-      },
-      {
-        "identity": "btest",
-        "kind": "Compte de test de l'annuaire",
-        "risk": "Moyen",
-        "findings": "Propriétaire non nominatif (« IT ») ; Compte de test actif",
-        "reviewer": "Comité des accès (RSSI)"
-      },
-      {
-        "identity": "svc-vault-test",
-        "kind": "Compte de test de l'annuaire",
-        "risk": "Moyen",
-        "findings": "Propriétaire non nominatif (« IT ») ; Compte de test actif ; Jamais utilisé",
-        "reviewer": "Comité des accès (RSSI)"
+        "findings": "Jamais utilisé",
+        "reviewer": "Stella Laporte"
       }
     ]
   },

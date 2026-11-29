@@ -59,7 +59,7 @@
     M.privileged ? { label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
       sub: "sur " + n(M.privileged.withRoles) + " comptes avec un rôle Admin ; " + n(M.privileged.dedicated) + " comptes dédiés" } : null,
     M.nhi ? { label: "Identités non humaines conformes", value: n(M.nhi.compliant) + " / " + n(M.nhi.total),
-      sub: n(M.nhi.high) + " à risque élevé ; comptes de service et de test, jetons et applications Okta" } : null,
+      sub: n(M.nhi.high) + " à risque élevé" + (M.nhi.disabled ? ", " + n(M.nhi.disabled) + " désactivées" : "") + " ; comptes de service et de test, jetons et applications Okta" } : null,
     { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) +
       (function () {
         var hp = M.campaign.review && (M.campaign.review.byPriority || []).filter(function (p) { return p.priority === "Haute"; })[0];
@@ -327,7 +327,8 @@
         bars(document.getElementById("nhi-bars"), [
           { label: "Risque élevé", count: nh.high, cls: "lvl-high" },
           { label: "Risque moyen", count: nh.medium, cls: "lvl-mid" },
-          { label: "Conformes", count: nh.compliant, cls: "lvl-low" }
+          { label: "Conformes", count: nh.compliant, cls: "lvl-low" },
+          { label: "Désactivées (à supprimer après la quarantaine)", count: nh.disabled || 0, cls: "lvl-mid" }
         ], "label");
         document.getElementById("nhi-hint").textContent =
           n(nh.compliant) + " identité(s) conforme(s) sur " + n(nh.total) + " (" +
