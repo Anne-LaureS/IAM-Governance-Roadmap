@@ -105,6 +105,7 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Taux de rôles conformes à la convention de nommage, écarts et noms suggérés | `Naming_Convention_Report.csv` (LDAP-App-Role-Audit) |
 | Comptes à privilèges : rôle Admin sur compte nominatif, hors catalogue, de test actifs | `Privileged_Account_Review.csv` (IAM-JIT-PAM) |
 | Sessions d'administration par le bastion : conformes (ticket valide, enregistrées), accès de secours, RDP sur le DC hors bastion | `bastion-lab/Bastion_Session_Audit.csv` (IAM-JIT-PAM) |
+| Identités non humaines conformes à leur politique (propriétaire, secret récent et sous coffre, usage, déclaration ; jetons et applications de service Okta), et à risque élevé | `nhi/NHI_Review.csv` (IAM-Access-Recertification) |
 | Départs désactivés dans les 24 h suivant l'évènement RH, délai moyen et maximum | `sample-data/Leaver_Evidence.csv` (IAM-JML-Lifecycle) |
 | Applications dont la politique d'authentification Okta exige le MFA attendu par leur criticité | `mfa-par-criticite/sample-data/Okta_Mfa_Compliance.csv` (Okta-SSO-Debug-Lab) |
 | Volume de Joiners/Movers/Leavers traités, taux de succès | `JML_Run_Report.csv` (IAM-JML-Lifecycle) |
@@ -123,6 +124,7 @@ s'explique par un changement de périmètre ou de règles : ce n'est pas encore 
 ![JML succès](https://img.shields.io/badge/JML%20lab%20initial-100%25-2ea44f?style=for-the-badge)
 ![MFA](https://img.shields.io/badge/MFA%20par%20criticit%C3%A9-4%2F5%20conformes-007DC1?style=for-the-badge&logo=okta&logoColor=white)
 ![Bastion](https://img.shields.io/badge/Sessions%20bastion-4%2F4%20conformes-2ea44f?style=for-the-badge)
+![Identités non humaines](https://img.shields.io/badge/Identit%C3%A9s%20non%20humaines-2%2F11%20conformes-b4302a?style=for-the-badge)
 
 Les 4 premiers badges portent sur l'instantané « Archétypes complets » ; le badge JML porte sur
 l'échantillon du lab initial (6 lignes traitées, 6 succès).
@@ -201,7 +203,7 @@ IAM-Access-Recertification (CSV)
   `app-criticality.json` et l'audit des rôles
   (IAM-Access-Recertification), plus, s'ils sont présents dans les dépôts voisins,
   `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` (LDAP-App-Role-Audit, `-RoleAuditPath`) et
-  `Privileged_Account_Review.csv` et `bastion-lab/Bastion_Session_Audit.csv` (IAM-JIT-PAM, `-PamPath`), `sample-data/Leaver_Evidence.csv`
+  `nhi/NHI_Review.csv` (revue des identités non humaines), `Privileged_Account_Review.csv` et `bastion-lab/Bastion_Session_Audit.csv` (IAM-JIT-PAM, `-PamPath`), `sample-data/Leaver_Evidence.csv`
   (IAM-JML-Lifecycle, `-JmlPath`) et `Okta_Mfa_Compliance.csv` (Okta-SSO-Debug-Lab, `-OktaPath`) : tous produits par les outils du portfolio. Aucun chiffre n'est
   saisi à la main.
 - **Historique :** `docs/data/history.json` garde un instantané par libellé. Le « lab initial » a été
