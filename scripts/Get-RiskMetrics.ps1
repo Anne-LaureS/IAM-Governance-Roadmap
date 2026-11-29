@@ -102,6 +102,25 @@ foreach ($k in $files.Keys) {
 
 function Read-Source { param([string]$Key) @(Import-Csv (Join-Path $SourcePath $files[$Key])) }
 
+function ConvertTo-CountOrder {
+    # Groupes (Group-Object) par effectif décroissant, puis par nom. L'ordre doit être le même partout :
+    # Group-Object renvoie ses groupes triés par nom sous PowerShell 7 mais dans l'ordre d'apparition
+    # sous Windows PowerShell 5.1, Sort-Object n'y garantit pas l'ordre des égalités, et les deux
+    # versions ne comparent pas les chaînes de la même façon. Le nom est donc comparé octet par octet
+    # (ordinal), une fois les accents retirés et en majuscules.
+    param([object[]]$Groups)
+    $keyOf = @{}
+    foreach ($g in $Groups) {
+        $d = $g.Name.Normalize([Text.NormalizationForm]::FormD)
+        $keyOf[$g.Name] = (-join ($d.ToCharArray() | Where-Object { [Globalization.CharUnicodeInfo]::GetUnicodeCategory($_) -ne 'NonSpacingMark' })).ToUpperInvariant()
+    }
+    [string[]]$keys = @($keyOf.Values | Select-Object -Unique)
+    [Array]::Sort($keys, [StringComparer]::Ordinal)
+    $rank = @{}
+    for ($i = 0; $i -lt $keys.Count; $i++) { $rank[$keys[$i]] = $i }
+    @($Groups | Sort-Object @{ Expression = { $_.Count }; Descending = $true }, @{ Expression = { $rank[$keyOf[$_.Name]] } })
+}
+
 $sod = Read-Source Sod
 $alibi = Read-Source Alibi
 $dormant = Read-Source Dormant
@@ -122,7 +141,7 @@ foreach ($row in $roleRows) {
 }
 
 # --- SoD ---
-$sodByRule = @($sod | Group-Object RuleName | Sort-Object Count -Descending | ForEach-Object { [PSCustomObject]@{ rule = $_.Name; count = $_.Count } })
+$sodByRule = @(ConvertTo-CountOrder ($sod | Group-Object RuleName) | ForEach-Object { [PSCustomObject]@{ rule = $_.Name; count = $_.Count } })
 
 # Qualification des violations (colonnes Level, Status, AppCriticality, Exception, DueDate de
 # Find-SoDViolations.ps1). Absentes d'un ancien fichier : les indicateurs valent alors 0.
@@ -195,7 +214,7 @@ if (Test-Path $ownersPath) {
     }
 }
 $familyRows = Read-Optional (Join-Path $RoleAuditPath "Role_Family_Mapping.csv")
-$families = @($familyRows | Group-Object Family | Sort-Object Count -Descending |
+$families = @(ConvertTo-CountOrder ($familyRows | Group-Object Family) |
     ForEach-Object { [PSCustomObject]@{ family = $_.Name; privilegeLevel = $_.Group[0].PrivilegeLevel; count = $_.Count } })
 $namingRows = Read-Optional (Join-Path $RoleAuditPath "Naming_Convention_Report.csv")
 $naming = $null
@@ -221,8 +240,8 @@ if ($pamRows) {
         withRoles    = $withRoles.Count
         nominative   = @($pamRows | Where-Object { $_.Findings -like 'Compte nominatif*' }).Count
         dedicated    = @($withRoles | Where-Object AccountType -eq 'Admin').Count
-        byFinding    = @($pamRows | Where-Object Compliant -eq 'Non' | Group-Object { ($_.Findings -split ' ; ')[0] -replace ' :.*', '' } |
-                        Sort-Object Count -Descending | ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
+        byFinding    = @(ConvertTo-CountOrder ($pamRows | Where-Object Compliant -eq 'Non' | Group-Object { ($_.Findings -split ' ; ')[0] -replace ' :.*', '' }) |
+                        ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
         items        = @($pamRows | Where-Object Compliant -eq 'Non' | ForEach-Object {
                         [PSCustomObject]@{ account = $_.SamAccountName; type = $_.AccountType; roles = $_.PrivilegedRoles; findings = $_.Findings } })
     }
@@ -290,8 +309,10 @@ $alibiEmpty = @($alibi | Where-Object { $_.Signal -match '^Vide' }).Count
 $alibiNear = $alibi.Count - $alibiEmpty
 
 # --- Comptes à risque ---
-$dormantBySignal = @($dormant | Group-Object Signal | Sort-Object Count -Descending | ForEach-Object { [PSCustomObject]@{ signal = $_.Name; count = $_.Count } })
-$dormantBySeverity = @($dormant | Group-Object Severity | ForEach-Object { [PSCustomObject]@{ severity = $_.Name; count = $_.Count } })
+$dormantBySignal = @(ConvertTo-CountOrder ($dormant | Group-Object Signal) | ForEach-Object { [PSCustomObject]@{ signal = $_.Name; count = $_.Count } })
+$dormantBySeverity = @($dormant | Group-Object Severity |
+    Sort-Object @{ Expression = { @{ 'Élevée' = 0; 'Moyenne' = 1; 'Faible' = 2 }[$_.Name] } } |
+    ForEach-Object { [PSCustomObject]@{ severity = $_.Name; count = $_.Count } })
 $riskAccounts = @($dormant | Select-Object -ExpandProperty SamAccountName -Unique).Count
 
 # --- Campagne ---
@@ -313,7 +334,7 @@ $review = [ordered]@{
     selfReviewAvoided = @($campaign | Where-Object { $_.ReviewerRole -like '*auto-revue*' }).Count
     byPriority        = $byPriority
     qualityFindings   = if (Test-Path (Join-Path $SourcePath "Review_Quality.csv")) { @($qualityRows | Where-Object { $_ }).Count } else { $null }   # fichier vide = 0 constat
-    qualityByType     = @($qualityRows | Where-Object { $_ } | Group-Object Finding | ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
+    qualityByType     = @(ConvertTo-CountOrder ($qualityRows | Where-Object { $_ } | Group-Object Finding) | ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
     defaultRevocations = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Révocation par défaut').Count } else { $null }
     escalations        = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Escalade').Count } else { $null }
     # Revue au fil de l'eau (New-MoverMicroCertification.ps1) : micro-campagnes déclenchées par un mover.

@@ -4,6 +4,7 @@
 ![PMO](https://img.shields.io/badge/Pilotage-Programme-6e40c9?style=for-the-badge)
 ![Compliance](https://img.shields.io/badge/Compliance-SoD%20%7C%20Audit-0078D4?style=for-the-badge)
 [![Licence MIT](https://img.shields.io/badge/Licence-MIT-0d1117?style=for-the-badge)](LICENSE)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Anne-LaureS/IAM-Governance-Roadmap/tests.yml?branch=main&style=for-the-badge&label=Tests%205.1%20%C2%B7%207&logo=githubactions&logoColor=white)](https://github.com/Anne-LaureS/IAM-Governance-Roadmap/actions/workflows/tests.yml)
 
 Le volet pilotage du portfolio IAM : comment un programme de gouvernance des accès se
 construit et se pilote en entreprise, phase par phase — avec, pour chaque phase, l'outillage
@@ -215,8 +216,31 @@ IAM-Access-Recertification (CSV)
 l'exécution JML (temps moyen, matériel non restitué) ne sont produits par aucun outil du portfolio ;
 les afficher reviendrait à les inventer. Le délai de traitement des départs, lui, est
 couvert : il vient du registre de preuve de `Disable-Leaver.ps1`, publié en exemple après deux départs
-réels traités dans le lab (un dans la cible de 24 h, un hors cible). La régénération automatique par GitHub Actions n'est pas encore
-en place : le calcul se lance à la main avec la commande ci-dessus.
+réels traités dans le lab (un dans la cible de 24 h, un hors cible). Le calcul se lance à la main
+avec la commande ci-dessus ; GitHub Actions vérifie à chaque modification que les données publiées
+en sont exactement le résultat (voir Tests).
+
+**Ordre d'affichage.** À effectif égal, les éléments d'un graphique (règles SoD, familles de rôles,
+constats, signaux) sont classés par nom, comparé octet par octet sans accents ni casse ; les gravités
+des comptes à risque vont de la plus haute à la plus basse. Ni l'ordre de
+`Group-Object` ni celui de `Sort-Object` à égalité ne sont les mêmes sous Windows PowerShell 5.1 et
+sous PowerShell 7 : sans cette règle, le dashboard changerait d'ordre selon la machine qui le calcule.
+
+## ✅ Tests
+
+Chaque push et chaque pull request lancent les tests ([`tests/`](tests/), Pester) sous **Windows
+PowerShell 5.1 et sous PowerShell 7**, avec les cinq dépôts sources récupérés à côté de celui-ci.
+
+| Fichier | Ce qu'il vérifie |
+|---|---|
+| [`Metrics.Tests.ps1`](tests/Metrics.Tests.ps1) | Les indicateurs recalculés à partir des dépôts reproduisent exactement `docs/data` (hors heure de génération) et laissent l'historique intact ; la page charge le même contenu que le JSON ; **le README ne contredit pas les données** : badges (violations SoD, dont Critique, rôles alibi, accès révoqués, MFA par criticité, sessions du bastion), camembert de la campagne et dernier instantané de l'historique |
+| [`Quality.Tests.ps1`](tests/Quality.Tests.ps1) | Analyse statique (PSScriptAnalyzer) du script, zéro avertissement avec les réglages de [`PSScriptAnalyzerSettings.psd1`](PSScriptAnalyzerSettings.psd1), et encodage UTF-8 avec BOM |
+
+```powershell
+Install-Module Pester -RequiredVersion 6.2.0 -Scope CurrentUser -SkipPublisherCheck
+Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser
+Invoke-Pester .\tests   # dépôts sources clonés à côté de celui-ci
+```
 
 ## ⚠️ Risques & dépendances
 
