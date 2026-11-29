@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 01:22",
+  "generatedAt": "2026-11-29 01:58",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -19,7 +19,7 @@ window.RISK_METRICS = {
     "namingRate": 88.1,
     "privilegedNominative": 15,
     "leaversSlaRate": 50.0,
-    "mfaRate": 66.7,
+    "mfaRate": 75.0,
     "alibiRoles": 26,
     "alibiEmpty": 2,
     "alibiNearEmpty": 24,
@@ -446,9 +446,9 @@ window.RISK_METRICS = {
     ]
   },
   "mfa": {
-    "checked": 3,
-    "compliant": 2,
-    "rate": 66.7,
+    "checked": 4,
+    "compliant": 3,
+    "rate": 75.0,
     "items": [
       {
         "application": "CoreBanking",
@@ -474,6 +474,15 @@ window.RISK_METRICS = {
         "required": "1FA",
         "policy": "Lab - Un seul facteur",
         "effective": "1FA",
+        "status": "Conforme",
+        "weakRules": ""
+      },
+      {
+        "application": "midPoint",
+        "criticality": "Très élevé",
+        "required": "2FA",
+        "policy": "Lab - MFA obligatoire",
+        "effective": "2FA",
         "status": "Conforme",
         "weakRules": ""
       }
@@ -1158,7 +1167,7 @@ window.RISK_METRICS = {
       "namingRate": 88.1,
       "privilegedNominative": 15,
       "leaversSlaRate": 50.0,
-      "mfaRate": 66.7,
+      "mfaRate": 75.0,
       "alibiRoles": 26,
       "campaignLines": 177,
       "revocations": 15,
