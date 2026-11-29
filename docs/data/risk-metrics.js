@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 17:46",
+  "generatedAt": "2026-11-29 18:45",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -464,6 +464,99 @@ window.RISK_METRICS = {
     "breakGlass": 0,
     "directRdp": 0,
     "dcLogons": 8
+  },
+  "nhi": {
+    "total": 11,
+    "compliant": 2,
+    "high": 6,
+    "medium": 3,
+    "byKind": [
+      {
+        "kind": "Compte de service de l'annuaire",
+        "count": 7,
+        "compliant": 2
+      },
+      {
+        "kind": "Compte de test de l'annuaire",
+        "count": 2,
+        "compliant": 0
+      },
+      {
+        "kind": "Application de service Okta",
+        "count": 1,
+        "compliant": 0
+      },
+      {
+        "kind": "Jeton d'API Okta",
+        "count": 1,
+        "compliant": 0
+      }
+    ],
+    "items": [
+      {
+        "identity": "iam-debug-m2m",
+        "kind": "Application de service Okta",
+        "risk": "Élevé",
+        "findings": "Sans propriétaire ; Absent du registre des comptes techniques",
+        "reviewer": "Comité des accès (RSSI)"
+      },
+      {
+        "identity": "svc-backup",
+        "kind": "Compte de service de l'annuaire",
+        "risk": "Élevé",
+        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
+        "reviewer": "Comité des accès (RSSI)"
+      },
+      {
+        "identity": "svc-batch-sepa",
+        "kind": "Compte de service de l'annuaire",
+        "risk": "Élevé",
+        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
+        "reviewer": "Comité des accès (RSSI)"
+      },
+      {
+        "identity": "svc-deploy",
+        "kind": "Compte de service de l'annuaire",
+        "risk": "Élevé",
+        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
+        "reviewer": "Comité des accès (RSSI)"
+      },
+      {
+        "identity": "svc-midpoint",
+        "kind": "Compte de service de l'annuaire",
+        "risk": "Élevé",
+        "findings": "Secret hors coffre",
+        "reviewer": "Lucas Baron"
+      },
+      {
+        "identity": "iam-lab-nhi-inventaire",
+        "kind": "Jeton d'API Okta",
+        "risk": "Élevé",
+        "findings": "Sans propriétaire ; Jeton avec les droits d'un super administrateur (SUPER_ADMIN) ; Utilisable depuis n'importe quel réseau (ANYWHERE) ; Absent du registre des comptes techniques",
+        "reviewer": "Comité des accès (RSSI)"
+      },
+      {
+        "identity": "svc-monitoring",
+        "kind": "Compte de service de l'annuaire",
+        "risk": "Moyen",
+        "findings": "Propriétaire non nominatif (« IT ») ; Secret hors coffre ; Jamais utilisé",
+        "reviewer": "Comité des accès (RSSI)"
+      },
+      {
+        "identity": "btest",
+        "kind": "Compte de test de l'annuaire",
+        "risk": "Moyen",
+        "findings": "Propriétaire non nominatif (« IT ») ; Compte de test actif",
+        "reviewer": "Comité des accès (RSSI)"
+      },
+      {
+        "identity": "svc-vault-test",
+        "kind": "Compte de test de l'annuaire",
+        "risk": "Moyen",
+        "findings": "Propriétaire non nominatif (« IT ») ; Compte de test actif ; Jamais utilisé",
+        "reviewer": "Comité des accès (RSSI)"
+      }
+    ]
   },
   "mfa": {
     "checked": 5,

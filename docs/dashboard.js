@@ -58,6 +58,8 @@
       sub: "applications Okta ; 2 facteurs exigés si Très élevé ou Élevé" } : null,
     M.privileged ? { label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
       sub: "sur " + n(M.privileged.withRoles) + " comptes avec un rôle Admin ; " + n(M.privileged.dedicated) + " comptes dédiés" } : null,
+    M.nhi ? { label: "Identités non humaines conformes", value: n(M.nhi.compliant) + " / " + n(M.nhi.total),
+      sub: n(M.nhi.high) + " à risque élevé ; comptes de service et de test, jetons et applications Okta" } : null,
     { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) +
       (function () {
         var hp = M.campaign.review && (M.campaign.review.byPriority || []).filter(function (p) { return p.priority === "Haute"; })[0];
@@ -319,6 +321,22 @@
           "mot de passe injecté depuis le coffre puis changé, session enregistrée. Sur le DC, " + n(bs.dcLogons) +
           " ouverture(s) de session RDP, " + (bs.directRdp ? n(bs.directRdp) + " hors bastion." : "toutes par le compte du bastion.");
         document.getElementById("bastion-block").hidden = false;
+      }
+      var nh = M.nhi;
+      if (nh) {
+        bars(document.getElementById("nhi-bars"), [
+          { label: "Risque élevé", count: nh.high, cls: "lvl-high" },
+          { label: "Risque moyen", count: nh.medium, cls: "lvl-mid" },
+          { label: "Conformes", count: nh.compliant, cls: "lvl-low" }
+        ], "label");
+        document.getElementById("nhi-hint").textContent =
+          n(nh.compliant) + " identité(s) conforme(s) sur " + n(nh.total) + " (" +
+          nh.byKind.map(function (b) { return b.kind + " : " + n(b.count); }).join(" ; ") +
+          ") : propriétaire nominatif et présent, secret récent et sous coffre, usage, déclaration au registre ; jeton au rôle minimal, application authentifiée par clé.";
+        document.getElementById("nhi-count").textContent = n(nh.items.length);
+        table("nhi-table", ["Identité", "Type", "Risque", "Constats", "Reviewer"], nh.items,
+          function (i) { return [i.identity, i.kind, i.risk, i.findings, i.reviewer]; });
+        document.getElementById("nhi-block").hidden = false;
       }
       document.getElementById("priv-count").textContent = n(pv.items.length);
       table("priv-table", ["Compte", "Type", "Rôles Admin", "Constat"], pv.items,

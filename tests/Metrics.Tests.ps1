@@ -74,6 +74,14 @@ Describe 'Le README et les données publiées concordent' {
         Get-Badge 'MFA par criticité' | Should -Be "$($published.mfa.compliant)/$($published.mfa.checked) conformes"
     }
 
+    It 'badge Identités non humaines = conformes / identités revues' {
+        Get-Badge 'Identités non humaines' | Should -Be "$($published.nhi.compliant)/$($published.nhi.total) conformes"
+    }
+
+    It 'badge Identités non humaines = conformes / identités revues' {
+        Get-Badge 'Identités non humaines' | Should -Be "$($published.nhi.compliant)/$($published.nhi.total) conformes"
+    }
+
     It 'badge Sessions bastion = conformes / sessions' {
         Get-Badge 'Sessions bastion' | Should -Be "$($published.bastion.compliant)/$($published.bastion.sessions) conformes"
     }
