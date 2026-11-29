@@ -249,6 +249,14 @@
         ul.appendChild(li);
       });
     }
+    var ow = rm.owners;
+    if (ow) {
+      var li = el("li");
+      li.appendChild(el("b", { text: "Propriétaires : " }));
+      li.appendChild(document.createTextNode(n(ow.withOwner) + " applications sur " + n(ow.applications) +
+        " ont un propriétaire, " + n(ow.withBackup) + " un suppléant" + (ow.fromCmdb ? " (catalogue de la CMDB)." : ".")));
+      document.getElementById("crit-apps").appendChild(li);
+    }
     var mf = M.mfa;
     if (mf && mf.items && mf.items.length) {
       document.getElementById("mfa-hint").textContent =

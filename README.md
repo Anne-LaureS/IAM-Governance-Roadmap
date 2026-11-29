@@ -97,6 +97,7 @@ d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD pro
 | Volume d'accès révoqués par campagne | `Remediation_Actions.csv` (IAM-Access-Recertification) |
 | Révocations vérifiées dans un nouvel audit de l'annuaire : vérifiées, en attente, hors délai, échecs (déclarées faites mais accès toujours présent) | `Remediation_Verification.csv` (IAM-Access-Recertification) |
 | Criticité des applications (Très élevé, Élevé, Non sensible), déduite de critères | `app-criticality.json` (IAM-Access-Recertification) |
+| Applications avec un propriétaire et un suppléant identifiés | `app-owners.json`, régénéré depuis la CMDB par `Sync-FromCmdb.ps1` (IAM-Access-Recertification) |
 | Rôles par famille et par niveau de privilège | `Role_Family_Mapping.csv` (LDAP-App-Role-Audit) |
 | Taux de rôles conformes à la convention de nommage, écarts et noms suggérés | `Naming_Convention_Report.csv` (LDAP-App-Role-Audit) |
 | Comptes à privilèges : rôle Admin sur compte nominatif, hors catalogue, de test actifs | `Privileged_Account_Review.csv` (IAM-JIT-PAM) |
@@ -205,7 +206,7 @@ IAM-Access-Recertification (CSV)
   (GitHub Pages, publié depuis `main` / `/docs`), ou en local en ouvrant `docs/index.html`.
 
 **Ce que ce dashboard ne couvre pas, volontairement :** les indicateurs de couverture du programme
-(applications avec SSO ou provisioning, propriétaires d'application identifiés) et le suivi de
+(applications avec SSO ou provisioning) et le suivi de
 l'exécution JML (temps moyen, matériel non restitué) ne sont produits par aucun outil du portfolio ;
 les afficher reviendrait à les inventer. Le délai de traitement des départs, lui, est
 couvert : il vient du registre de preuve de `Disable-Leaver.ps1`, publié en exemple après deux départs
