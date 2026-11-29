@@ -45,7 +45,7 @@ mindmap
     Automatisation
       "IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers"
     PAM
-      "IAM-JIT-PAM<br/>accès juste-à-temps,<br/>coffre de secrets, rotation"
+      "IAM-JIT-PAM<br/>accès juste-à-temps, coffre,<br/>alerte Wazuh si hors JIT"
       "Bastion Apache Guacamole<br/>sessions RDP enregistrées,<br/>Okta + MFA, alerte Wazuh si contourné"
     Authentification
       "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint"
