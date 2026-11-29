@@ -46,7 +46,7 @@ mindmap
     PAM
       "IAM-JIT-PAM<br/>accès juste-à-temps,<br/>revue des comptes à privilèges"
     Authentification
-      "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité"
+      "Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint"
       "AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP"
       "Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s"
 ```
@@ -132,7 +132,7 @@ l'échantillon du lab initial (6 lignes traitées, 6 succès).
 | Rôles conformes à la convention de nommage | non mesuré | non mesuré | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) |
 | Rôle Admin sur un compte nominatif | non mesuré | non mesuré | 15 (sur 23) | 15 (sur 23) |
 | Départs désactivés sous 24 h | non mesuré | non mesuré | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
-| Applications Okta avec le MFA exigé par leur criticité | non mesuré | non mesuré | non mesuré | 2 sur 3 (66,7 %) |
+| Applications Okta avec le MFA exigé par leur criticité | non mesuré | non mesuré | non mesuré | 3 sur 4 (75 %) |
 | Candidats rôles alibi | 12 | 24 | 24 | 26 |
 | Lignes de la campagne | 32 | 166 | 166 | 177 |
 | Révocations produites | 3 | 15 | 15 | 15 |
@@ -145,9 +145,9 @@ déployer, chacun contre l'approbation) : une application `IAM-Portail` et 6 rô
 lab, avec un cumul de démonstration par archétype. Toutes ces violations sont remontées sans échéance
 tant que leur règle n'est pas validée. Aucune violation validée n'est hors délai au 28/11/2026 ; relancé
 au 20/12/2026, le même calcul en compte 13 (toutes sauf celle couverte par une dérogation active).
-Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur les 3 applications du lab
-déclarées dans Okta, CRM (Élevé) n'exige qu'un facteur, un écart volontaire pour vérifier que le
-contrôle le détecte.
+Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur les 4 applications
+déclarées dans Okta, dont la connexion à midPoint (outil IGA, Très élevé, deux facteurs), CRM (Élevé)
+n'exige qu'un facteur, un écart volontaire pour vérifier que le contrôle le détecte.
 
 Répartition de la campagne de l'instantané « Archétypes complets » (177 lignes) :
 
