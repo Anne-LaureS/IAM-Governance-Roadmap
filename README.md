@@ -40,6 +40,7 @@ mindmap
     Gouvernance
       "IAM-Access-Recertification<br/>SoD, recertification,<br/>révocations vérifiées"
       "midPoint, outil IGA<br/>SoD native, certification,<br/>révocation appliquée dans l'AD"
+      "CMDB de lab<br/>catalogue des applications,<br/>propriétaires, relances par courrier"
     Automatisation
       "IAM-JML-Lifecycle<br/>joiner / mover / leaver,<br/>micro-certification des movers"
     PAM
