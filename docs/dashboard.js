@@ -102,7 +102,15 @@
     var tr = el("tr", null, [el("td", { text: r[0] })]);
     hist.forEach(function (h) {
       var v = h[r[1]];
-      tr.appendChild(el("td", { class: "num" + (v == null ? " muted" : ""), text: v == null ? "non mesuré" : n(v) }));
+      // Valeur recalculée a posteriori (outils actuels sur les données de l'époque) : astérisque,
+      // source en infobulle. Valeur absente : la raison, quand elle est connue.
+      var note = h.recomputed && h.recomputed[r[1]];
+      var why = h.unavailable && h.unavailable[r[1]];
+      var td = v == null
+        ? el("td", { class: "num muted", text: why || "non mesuré" })
+        : el("td", { class: "num", text: n(v) + (note ? " *" : "") });
+      if (note) td.title = note;
+      tr.appendChild(td);
     });
     tbody.appendChild(tr);
   });
