@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-11-29 23:04",
+  "generatedAt": "2026-11-30 00:56",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -484,8 +484,8 @@ window.RISK_METRICS = {
     "dcLogons": 8
   },
   "nhi": {
-    "total": 12,
-    "compliant": 6,
+    "total": 13,
+    "compliant": 7,
     "high": 3,
     "medium": 1,
     "disabled": 2,
@@ -497,8 +497,8 @@ window.RISK_METRICS = {
       },
       {
         "kind": "Application de service Okta",
-        "count": 3,
-        "compliant": 3
+        "count": 4,
+        "compliant": 4
       },
       {
         "kind": "Compte de test de l'annuaire",
