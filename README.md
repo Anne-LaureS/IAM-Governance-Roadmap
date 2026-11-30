@@ -20,33 +20,27 @@ Le risque traité (en rouge), ce que fait le dépôt, ce qu'il apporte. Une coul
 
 ```mermaid
 %%{init: {"flowchart":{"wrappingWidth":220}}}%%
-flowchart TB
+flowchart LR
   R["❓ Un programme IAM piloté<br/>à l'intuition : avancement<br/>et risques non mesurés"]:::risk
-  subgraph S[" Sorties des outils "]
-    direction TB
-    REC["🔁 Recertification<br/>SoD, campagnes, NHI"]:::rec
-    AUD["🔍 Audit des rôles<br/>nommage"]:::aud
-    JML["🔄 JML<br/>départs sous 24 h"]:::jml
-    PAM["⏱️ JIT-PAM<br/>privilèges, bastion"]:::pam
-    OK["🔑 Okta<br/>MFA par criticité"]:::okta
-  end
+  REC["🔁 Recertification<br/>SoD, campagnes, NHI"]:::rec
+  AUD["🔍 Audit des rôles<br/>nommage"]:::aud
+  JML["🔄 JML<br/>départs sous 24 h"]:::jml
+  PAM["⏱️ JIT-PAM<br/>privilèges, bastion"]:::pam
+  OK["🔑 Okta<br/>MFA par criticité"]:::okta
   G["Get-RiskMetrics.ps1<br/>aucune saisie manuelle"]:::gov
   D["Dashboard Access Risk<br/>en ligne, historique"]:::gov
   P["Phases, RACI,<br/>comité de pilotage"]:::gov
   V["✅ Chaque décision du comité<br/>s'appuie sur un indicateur<br/>recalculé depuis le lab"]:::value
-  R --> S
-  S --> G --> D --> P --> V
-  style S fill:#f6f8fa,stroke:#d0d7de
+  R --> REC & AUD & JML & PAM & OK
+  REC & AUD & JML & PAM & OK --> G
+  G --> D --> P --> V
   classDef risk fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
   classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
-  classDef ad fill:#ffffff,stroke:#8c959f,stroke-dasharray:4 3,color:#1f2328
   classDef aud fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#1f2328
   classDef rec fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#1f2328
   classDef jml fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#1f2328
   classDef pam fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#1f2328
   classDef okta fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1f2328
-  classDef bind fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#1f2328
-  classDef k8s fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#1f2328
   classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
 ```
 
