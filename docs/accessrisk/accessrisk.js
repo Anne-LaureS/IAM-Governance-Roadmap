@@ -95,8 +95,8 @@
       var now = points[points.length - 1];
       var rows = [["critical", "Critique"], ["high", "Élevé"], ["medium", "Modéré"], ["low", "Faible"], ["revocationsOverdue", "Révocations en retard"]];
       return el("div", {}, [
-        table(["", "Au départ", "Aujourd'hui"], rows.map(function (r) { return [r[1], num(first[r[0]]), num(now[r[0]])]; })),
-        el("p", { "class": "empty", text: "Du premier au dernier relevé (" + points.length + "). La courbe apparaîtra avec un relevé d'un autre mois." })]);
+        table(["", "Au départ"].concat(points.length > 1 ? ["Aujourd'hui"] : []), rows.map(function (r) { return [r[1], num(first[r[0]])].concat(points.length > 1 ? [num(now[r[0]])] : []); })),
+        el("p", { "class": "empty", text: (points.length > 1 ? "Du premier au dernier relevé (" + points.length + ")." : "Point de départ, relevé du " + date(first.asOf) + ".") + " La courbe apparaîtra avec un relevé d'un autre mois." })]);
     }
     var shown = [first].concat(months);
     var W = 420, H = 170, max = 1;
@@ -260,7 +260,7 @@
       return [el("h1", { text: "Analyse des risques" }), el("p", { "class": "sub", text: "Ce qui pèse le plus, et où." }),
         el("div", { "class": "grid half" }, [
           card("Facteurs dominants (identités concernées)", [bars(factors)]),
-          card("Applications des identités à risque élevé ou critique", [bars(apps.slice(0, 10), "var(--high)")])]),
+          card("Applications des identités à risque élevé ou critique", [apps.length ? bars(apps.slice(0, 10), "var(--high)") : el("p", { "class": "empty", text: "Aucune identité à ce niveau." })])]),
         el("div", { "class": "grid cols-2" }, [
           card("Criticité × nombre d'autres facteurs", [matrix, el("p", { "class": "empty", text: "Nombre d'identités. Le lab ne mesure aucune probabilité : la matrice croise des faits." })]),
           card("Qualité du rapprochement", [bars(quality, "var(--teal)")])]),
