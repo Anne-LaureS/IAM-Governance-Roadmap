@@ -225,6 +225,7 @@ Les 9 révocations hors délai ont été appliquées dans l'AD le 16/12, puis l'
 | Après Jules Barre et Sabrina Lopes | 0 | 0 | 17 | 75 | 0 |
 | Après 3 comptes partis | 0 | 0 | 14 | 78 | 0 |
 | Après le compte de test | 0 | 0 | 13 | 79 | 0 |
+| Après le passage en juste-à-temps | 0 | 0 | 12 | 80 | 0 |
 
 `legacy-admin`, orphelin, a été retiré de son rôle puis désactivé (`releves/2026-12-16-3`, avec l'inventaire des
 comptes désactivés).
@@ -235,7 +236,8 @@ et 03/12, toujours présent. Le retrait de `Comptabilite-Approbateur`, déjà d�
 
 Enfin, `former-employee`, `stagiaire-2023` et `old-user01` ont perdu leur dernier rôle et sont désactivés
 (`releves/2026-12-16-5`) : leur risque tombe à zéro. Même résultat ensuite pour le compte de test `test-user`
-(`releves/2026-12-16-6`).
+(`releves/2026-12-16-6`). Le rôle d'administration
+permanent d'`adm-cbonnin` est enfin remplacé par un accès juste-à-temps (`releves/2026-12-16-7`).
 
 ## Échéances de traitement
 

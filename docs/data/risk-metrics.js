@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-12-16 09:53",
+  "generatedAt": "2026-12-16 11:21",
   "scope": {
     "applications": 21,
     "roles": 67,
