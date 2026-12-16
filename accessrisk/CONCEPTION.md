@@ -2,7 +2,7 @@
 
 **Identity Risk Intelligence** : consolider les signaux IAM du lab pour évaluer, expliquer et prioriser le
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
-les points qui restent à confirmer sont dans [Décisions](#décisions).
+les choix de calcul sont dans [Décisions](#décisions).
 
 > Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les révocations. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
@@ -184,7 +184,7 @@ Comparaison faite avant le moteur, sans les remédiations.
 expliquer le résultat, ordonner les actions. C'est la contribution
 analytique du mémoire.
 
-Niveaux proposés, et leur effet sur le lab :
+Niveaux retenus, et leur effet sur le lab avant les révocations :
 
 | Niveau | Score | Personnes |
 |---|---|---|
@@ -316,5 +316,5 @@ $r = '.\releves\AAAA-MM-JJ'
 |---|---|---|
 | Calcul A, B ou C | **C**, chaque facteur compté une fois | 16/12 |
 | `legacy-admin` (orphelin, rôle d'administration) | **Critique** d'office | 16/12 |
-| Révocation hors délai | **+2**, une fois par personne | — (appliqué, à confirmer) |
-| Points et seuils de la section 5 | appliqués par le moteur, à confirmer | — |
+| Révocation hors délai | **+2**, une fois par personne | 16/12 |
+| Points et seuils de la section 5 | **confirmés** : critique à 12, élevé à 9, modéré à 6 | 16/12 |

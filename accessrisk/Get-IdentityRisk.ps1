@@ -131,6 +131,13 @@ if ($RelevePath) {
         }
     }
 }
+# Comptes désactivés constatés par le relevé (Accounts_Inventory.csv, facultatif).
+$disabled = @{}
+if ($RelevePath -and (Test-Path -LiteralPath (Join-Path $RelevePath 'Accounts_Inventory.csv'))) {
+    foreach ($row in (Import-Csv -LiteralPath (Join-Path $RelevePath 'Accounts_Inventory.csv') -Encoding UTF8)) {
+        if ($row.Enabled -eq 'False') { $disabled[$row.SamAccountName] = $true }
+    }
+}
 $dormant   = Get-ByIdentity (Join-Path $SourcePath 'Dormant_Accounts.csv') 'SamAccountName'
 $privReview = Get-ByIdentity (Join-Path $PamPath 'Privileged_Account_Review.csv') 'SamAccountName'
 
@@ -224,7 +231,10 @@ $results = foreach ($identity in $identities) {
     if ($signals.Count) {
         $value = [int](@($signals | ForEach-Object { $accountPoints[$_.Severity] }) | Measure-Object -Maximum).Maximum
         $names = @(Get-OrdinalSort @($signals | ForEach-Object Signal | Select-Object -Unique))
-        [void]$factors.Add((ConvertTo-Factor 'ACCOUNT_RISK' 'Compte à risque' $value $value 'Dormant_Accounts.csv' ($names -join ', ')))
+        # Neutralisé : tous ses comptes sont désactivés et il ne reste aucun accès.
+        $neutral = -not $current.Count -and -not @($identity.accounts | Where-Object { -not $disabled[$_] }).Count
+        [void]$factors.Add((ConvertTo-Factor 'ACCOUNT_RISK' 'Compte à risque' $value $(if ($neutral) { 0 } else { $value }) 'Dormant_Accounts.csv' ($names -join ', ')))
+        if ($neutral) { $names = @() }
         if ($names -contains 'Orphelin')             { [void]$recommendations.Add('Désigner un propriétaire ou désactiver le compte') }
         if ($names -contains 'Leaver encore actif')  { [void]$recommendations.Add('Désactiver le compte et retirer ses accès (départ)') }
         if ($names -contains 'Désactivé avec accès') { [void]$recommendations.Add('Retirer les accès du compte désactivé') }

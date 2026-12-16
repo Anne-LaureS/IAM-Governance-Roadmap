@@ -73,8 +73,8 @@ décision de campagne ne vise.
 .\accessrisk\Get-IdentityRisk.ps1   # lit IAM-Access-Recertification et IAM-JIT-PAM, clonés à côté ; puis ouvrir docs\accessrisk\index.html
 ```
 
-**Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils et le poids d'une
-révocation en retard restent à confirmer. La courbe d'évolution ne compte que les relevés réellement faits. Le
+**Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils (12, 9, 6) et le poids d'une
+révocation en retard (+2) sont des choix assumés, pas des mesures. La courbe d'évolution ne compte que les relevés réellement faits. Le
 calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
 
 ## 🗺️ En un coup d'œil

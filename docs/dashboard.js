@@ -38,7 +38,8 @@
   /* ---------- en-tête ---------- */
   document.getElementById("scope-line").textContent =
     "Périmètre : " + n(s.applications) + " applications, " + n(s.roles) + " rôles, " + n(s.people) +
-    " personnes (dont " + n(s.privilegedPeople) + " avec un rôle Admin).";
+    " personnes (dont " + n(s.privilegedPeople) + " avec un rôle Admin). Campagne au " + asOf +
+    (M.remediation.verification ? ", révocations vérifiées dans l'annuaire au " + M.remediation.verification.verifiedOn.split("-").reverse().join("/") : "") + ".";
 
   /* ---------- KPI ---------- */
   var kpiDefs = [
