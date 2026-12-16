@@ -629,7 +629,6 @@
         "former-employee"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Dormant_Accounts.csv",
         "Untreated_Actions.csv"
@@ -1337,7 +1336,6 @@
         "old-user01"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Dormant_Accounts.csv",
         "Untreated_Actions.csv"
@@ -1604,7 +1602,6 @@
         "stagiaire-2023"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Dormant_Accounts.csv",
         "Untreated_Actions.csv"

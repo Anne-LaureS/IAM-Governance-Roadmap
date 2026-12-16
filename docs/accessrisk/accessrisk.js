@@ -95,7 +95,9 @@
     var y = function (v) { return H - 30 - v * (H - 50) / max; };
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Évolution par date de relevé" });
     svg.appendChild(el("line", { x1: 20, x2: W - 20, y1: y(0), y2: y(0), stroke: "var(--line)" }));
-    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: date(p.asOf) + (count(points, function (o) { return o.asOf === p.asOf; }) > 1 ? " · " + count(points.slice(0, i + 1), function (o) { return o.asOf === p.asOf; }) : "") })); });
+    var sameDay = points.every(function (p) { return p.asOf === points[0].asOf; });
+    // Le même jour, les dates se chevaucheraient sans rien apprendre : les relevés sont numérotés.
+    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: sameDay ? "Relevé " + (i + 1) : date(p.asOf).slice(0, 5) })); });
     series.forEach(function (s) {
       svg.appendChild(el("polyline", { fill: "none", stroke: s[2], "stroke-width": 2.5, points: points.map(function (p, i) { return x(i) + "," + y(p[s[0]]); }).join(" ") }));
       points.forEach(function (p, i) {
@@ -103,10 +105,9 @@
         svg.appendChild(el("text", { x: x(i) + 9, y: y(p[s[0]]) + 4, "class": "axis", text: String(p[s[0]]) }));
       });
     });
-    var sameDay = points.every(function (p) { return p.asOf === points[0].asOf; });
     return el("div", { "class": "trend" }, [svg,
       el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
-      sameDay ? el("p", { "class": "empty", text: "Relevés du même jour : ils montrent l'effet des actions, pas une tendance dans le temps." }) : null]);
+      sameDay ? el("p", { "class": "empty", text: "Relevés du même jour, le " + date(points[0].asOf) + " : ils montrent l'effet des actions, pas une tendance dans le temps." }) : null]);
   }
 
   function ranking(list) {
