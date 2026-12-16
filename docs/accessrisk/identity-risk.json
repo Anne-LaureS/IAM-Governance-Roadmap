@@ -13,108 +13,19 @@
     "identities": 92,
     "byLevel": {
       "CRITICAL": 0,
-      "HIGH": 1,
-      "MEDIUM": 18,
-      "LOW": 73
+      "HIGH": 0,
+      "MEDIUM": 17,
+      "LOW": 75
     },
     "sodViolations": 21,
     "privilegedAtRisk": 0,
     "toReview": 4,
     "revocationsOverdue": 0,
-    "delaysOverdue": 2
+    "delaysOverdue": 0
   },
   "identities": [
     {
       "rank": 1,
-      "identityId": "jbarre",
-      "displayName": "Jules Barre",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "Paiements",
-      "matching": "referentiel",
-      "accounts": [
-        "jbarre"
-      ],
-      "inherentScore": 9,
-      "inherentLevel": "HIGH",
-      "residualScore": 9,
-      "level": "HIGH",
-      "override": "",
-      "levelSince": "2026-12-16",
-      "levelDueDate": "2026-12-31",
-      "dueDate": "2026-11-29",
-      "delayOverdue": true,
-      "decider": "Propriétaire de l'application",
-      "summary": "Séparation des tâches (+5), Application critique (+3), Recertification non faite (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "CoreBanking, Paiements-SEPA"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 5,
-          "residualPoints": 5,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "Approbateur Comptabilité + Initiateur Paiements"
-        },
-        {
-          "type": "RECERTIFICATION_PENDING",
-          "label": "Recertification non faite",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "Untreated_Actions.csv"
-          ],
-          "detail": "1 accès Très élevé non revus"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Retirer l'un des deux rôles : Comptabilite:Comptabilite-Approbateur ou Paiements-SEPA:Paiements-Initiateur",
-        "Faire revoir les accès par leur propriétaire"
-      ],
-      "accesses": [
-        {
-          "application": "Comptabilite",
-          "role": "Comptabilite-Approbateur",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "mmartin"
-        },
-        {
-          "application": "CoreBanking",
-          "role": "CoreBanking-Consultation",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Olivier Bourgeois"
-        },
-        {
-          "application": "Paiements-SEPA",
-          "role": "Paiements-Initiateur",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Marion Riviere"
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "identityId": "fguillot",
       "displayName": "Fabien Guillot",
       "identityType": "Employee",
@@ -225,7 +136,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "identityId": "former-employee",
       "displayName": "Ancien Collaborateur (former-employee)",
       "identityType": "Employee",
@@ -305,7 +216,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 3,
       "identityId": "old-user01",
       "displayName": "Ancien Utilisateur01",
       "identityType": "Unknown",
@@ -377,7 +288,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 4,
       "identityId": "stagiaire-2023",
       "displayName": "Stagiaire Conformite2023 (stagiaire-2023)",
       "identityType": "Employee",
@@ -448,7 +359,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "identityId": "test-user",
       "displayName": "Compte Test",
       "identityType": "Unknown",
@@ -519,7 +430,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "identityId": "adm-cbonnin",
       "displayName": "Christophe Bonnin",
       "identityType": "Employee",
@@ -591,7 +502,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "identityId": "adm-kdupuis",
       "displayName": "Karine Dupuis",
       "identityType": "Employee",
@@ -663,7 +574,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "identityId": "adm-lroux",
       "displayName": "Laurent Roux",
       "identityType": "Employee",
@@ -735,7 +646,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "identityId": "adm-mfabre",
       "displayName": "Mathieu Fabre",
       "identityType": "Employee",
@@ -807,7 +718,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "identityId": "adm-pmartel",
       "displayName": "Pierre Martel",
       "identityType": "Employee",
@@ -879,7 +790,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "identityId": "adm-snguyen",
       "displayName": "Sophie Nguyen",
       "identityType": "Employee",
@@ -951,7 +862,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "identityId": "gfleury",
       "displayName": "Gaspard Fleury",
       "identityType": "Employee",
@@ -1067,7 +978,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "identityId": "lbaron",
       "displayName": "Lucas Baron",
       "identityType": "Employee",
@@ -1149,7 +1060,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "identityId": "lgaillard",
       "displayName": "Lucie Gaillard",
       "identityType": "Employee",
@@ -1249,7 +1160,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "identityId": "mkaci",
       "displayName": "Mehdi Kaci",
       "identityType": "Employee",
@@ -1349,7 +1260,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "identityId": "rmoreau",
       "displayName": "rmoreau",
       "identityType": "Employee",
@@ -1431,7 +1342,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "identityId": "sbrunet",
       "displayName": "Sofia Brunet",
       "identityType": "Employee",
@@ -1511,85 +1422,7 @@
       ]
     },
     {
-      "rank": 19,
-      "identityId": "slopes",
-      "displayName": "Sabrina Lopes",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "Achats",
-      "matching": "referentiel",
-      "accounts": [
-        "slopes"
-      ],
-      "inherentScore": 6,
-      "inherentLevel": "MEDIUM",
-      "residualScore": 6,
-      "level": "MEDIUM",
-      "override": "",
-      "levelSince": "2026-12-16",
-      "levelDueDate": "2027-01-15",
-      "dueDate": "2026-12-03",
-      "delayOverdue": true,
-      "decider": "Propriétaire de l'application",
-      "summary": "Séparation des tâches (+4), Application critique (+2)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "Achats, Comptabilite"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 4,
-          "residualPoints": 4,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "Achats — Manager + Approbateur Comptabilité"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Retirer l'un des deux rôles : Achats:Achats-Manager ou Comptabilite:Comptabilite-Approbateur"
-      ],
-      "accesses": [
-        {
-          "application": "Achats",
-          "role": "Achats-Lecture",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Damien Roy"
-        },
-        {
-          "application": "Achats",
-          "role": "Achats-Manager",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Damien Roy"
-        },
-        {
-          "application": "Comptabilite",
-          "role": "Comptabilite-Approbateur",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Jules Barre"
-        }
-      ]
-    },
-    {
-      "rank": 20,
+      "rank": 18,
       "identityId": "jmasson",
       "displayName": "Julie Masson",
       "identityType": "Employee",
@@ -1697,7 +1530,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 19,
       "identityId": "mchevalier",
       "displayName": "Maxime Chevalier",
       "identityType": "Employee",
@@ -1796,7 +1629,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 20,
       "identityId": "acolas",
       "displayName": "Arthur Colas",
       "identityType": "Employee",
@@ -1867,7 +1700,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 21,
       "identityId": "adelmas",
       "displayName": "Amelie Delmas",
       "identityType": "Employee",
@@ -1936,7 +1769,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 22,
       "identityId": "adm-ebarbier",
       "displayName": "Etienne Barbier",
       "identityType": "Employee",
@@ -1997,7 +1830,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 23,
       "identityId": "afontaine",
       "displayName": "Alice Fontaine",
       "identityType": "Employee",
@@ -2057,7 +1890,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 24,
       "identityId": "aleclerc",
       "displayName": "Alix Leclerc",
       "identityType": "Employee",
@@ -2162,7 +1995,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 25,
       "identityId": "amaillard",
       "displayName": "Alexis Maillard",
       "identityType": "Employee",
@@ -2222,7 +2055,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 26,
       "identityId": "bcaron",
       "displayName": "Bertrand Caron",
       "identityType": "Employee",
@@ -2284,7 +2117,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 27,
       "identityId": "bhenry",
       "displayName": "Bastien Henry",
       "identityType": "Employee",
@@ -2409,7 +2242,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 28,
       "identityId": "bvasseur",
       "displayName": "Baptiste Vasseur",
       "identityType": "Employee",
@@ -2514,7 +2347,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 29,
       "identityId": "cbenali",
       "displayName": "cbenali",
       "identityType": "Employee",
@@ -2576,7 +2409,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 30,
       "identityId": "cdurand",
       "displayName": "Cecile Durand",
       "identityType": "Employee",
@@ -2684,7 +2517,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 31,
       "identityId": "cmarchand",
       "displayName": "Chloe Marchand",
       "identityType": "Employee",
@@ -2753,7 +2586,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 32,
       "identityId": "cpicard",
       "displayName": "Clara Picard",
       "identityType": "Employee",
@@ -2822,7 +2655,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 33,
       "identityId": "croussel",
       "displayName": "Camille Roussel",
       "identityType": "Employee",
@@ -2900,7 +2733,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 34,
       "identityId": "dfabre",
       "displayName": "David Fabre",
       "identityType": "Employee",
@@ -2988,7 +2821,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 35,
       "identityId": "ebonnet",
       "displayName": "Emma Bonnet",
       "identityType": "Employee",
@@ -3057,7 +2890,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 36,
       "identityId": "eriou",
       "displayName": "Enzo Riou",
       "identityType": "Employee",
@@ -3154,7 +2987,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 37,
       "identityId": "hbertin",
       "displayName": "Hector Bertin",
       "identityType": "Employee",
@@ -3214,7 +3047,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 38,
       "identityId": "hguerin",
       "displayName": "Hugo Guerin",
       "identityType": "Employee",
@@ -3283,7 +3116,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 39,
       "identityId": "ividal",
       "displayName": "Ines Vidal",
       "identityType": "Employee",
@@ -3352,7 +3185,95 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 40,
+      "identityId": "jbarre",
+      "displayName": "Jules Barre",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Paiements",
+      "matching": "referentiel",
+      "accounts": [
+        "jbarre"
+      ],
+      "inherentScore": 9,
+      "inherentLevel": "HIGH",
+      "residualScore": 4,
+      "level": "LOW",
+      "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
+      "summary": "Application critique (+3), Recertification non faite (+1)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 3,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "CoreBanking, Paiements-SEPA"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 5,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "Approbateur Comptabilité + Initiateur Paiements"
+        },
+        {
+          "type": "RECERTIFICATION_PENDING",
+          "label": "Recertification non faite",
+          "points": 1,
+          "residualPoints": 1,
+          "sources": [
+            "Untreated_Actions.csv"
+          ],
+          "detail": "1 accès Très élevé non revus"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [
+        "Faire revoir les accès par leur propriétaire"
+      ],
+      "accesses": [
+        {
+          "application": "Comptabilite",
+          "role": "Comptabilite-Approbateur",
+          "criticality": "Élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "mmartin"
+        },
+        {
+          "application": "CoreBanking",
+          "role": "CoreBanking-Consultation",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
+        },
+        {
+          "application": "Paiements-SEPA",
+          "role": "Paiements-Initiateur",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
+        }
+      ]
+    },
+    {
+      "rank": 41,
       "identityId": "jdupont",
       "displayName": "jdupont",
       "identityType": "Employee",
@@ -3433,7 +3354,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 42,
       "identityId": "jmoulin",
       "displayName": "Jade Moulin",
       "identityType": "Employee",
@@ -3493,7 +3414,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 43,
       "identityId": "kdiallo",
       "displayName": "kdiallo",
       "identityType": "Employee",
@@ -3562,7 +3483,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 44,
       "identityId": "kmeyer",
       "displayName": "Karl Meyer",
       "identityType": "Employee",
@@ -3622,7 +3543,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 45,
       "identityId": "lcarpentier",
       "displayName": "Laura Carpentier",
       "identityType": "Employee",
@@ -3682,7 +3603,7 @@
       ]
     },
     {
-      "rank": 47,
+      "rank": 46,
       "identityId": "lrousseau",
       "displayName": "lrousseau",
       "identityType": "Employee",
@@ -3772,7 +3693,7 @@
       ]
     },
     {
-      "rank": 48,
+      "rank": 47,
       "identityId": "mmarechal",
       "displayName": "Manon Marechal",
       "identityType": "Employee",
@@ -3841,7 +3762,7 @@
       ]
     },
     {
-      "rank": 49,
+      "rank": 48,
       "identityId": "mriviere",
       "displayName": "Marion Riviere",
       "identityType": "Employee",
@@ -3910,7 +3831,7 @@
       ]
     },
     {
-      "rank": 50,
+      "rank": 49,
       "identityId": "naubert",
       "displayName": "Nicolas Aubert",
       "identityType": "Employee",
@@ -4016,7 +3937,7 @@
       ]
     },
     {
-      "rank": 51,
+      "rank": 50,
       "identityId": "nhamon",
       "displayName": "Nadir Hamon",
       "identityType": "Employee",
@@ -4076,7 +3997,7 @@
       ]
     },
     {
-      "rank": 52,
+      "rank": 51,
       "identityId": "nperrin",
       "displayName": "Nicolas Perrin",
       "identityType": "Employee",
@@ -4145,7 +4066,7 @@
       ]
     },
     {
-      "rank": 53,
+      "rank": 52,
       "identityId": "obourgeois",
       "displayName": "Olivier Bourgeois",
       "identityType": "Employee",
@@ -4214,7 +4135,7 @@
       ]
     },
     {
-      "rank": 54,
+      "rank": 53,
       "identityId": "pdumont",
       "displayName": "Paul Dumont",
       "identityType": "Employee",
@@ -4283,7 +4204,7 @@
       ]
     },
     {
-      "rank": 55,
+      "rank": 54,
       "identityId": "rpoirier",
       "displayName": "Romain Poirier",
       "identityType": "Employee",
@@ -4352,7 +4273,7 @@
       ]
     },
     {
-      "rank": 56,
+      "rank": 55,
       "identityId": "scolin",
       "displayName": "Sarah Colin",
       "identityType": "Employee",
@@ -4421,7 +4342,7 @@
       ]
     },
     {
-      "rank": 57,
+      "rank": 56,
       "identityId": "sfontaine",
       "displayName": "sfontaine",
       "identityType": "Employee",
@@ -4490,7 +4411,7 @@
       ]
     },
     {
-      "rank": 58,
+      "rank": 57,
       "identityId": "slaporte",
       "displayName": "Stella Laporte",
       "identityType": "Employee",
@@ -4559,7 +4480,7 @@
       ]
     },
     {
-      "rank": 59,
+      "rank": 58,
       "identityId": "tlambert",
       "displayName": "Thomas Lambert",
       "identityType": "Employee",
@@ -4628,7 +4549,7 @@
       ]
     },
     {
-      "rank": 60,
+      "rank": 59,
       "identityId": "tnoel",
       "displayName": "tnoel",
       "identityType": "Employee",
@@ -4697,7 +4618,7 @@
       ]
     },
     {
-      "rank": 61,
+      "rank": 60,
       "identityId": "ttessier",
       "displayName": "Theo Tessier",
       "identityType": "Employee",
@@ -4757,7 +4678,7 @@
       ]
     },
     {
-      "rank": 62,
+      "rank": 61,
       "identityId": "vnavarro",
       "displayName": "Victor Navarro",
       "identityType": "Employee",
@@ -4817,7 +4738,7 @@
       ]
     },
     {
-      "rank": 63,
+      "rank": 62,
       "identityId": "ycollet",
       "displayName": "Yanis Collet",
       "identityType": "Employee",
@@ -4886,7 +4807,7 @@
       ]
     },
     {
-      "rank": 64,
+      "rank": 63,
       "identityId": "zpetit",
       "displayName": "Zoe Petit",
       "identityType": "Employee",
@@ -4964,7 +4885,7 @@
       ]
     },
     {
-      "rank": 65,
+      "rank": 64,
       "identityId": "eloiseau",
       "displayName": "Elodie Loiseau",
       "identityType": "Employee",
@@ -5031,7 +4952,7 @@
       ]
     },
     {
-      "rank": 66,
+      "rank": 65,
       "identityId": "old-user02",
       "displayName": "Ancien Utilisateur02",
       "identityType": "Unknown",
@@ -5091,7 +5012,7 @@
       ]
     },
     {
-      "rank": 67,
+      "rank": 66,
       "identityId": "agarcia",
       "displayName": "agarcia",
       "identityType": "Employee",
@@ -5148,7 +5069,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 67,
       "identityId": "ajacob",
       "displayName": "Ambre Jacob",
       "identityType": "Employee",
@@ -5196,7 +5117,7 @@
       ]
     },
     {
-      "rank": 69,
+      "rank": 68,
       "identityId": "droy",
       "displayName": "Damien Roy",
       "identityType": "Employee",
@@ -5253,7 +5174,7 @@
       ]
     },
     {
-      "rank": 70,
+      "rank": 69,
       "identityId": "fandre",
       "displayName": "fandre",
       "identityType": "Employee",
@@ -5301,7 +5222,7 @@
       ]
     },
     {
-      "rank": 71,
+      "rank": 70,
       "identityId": "grenaud",
       "displayName": "Guillaume Renaud",
       "identityType": "Employee",
@@ -5349,7 +5270,7 @@
       ]
     },
     {
-      "rank": 72,
+      "rank": 71,
       "identityId": "hcherif",
       "displayName": "Hamza Cherif",
       "identityType": "Employee",
@@ -5397,7 +5318,7 @@
       ]
     },
     {
-      "rank": 73,
+      "rank": 72,
       "identityId": "hlemoine",
       "displayName": "hlemoine",
       "identityType": "Employee",
@@ -5475,7 +5396,7 @@
       ]
     },
     {
-      "rank": 74,
+      "rank": 73,
       "identityId": "imercier",
       "displayName": "Ines Mercier",
       "identityType": "Employee",
@@ -5523,7 +5444,7 @@
       ]
     },
     {
-      "rank": 75,
+      "rank": 74,
       "identityId": "jroche",
       "displayName": "Julien Roche",
       "identityType": "Employee",
@@ -5571,7 +5492,7 @@
       ]
     },
     {
-      "rank": 76,
+      "rank": 75,
       "identityId": "lfaure",
       "displayName": "Lena Faure",
       "identityType": "Employee",
@@ -5619,7 +5540,7 @@
       ]
     },
     {
-      "rank": 77,
+      "rank": 76,
       "identityId": "mleroy",
       "displayName": "Mathis Leroy",
       "identityType": "Employee",
@@ -5676,7 +5597,7 @@
       ]
     },
     {
-      "rank": 78,
+      "rank": 77,
       "identityId": "mmartin",
       "displayName": "mmartin",
       "identityType": "Employee",
@@ -5733,7 +5654,7 @@
       ]
     },
     {
-      "rank": 79,
+      "rank": 78,
       "identityId": "nfaure",
       "displayName": "Nadia Faure",
       "identityType": "Employee",
@@ -5781,7 +5702,7 @@
       ]
     },
     {
-      "rank": 80,
+      "rank": 79,
       "identityId": "pbernard",
       "displayName": "pbernard",
       "identityType": "Employee",
@@ -5838,7 +5759,7 @@
       ]
     },
     {
-      "rank": 81,
+      "rank": 80,
       "identityId": "prenard",
       "displayName": "Pauline Renard",
       "identityType": "Employee",
@@ -5891,6 +5812,82 @@
           "revocationVerified": false,
           "revocationOverdue": false,
           "reviewer": "Nicolas Aubert"
+        }
+      ]
+    },
+    {
+      "rank": 81,
+      "identityId": "slopes",
+      "displayName": "Sabrina Lopes",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Achats",
+      "matching": "referentiel",
+      "accounts": [
+        "slopes"
+      ],
+      "inherentScore": 6,
+      "inherentLevel": "MEDIUM",
+      "residualScore": 2,
+      "level": "LOW",
+      "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
+      "summary": "Application critique (+2)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 2,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "Achats, Comptabilite"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 4,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "Achats — Manager + Approbateur Comptabilité"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [],
+      "accesses": [
+        {
+          "application": "Achats",
+          "role": "Achats-Lecture",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Damien Roy"
+        },
+        {
+          "application": "Achats",
+          "role": "Achats-Manager",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Damien Roy"
+        },
+        {
+          "application": "Comptabilite",
+          "role": "Comptabilite-Approbateur",
+          "criticality": "Élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         }
       ]
     },

@@ -56,21 +56,23 @@ flowchart LR
 
 ### Avant / après : l'effet des corrections
 
-Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en deux temps, avec un nouveau relevé
+Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en trois temps, avec un nouveau relevé
 de l'annuaire après chacun. Personnes fictives du lab.
 
-| Sur 92 identités | Au départ | Après les 9 révocations | Après `legacy-admin` |
-|---|---|---|---|
-| Critiques | 4 | 1 | **0** |
-| Élevées | 5 | 1 | **1** |
-| Modérées | 19 | 18 | 18 |
-| Faibles | 64 | 72 | 73 |
-| Révocations hors délai | 9 | 0 | **0** |
-| Accès dans l'annuaire | 171 | 162 | 161 |
+| Sur 92 identités | Au départ | Après les 9 révocations | Après `legacy-admin` | Après Jules Barre et Sabrina Lopes |
+|---|---|---|---|---|
+| Critiques | 4 | 1 | 0 | **0** |
+| Élevées | 5 | 1 | 1 | **0** |
+| Modérées | 19 | 18 | 18 | 17 |
+| Faibles | 64 | 72 | 73 | 75 |
+| Révocations hors délai | 9 | 0 | 0 | **0** |
+| Accès dans l'annuaire | 171 | 162 | 161 | 159 |
 
 1. Les 9 révocations hors délai, avec [`Invoke-Revocation.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Invoke-Revocation.ps1).
 2. Le compte orphelin `legacy-admin`, retiré de son rôle d'administration puis désactivé, avec
    [`Disable-OrphanAccount.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Disable-OrphanAccount.ps1).
+3. Les deux cumuls SoD dont le délai de traitement était dépassé, levés en appliquant sans attendre le retrait déjà
+   décidé (`Invoke-Revocation.ps1 -Person`).
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -219,11 +221,10 @@ flowchart LR
   classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
 ```
 
-**Première boucle sur le lab (16/12/2026) :** les identités critiques sont passées de 4 à 0 après les révocations et la
-neutralisation d'un compte orphelin ([avant / après](#avant--après--leffet-des-corrections)). Reste une identité élevée,
-dont la révocation est due le 28/12.
-AccessRisk signale **2 identités hors délai** au 16/12 : Jules Barre et Sabrina Lopes, dont un cumul SoD validé était à
-traiter les 29/11 et 03/12. La révocation décidée ensuite, due le 28/12, ne repousse pas le délai de la violation.
+**Première boucle sur le lab (16/12/2026) :** les identités critiques sont passées de 4 à 0 et les élevées de 5 à 0
+([avant / après](#avant--après--leffet-des-corrections)). AccessRisk a ensuite signalé **2 identités hors délai** : Jules
+Barre et Sabrina Lopes, dont un cumul SoD validé était à traiter les 29/11 et 03/12, alors que le retrait décidé n'était
+dû que le 28/12. Le retrait a été appliqué le 16/12 et vérifié par un nouveau relevé : **plus aucun délai dépassé**.
 
 **Suivi dans AccessRisk :** chaque identité au-dessus de « Faible » porte son échéance et son décideur, visibles sur sa
 fiche et dans « Remédiation ». Le délai est déclaré dépassé quand un relevé postérieur à l'échéance trouve encore le même
@@ -232,7 +233,7 @@ révocation décidée l'emporte quand elle est plus courte, même pour un risque
 
 **Limites :** ces délais sont une règle de gouvernance proposée pour le lab. Le dépassement n'est constaté qu'à un
 nouveau relevé, avec une date au jour près (48 heures comptent pour deux jours), et AccessRisk ne relance personne.
-Trois relevés le même jour démontrent la boucle, pas un suivi dans la durée.
+Quatre relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 
 ## 📊 Indicateurs (KPIs)
 

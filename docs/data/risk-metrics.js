@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-12-16 03:02",
+  "generatedAt": "2026-12-16 04:33",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -95,14 +95,10 @@ window.RISK_METRICS = {
       "byStatus": [
         {
           "status": "Vérifiée",
-          "count": 13
-        },
-        {
-          "status": "En attente",
-          "count": 2
+          "count": 15
         }
       ],
-      "verified": 13,
+      "verified": 15,
       "failed": 0,
       "items": [
         {
@@ -205,6 +201,22 @@ window.RISK_METRICS = {
           "person": "Hugo Guerin",
           "role": "CRM-Lecture",
           "ticket": "REM-2026-003",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Jules Barre",
+          "role": "Comptabilite-Approbateur",
+          "ticket": "REM-2026-016",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Sabrina Lopes",
+          "role": "Comptabilite-Approbateur",
+          "ticket": "REM-2026-017",
           "path": "—",
           "status": "Vérifiée",
           "detail": ""
