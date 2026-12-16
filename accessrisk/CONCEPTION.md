@@ -2,7 +2,7 @@
 
 **Identity Risk Intelligence** : consolider les signaux IAM du lab pour évaluer, expliquer et prioriser le
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
-les choix de calcul sont dans [Décisions](#décisions).
+les choix de calcul sont dans [Décisions](#-décisions).
 
 > Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les corrections. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
@@ -346,7 +346,7 @@ $r = '.\releves\AAAA-MM-JJ'
 5. ~~Analyse, remédiation~~ : fait.
 6. ~~Mesurer l'effet des corrections~~ : fait, voir « Effet des corrections ».
 
-## ⚖️ Décisions
+## 🧾 Décisions
 
 | Question | Décision | Date |
 |---|---|---|

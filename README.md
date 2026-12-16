@@ -54,7 +54,7 @@ flowchart LR
 
 ![AccessRisk, analyse des risques](screenshots/accessrisk-analyse.png)
 
-### Avant / après : l'effet des corrections
+### 📉 Avant / après : l'effet des corrections
 
 Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en sept temps, avec un nouveau relevé
 de l'annuaire après chacun. Personnes fictives du lab.
@@ -183,7 +183,7 @@ de l'audit d'accès.
 
 ## 👥 Gouvernance du programme
 
-**RACI simplifié** (le RACI détaillé, activité par activité, est dans le [modèle de rôles](MODELE-DE-ROLES.md#8-raci)) **:**
+**RACI simplifié** (le RACI détaillé, activité par activité, est dans le [modèle de rôles](MODELE-DE-ROLES.md#-8-raci)) **:**
 
 | Rôle | Responsabilité |
 |---|---|
@@ -234,7 +234,7 @@ flowchart LR
 ```
 
 **Première boucle sur le lab (16/12/2026) :** les identités critiques sont passées de 4 à 0 et les élevées de 5 à 0
-([avant / après](#avant--après--leffet-des-corrections)). AccessRisk a ensuite signalé **2 identités hors délai** : Jules
+([avant / après](#-avant--après--leffet-des-corrections)). AccessRisk a ensuite signalé **2 identités hors délai** : Jules
 Barre et Sabrina Lopes, dont un cumul SoD validé était à traiter les 29/11 et 03/12, alors que le retrait décidé n'était
 dû que le 28/12. Le retrait a été appliqué le 16/12 et vérifié par un nouveau relevé : **plus aucun délai dépassé**.
 
