@@ -1,13 +1,13 @@
-# AccessRisk — cahier de conception
+# 🛡️ AccessRisk — cahier de conception
 
 **Identity Risk Intelligence** : consolider les signaux IAM du lab pour évaluer, expliquer et prioriser le
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
-les choix de calcul sont dans [Décisions](#décisions).
+les choix de calcul sont dans [Décisions](#-décisions).
 
 > Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les corrections. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
 
-## 1. Ce qui change
+## 🔄 1. Ce qui change
 
 | Aujourd'hui | Avec AccessRisk |
 |---|---|
@@ -27,7 +27,7 @@ flowchart LR
 **Hors périmètre de la V1** : les identités non humaines (elles gardent leur propre revue), la détection en
 temps réel (rôle de Wazuh), toute action automatique sur l'annuaire.
 
-## 2. Facteurs de risque
+## ⚠️ 2. Facteurs de risque
 
 Les points reprennent ceux de `New-CertificationCampaign.ps1`, pour que le score d'une personne reste
 cohérent avec celui de ses lignes de campagne. Les facteurs marqués (nouveau) n'existent pas dans la campagne.
@@ -66,7 +66,7 @@ sont désactivés et qui n'a plus aucun accès ne pèse plus dans le risque rés
 **Pas de double comptage** : chaque famille de facteurs compte une fois par personne. Un rôle d'administration
 vu à la fois par la campagne et par la revue des privilèges vaut 2 points, pas 4.
 
-## 3. Rapprochement des identités
+## 🪪 3. Rapprochement des identités
 
 Réalisé par [`Normalize-Identities.ps1`](Normalize-Identities.ps1), résultat dans
 [`data/identities.json`](data/identities.json). Règles, dans l'ordre :
@@ -88,7 +88,7 @@ Réalisé par [`Normalize-Identities.ps1`](Normalize-Identities.ps1), résultat 
 | À revoir (absentes du référentiel) | 4 : `legacy-admin`, `old-user01`, `old-user02`, `test-user` |
 | Comptes non humains écartés | 9 : service, test et comptes intégrés |
 
-## 4. Modèle de données (`docs/accessrisk/identity-risk.json`)
+## 🗃️ 4. Modèle de données (`docs/accessrisk/identity-risk.json`)
 
 Produit par [`Get-IdentityRisk.ps1`](Get-IdentityRisk.ps1). Extrait réel du relevé de départ (avant les corrections), abrégé (chaque identité porte aussi
 ses accès, ses dérogations et le détail de chaque facteur) :
@@ -169,7 +169,7 @@ ses accès, ses dérogations et le détail de chaque facteur) :
 - **Risque résiduel** : une dérogation active ramène le cumul à 1 point ; un accès **retiré** de
   l'annuaire ne compte plus, et le cumul qu'il créait est levé.
 
-## 5. Calcul du score : trois options mesurées sur le lab
+## 🧮 5. Calcul du score : trois options mesurées sur le lab
 
 Comparaison faite avant le moteur, sans les remédiations.
 
@@ -212,7 +212,7 @@ Les causes : révocations vérifiées, retraits constatés par le relevé, et d�
 **Limites à écrire dans le mémoire** : les poids sont des choix, repris de la campagne, et non des mesures ;
 les seuils le sont aussi ; il n'existe pas encore d'historique par personne.
 
-### Effet des corrections, mesuré
+### 📉 Effet des corrections, mesuré
 
 Les 9 révocations hors délai ont été appliquées dans l'AD le 16/12, puis l'annuaire relevé de nouveau
 (`releves/2026-12-16-2`) : 13 révocations vérifiées, 2 en attente, aucune hors délai.
@@ -226,6 +226,7 @@ Les 9 révocations hors délai ont été appliquées dans l'AD le 16/12, puis l'
 | Après 3 comptes partis | 0 | 0 | 14 | 78 | 0 |
 | Après le compte de test | 0 | 0 | 13 | 79 | 0 |
 | Après le passage en juste-à-temps | 0 | 0 | 12 | 80 | 0 |
+| Après les 61 accès jamais revus | 0 | 0 | 9 | 83 | 0 |
 
 `legacy-admin`, orphelin, a été retiré de son rôle puis désactivé (`releves/2026-12-16-3`, avec l'inventaire des
 comptes désactivés).
@@ -237,9 +238,11 @@ et 03/12, toujours présent. Le retrait de `Comptabilite-Approbateur`, déjà d�
 Enfin, `former-employee`, `stagiaire-2023` et `old-user01` ont perdu leur dernier rôle et sont désactivés
 (`releves/2026-12-16-5`) : leur risque tombe à zéro. Même résultat ensuite pour le compte de test `test-user`
 (`releves/2026-12-16-6`). Le rôle d'administration
-permanent d'`adm-cbonnin` est enfin remplacé par un accès juste-à-temps (`releves/2026-12-16-7`).
+permanent d'`adm-cbonnin` est enfin remplacé par un accès juste-à-temps (`releves/2026-12-16-7`). La révocation par
+défaut de la clôture a ensuite été appliquée à 61 accès jamais revus (`releves/2026-12-16-8`, 61 vérifiées), hors rôles
+d'administration, comptes de service et dérogation.
 
-## Échéances de traitement
+## ⏰ Échéances de traitement
 
 Le moteur date chaque niveau : `levelSince` est le relevé qui l'a établi, repris du résultat précédent tant que le niveau
 ne change pas ; `dueDate` ajoute le délai (critique 2 jours, élevé 15, modéré 30) ; `delayOverdue` passe à vrai quand le
@@ -253,7 +256,7 @@ Les décisions prises après la campagne (`releves/sod-decisions.json` d'IAM-Acc
 date du relevé : la règle devient validée, la dérogation ramène le cumul à 1 point, et passé sa date de fin il redevient
 entier et en retard.
 
-## 6. Scénarios de test (Pester)
+## ✅ 6. Scénarios de test (Pester)
 
 | | Situation | Attendu |
 |---|---|---|
@@ -267,7 +270,7 @@ entier et en retard.
 | H | `adm-x` et `x` | une seule personne |
 | I | révocation vérifiée | résiduel en baisse, inhérent inchangé |
 
-## 7. Couleurs et interface
+## 🎨 7. Couleurs et interface
 
 Couleurs relevées sur la maquette de référence (les tuiles les assombrissent en dégradé pour le texte blanc). Un niveau de risque a toujours la même couleur **et son
 libellé** : la couleur ne porte jamais l'information seule.
@@ -306,7 +309,7 @@ accès et le nombre d'autres facteurs.
 - Tous les chiffres sont calculés. La courbe d'évolution commence au premier calcul et n'est pas reconstituée.
 - Style professionnel inspiré des outils du marché, sans reprendre la marque ni les écrans d'un éditeur.
 
-## 8. Emplacement et étapes
+## 🛣️ 8. Emplacement et étapes
 
 AccessRisk est la page d'accueil du site (`docs/index.html` y renvoie). Le dashboard de pilotage devient les
 « KPI du programme » (`docs/kpi.html`), avec les mêmes indicateurs et un lien de l'un à l'autre.
@@ -320,7 +323,7 @@ docs/accessrisk/       interface, identity-risk.json et history.json
 L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveur : le moteur écrit aussi
 `identity-risk.js`, que la page charge. La page ne calcule aucun risque, elle présente ceux du moteur.
 
-### Mettre à jour après un nouveau relevé
+### 🔁 Mettre à jour après un nouveau relevé
 
 1. Dans IAM-Access-Recertification, créer `releves/AAAA-MM-JJ/` (`AAAA-MM-JJ-2` pour un second relevé le même jour) avec `Audit_Direct.csv` et
    `Audit_ResolveNested.csv`, produits par l'audit de LDAP-App-Role-Audit (lecture seule). Si un compte a été
@@ -343,7 +346,7 @@ $r = '.\releves\AAAA-MM-JJ'
 5. ~~Analyse, remédiation~~ : fait.
 6. ~~Mesurer l'effet des corrections~~ : fait, voir « Effet des corrections ».
 
-## Décisions
+## 🧾 Décisions
 
 | Question | Décision | Date |
 |---|---|---|

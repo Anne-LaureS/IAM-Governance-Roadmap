@@ -8,7 +8,7 @@ intention, il est exécuté.
 Les exemples et les chiffres viennent du lab Active Directory du portfolio (21 applications,
 67 rôles, 92 personnes). Toutes les données sont fictives.
 
-## 1. Trois niveaux
+## 🧱 1. Trois niveaux
 
 | Niveau | Définition | Exemple | Stabilité |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Les exemples et les chiffres viennent du lab Active Directory du portfolio (21 a
 Chaque rôle applicatif est rattaché à **exactement une famille**. C'est ce rattachement qui permet
 d'appliquer les mêmes règles à toutes les applications, sans écrire une règle par rôle.
 
-## 2. Familles de rôles
+## 🗂 2. Familles de rôles
 
 Référentiel : [`role-families.json`](https://github.com/Anne-LaureS/LDAP-App-Role-Audit/blob/main/role-families.json).
 Rattachement proposé par `Get-RoleFamilyMapping.ps1`, à confirmer par le propriétaire de l'application.
@@ -43,7 +43,7 @@ Rattachement proposé par `Get-RoleFamilyMapping.ps1`, à confirmer par le propr
 Un rôle qui n'entre dans aucune famille n'est pas ignoré : il est remonté « Non classé » pour
 qualification, et les mots-clés du référentiel sont complétés.
 
-## 3. Criticité des applications
+## 🎯 3. Criticité des applications
 
 La criticité n'est pas saisie : elle découle de critères
 ([`Update-AppCriticality.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Update-AppCriticality.ps1)).
@@ -70,7 +70,7 @@ part des applications métier, hors campagnes. Un outil qui attribue ou ouvre de
 plus haute de ce qu'il administre ; les autres sont classés sur leurs critères déclarés. Sur le lab : 4 outils
 Très élevé, Wazuh (lecture seule, données sensibles) Élevé. Cette criticité fixe le MFA exigé par Okta.
 
-## 4. Combinaisons interdites (séparation des tâches)
+## 🚫 4. Combinaisons interdites (séparation des tâches)
 
 Un **archétype** oppose deux familles ; il s'applique à toute application qui expose un rôle de chaque
 côté. Référentiel : [`sod-archetypes.json`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/sod-archetypes.json).
@@ -101,7 +101,7 @@ plateforme IGA (midPoint), un nouveau cumul est soumis à approbation au lieu d'
 blocage pur a été testé puis écarté : il rend impossible toute opération sur un compte déjà en
 violation, y compris sa désactivation.
 
-## 5. Convention de nommage
+## 🔤 5. Convention de nommage
 
 Un rôle s'appelle `<Préfixe application>-<Fonction>`, la fonction appartenant à une liste fermée
 (`Admin`, `Validateur`, `Consultation`…), et le préfixe pouvant être un code court déclaré dans un
@@ -110,7 +110,7 @@ le valideur doit comprendre ce qu'il approuve. Contrôle : `Test-RoleNamingConve
 ([LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)) ; lab : 59 rôles conformes
 sur 67.
 
-## 6. Comptes à privilèges
+## 🔑 6. Comptes à privilèges
 
 - Un rôle de la famille **Administration** se porte sur un **compte d'administration dédié** (`adm-…`),
   jamais sur le compte de tous les jours (messagerie, navigation).
@@ -122,7 +122,7 @@ Contrôles : `Grant-JitAccess.ps1` et `Get-PrivilegedAccountReview.ps1`
 ([IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)). Lab : 15 comptes nominatifs détiennent un
 rôle Admin, sur 23 comptes privilégiés.
 
-## 7. Cycles de vie
+## 🔄 7. Cycles de vie
 
 **Un rôle**
 
@@ -148,7 +148,7 @@ Candidate (archétype) -> À valider (violations remontées, sans délai) -> Val
 | Départ | Tous les accès retirés, compte désactivé ; preuve horodatée (auteur, motif, délai depuis l'évènement RH, cible 24 h) |
 | Campagne | Chaque attribution revue à la fréquence de son application ; révocations avec échéance |
 
-## 8. RACI
+## 👥 8. RACI
 
 | Activité | RSSI | Équipe IAM | Propriétaire d'application | Manager | Métier / RH |
 |---|---|---|---|---|---|
@@ -163,7 +163,7 @@ Candidate (archétype) -> À valider (violations remontées, sans délai) -> Val
 
 A : approuve ; R : réalise ; C : consulté ; I : informé.
 
-## 9. Où le modèle est appliqué
+## 🧩 9. Où le modèle est appliqué
 
 | Élément | Fichier ou script | Dépôt |
 |---|---|---|
@@ -178,7 +178,7 @@ A : approuve ; R : réalise ; C : consulté ; I : informé.
 | Comptes à privilèges | `jit-policy.json`, `Grant-JitAccess.ps1`, `Get-PrivilegedAccountReview.ps1` | IAM-JIT-PAM |
 | Indicateurs | `scripts/Get-RiskMetrics.ps1`, [KPI du programme](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html) | IAM-Governance-Roadmap |
 
-## 10. Limites
+## 🚧 10. Limites
 
 - Le rattachement à une famille se fait par mots-clés : il propose, le propriétaire décide.
 - Les critères métier de criticité (impact financier, réglementaire, données sensibles) sont déclarés :

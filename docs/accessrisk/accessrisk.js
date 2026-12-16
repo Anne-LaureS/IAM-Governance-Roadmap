@@ -97,7 +97,7 @@
     svg.appendChild(el("line", { x1: 20, x2: W - 20, y1: y(0), y2: y(0), stroke: "var(--line)" }));
     var sameDay = points.every(function (p) { return p.asOf === points[0].asOf; });
     // Le même jour, les dates se chevaucheraient sans rien apprendre : les relevés sont numérotés.
-    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: sameDay ? "Relevé " + (i + 1) : date(p.asOf).slice(0, 5) })); });
+    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: sameDay ? "R" + (i + 1) : date(p.asOf).slice(0, 5) })); });
     series.forEach(function (s) {
       svg.appendChild(el("polyline", { fill: "none", stroke: s[2], "stroke-width": 2.5, points: points.map(function (p, i) { return x(i) + "," + y(p[s[0]]); }).join(" ") }));
       points.forEach(function (p, i) {
@@ -107,7 +107,7 @@
     });
     return el("div", { "class": "trend" }, [svg,
       el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
-      sameDay ? el("p", { "class": "empty", text: "Relevés du même jour, le " + date(points[0].asOf) + " : ils montrent l'effet des actions, pas une tendance dans le temps." }) : null]);
+      sameDay ? el("p", { "class": "empty", text: "Relevés R1 à R" + points.length + " du même jour, le " + date(points[0].asOf) + " : ils montrent l'effet des actions, pas une tendance dans le temps." }) : null]);
   }
 
   function ranking(list) {

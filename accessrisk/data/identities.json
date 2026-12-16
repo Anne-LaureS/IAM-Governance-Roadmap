@@ -42,7 +42,6 @@
         "Amelie Delmas"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -207,7 +206,6 @@
         "Alice Fontaine"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -283,7 +281,6 @@
         "Alexis Maillard"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -409,7 +406,6 @@
         "Chloe Marchand"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -445,7 +441,6 @@
         "Clara Picard"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -686,7 +681,6 @@
         "Hector Bertin"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -724,7 +718,6 @@
         "Hugo Guerin"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Remediation_Actions.csv",
         "Untreated_Actions.csv"
@@ -784,7 +777,6 @@
         "Ines Vidal"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -868,7 +860,6 @@
         "Jade Moulin"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -938,7 +929,6 @@
         "Karl Meyer"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -979,7 +969,6 @@
         "Laura Carpentier"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1196,7 +1185,6 @@
         "Marion Riviere"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1258,7 +1246,6 @@
         "Nadir Hamon"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1296,7 +1283,6 @@
         "Nicolas Perrin"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1315,7 +1301,6 @@
         "Olivier Bourgeois"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1425,7 +1410,6 @@
         "Paul Dumont"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1483,7 +1467,6 @@
         "Romain Poirier"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1502,7 +1485,6 @@
         "Sofia Brunet"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "SoD_Violations.csv",
         "Untreated_Actions.csv"
@@ -1697,7 +1679,6 @@
         "Theo Tessier"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
@@ -1735,7 +1716,6 @@
         "Victor Navarro"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Untreated_Actions.csv"
       ]
