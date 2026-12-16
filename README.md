@@ -251,7 +251,7 @@ révocation décidée l'emporte quand elle est plus courte, même pour un risque
 
 **Limites :** ces délais sont une règle de gouvernance proposée pour le lab. Le dépassement n'est constaté qu'à un
 nouveau relevé, avec une date au jour près (48 heures comptent pour deux jours), et AccessRisk ne relance personne.
-Huit relevés le même jour démontrent la boucle, pas un suivi dans la durée.
+Neuf relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 
 ## 📊 Indicateurs (KPIs)
 

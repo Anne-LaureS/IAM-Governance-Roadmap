@@ -240,7 +240,8 @@ Enfin, `former-employee`, `stagiaire-2023` et `old-user01` ont perdu leur dernie
 (`releves/2026-12-16-6`). Le rôle d'administration
 permanent d'`adm-cbonnin` est enfin remplacé par un accès juste-à-temps (`releves/2026-12-16-7`). La révocation par
 défaut de la clôture a ensuite été appliquée à 61 accès jamais revus (`releves/2026-12-16-8`, 61 vérifiées), hors rôles
-d'administration, comptes de service et dérogation.
+d'administration, comptes de service et dérogation. `old-user02`, dernier compte orphelin, déjà sans
+rôle, est ensuite désactivé (`releves/2026-12-16-9`) : son risque résiduel tombe à zéro.
 
 ## ⏰ Échéances de traitement
 
