@@ -62,7 +62,6 @@
         "Christophe Bonnin (adm-cbonnin)"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Privileged_Account_Review.csv",
         "Untreated_Actions.csv"
