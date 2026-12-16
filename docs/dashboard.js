@@ -122,9 +122,9 @@
   var c = M.campaign;
   var total = c.approved + c.revoked + c.untreated;
   var segs = [
-    { label: "Approuvé", icon: "✓", n: c.approved, color: "var(--good)" },
-    { label: "Révoqué", icon: "✕", n: c.revoked, color: "var(--bad)" },
-    { label: "Non traité", icon: "…", n: c.untreated, color: "var(--neutral)" }
+    { label: "Approuvé", icon: "✓", n: c.approved, color: "#17bfa0" },
+    { label: "Révoqué", icon: "✕", n: c.revoked, color: "#e53048" },
+    { label: "Non traité", icon: "…", n: c.untreated, color: "#f89c18" }
   ];
   var R = 62, CIRC = 2 * Math.PI * R;
   var chart = svg("svg", { viewBox: "0 0 180 180", role: "img",
