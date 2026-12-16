@@ -1,7 +1,8 @@
 # AccessRisk — cahier de conception
 
 **Identity Risk Intelligence** : consolider les signaux IAM du lab pour évaluer, expliquer et prioriser le
-risque de chaque personne. Version 1, à valider avant tout développement.
+risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
+les points qui restent à confirmer sont dans [Décisions](#décisions).
 
 > Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé au **16/12/2026**. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
@@ -29,7 +30,7 @@ temps réel (rôle de Wazuh), toute action automatique sur l'annuaire.
 ## 2. Facteurs de risque
 
 Les points reprennent ceux de `New-CertificationCampaign.ps1`, pour que le score d'une personne reste
-cohérent avec celui de ses lignes de campagne. Les deux derniers facteurs sont nouveaux.
+cohérent avec celui de ses lignes de campagne. Les facteurs marqués (nouveau) n'existent pas dans la campagne.
 
 | Facteur | Source | Règle de détection | Points | Limite de la donnée |
 |---|---|---|---|---|
@@ -40,7 +41,6 @@ cohérent avec celui de ses lignes de campagne. Les deux derniers facteurs sont 
 | Droit privilégié | campagne (rôle « Admin ») et `Privileged_Account_Review.csv` | au moins un rôle d'administration | 2 | repose sur le nom des rôles |
 | Recertification non faite | `Untreated_Actions.csv` | ligne non traitée sur une application Très élevé | 1 | la campagne d'exemple n'a pas de vrais reviewers |
 | Accès non justifié après mobilité (nouveau) | `MoverMicroCertification_*.csv` | ligne sans décision | 1 | 2 personnes concernées |
-
 | Révocation hors délai (nouveau) | `releves/AAAA-MM-JJ/Remediation_Verification.csv` | révocation décidée, toujours présente après l'échéance : une fois par personne | 2 | exécution constatée par audit, pas en temps réel |
 
 **Accès pris en compte** : ceux de la campagne, mis à jour par le dernier relevé de l'annuaire. Un accès retiré
@@ -54,6 +54,11 @@ compter deux fois le même fait.
 **Critique d'office** : un compte **orphelin** qui détient un rôle d'administration est classé Critique quel que
 soit son score, parce que personne n'en répond. La fiche affiche cette raison. Un seul cas aujourd'hui :
 `legacy-admin`.
+
+**Application sans criticité connue** : comptée 2 points, comme « Élevé », plutôt qu'ignorée.
+
+**Classement** : le niveau d'abord, puis le score résiduel, le nombre de facteurs et l'identifiant. Un compte
+critique d'office passe donc devant un score plus élevé de niveau « Élevé ».
 
 **Pas de double comptage** : chaque famille de facteurs compte une fois par personne. Un rôle d'administration
 vu à la fois par la campagne et par la revue des privilèges vaut 2 points, pas 4.
@@ -220,7 +225,7 @@ les seuils le sont aussi ; il n'existe pas encore d'historique par personne.
 
 ## 7. Couleurs et interface
 
-Couleurs relevées sur la maquette de référence. Un niveau de risque a toujours la même couleur **et son
+Couleurs relevées sur la maquette de référence (les tuiles les assombrissent en dégradé pour le texte blanc). Un niveau de risque a toujours la même couleur **et son
 libellé** : la couleur ne porte jamais l'information seule.
 
 | Élément | Couleur | Code |
@@ -228,7 +233,7 @@ libellé** : la couleur ne porte jamais l'information seule.
 | Menu latéral, carte des alertes critiques | ![](https://img.shields.io/badge/_-0A1838?style=flat-square) bleu nuit | `#0A1838` |
 | Élément de menu actif, actions, courbe | ![](https://img.shields.io/badge/_-1262DC?style=flat-square) bleu électrique | `#1262DC` |
 | Indicateur « identités analysées » | ![](https://img.shields.io/badge/_-0A66EE?style=flat-square) bleu vif | `#0A66EE` |
-| Indicateur de conformité | ![](https://img.shields.io/badge/_-18C2B0?style=flat-square) turquoise | `#18C2B0` |
+| Révocations hors délai, qualité du rapprochement | ![](https://img.shields.io/badge/_-18C2B0?style=flat-square) turquoise | `#18C2B0` |
 | Indicateur des violations SoD | ![](https://img.shields.io/badge/_-F89C18?style=flat-square) ambre | `#F89C18` |
 | Fond de page | ![](https://img.shields.io/badge/_-F0F4F8?style=flat-square) gris bleuté très clair | `#F0F4F8` |
 | Cartes | ![](https://img.shields.io/badge/_-FFFFFF?style=flat-square) blanc | `#FFFFFF` |
@@ -248,8 +253,8 @@ ne le serait pas).
 **Autres références d'interface** : des indicateurs en grandes tuiles colorées en dégradé (chiffre principal,
 tendance, détail en dessous) pour la vue globale ; un thème sombre avec tuiles par niveau, matrice et répartition
 des risques pour le mode sombre et l'écran d'analyse. Une matrice « probabilité × impact » ne sera pas
-reprise telle quelle : le lab ne mesure aucune probabilité. La matrice croisera la criticité des applications et
-la gravité des facteurs.
+reprise telle quelle : le lab ne mesure aucune probabilité. La matrice croise la criticité la plus haute des
+accès et le nombre d'autres facteurs.
 
 **Cinq écrans** : Vue globale, Classement des identités, Fiche identité, Analyse, Remédiation.
 
@@ -259,7 +264,8 @@ la gravité des facteurs.
 
 ## 8. Emplacement et étapes
 
-Le dashboard actuel (`docs/`) reste tel quel ; AccessRisk s'ajoute à côté, sur la branche `accessrisk-v1`.
+AccessRisk est la page d'accueil du site (`docs/index.html` y renvoie). Le dashboard de pilotage devient les
+« KPI du programme » (`docs/kpi.html`), avec les mêmes indicateurs et un lien de l'un à l'autre.
 
 ```
 accessrisk/            moteur (PowerShell 5.1 et 7) et ce cahier
@@ -269,6 +275,21 @@ docs/accessrisk/       interface, identity-risk.json et history.json
 
 L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveur : le moteur écrit aussi
 `identity-risk.js`, que la page charge. La page ne calcule aucun risque, elle présente ceux du moteur.
+
+### Mettre à jour après un nouveau relevé
+
+1. Dans IAM-Access-Recertification, créer `releves/AAAA-MM-JJ/` avec `Audit_Direct.csv` et
+   `Audit_ResolveNested.csv`, produits par l'audit de LDAP-App-Role-Audit (lecture seule).
+2. Vérifier les révocations contre ce relevé :
+
+```powershell
+$r = '.\releves\AAAA-MM-JJ'
+.\Test-RemediationApplied.ps1 -AuditCsv "$r\Audit_ResolveNested.csv" -DirectAuditCsv "$r\Audit_Direct.csv" `
+    -ExecutionLogCsv .\Remediation_Execution_Log.csv -AsOf AAAA-MM-JJ -OutputCsv "$r\Remediation_Verification.csv"
+```
+
+3. Ici, lancer `.\accessrisk\Get-IdentityRisk.ps1` : il prend le relevé le plus récent et ajoute un point à
+   `history.json`.
 
 1. ~~Choisir le calcul~~ : option C retenue.
 2. ~~Rapprochement des identités~~ : fait, avec ses tests (`tests/AccessRisk.Identities.Tests.ps1`).
