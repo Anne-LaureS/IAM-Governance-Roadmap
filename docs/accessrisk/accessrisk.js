@@ -133,7 +133,7 @@
         el("div", { "class": "grid cols-3" }, [
           card("Répartition des risques", [donut()]),
           card("Évolution du risque", [trend()]),
-          card(critical.length + (critical.length > 1 ? " identités critiques" : " identité critique"), critical.map(function (i) {
+          card(!critical.length ? "Aucune identité critique" : critical.length + (critical.length > 1 ? " identités critiques" : " identité critique"), critical.map(function (i) {
             return el("a", { "class": "item", href: profile(i) }, [el("b", { text: i.displayName }), el("small", { text: i.override || i.summary })]);
           }), "alerts")]),
         card("Priorités de traitement", [ranking(ids.slice(0, 8)), el("p", {}, [el("a", { href: "#/identites", text: "Voir les " + ids.length + " identités →" })])])

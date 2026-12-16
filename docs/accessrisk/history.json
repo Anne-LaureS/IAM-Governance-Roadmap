@@ -17,5 +17,15 @@
     "medium": 18,
     "low": 72,
     "revocationsOverdue": 0
+  },
+  {
+    "releve": "2026-12-16-3",
+    "asOf": "2026-12-16",
+    "identities": 92,
+    "critical": 0,
+    "high": 1,
+    "medium": 18,
+    "low": 73,
+    "revocationsOverdue": 0
   }
 ]
