@@ -12,6 +12,8 @@ technique réellement construit et testé pour la livrer (pas une maquette théo
 
 📈 **[Voir le dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/)** — indicateurs calculés automatiquement depuis les sorties des outils du portfolio.
 
+🛡️ **[Ouvrir AccessRisk](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** — le risque identité par identité : qui traiter en premier, pourquoi, et que faire ([détails](#️-accessrisk--identity-risk-intelligence)).
+
 🧩 **[Modèle de rôles](MODELE-DE-ROLES.md)** — familles de rôles, criticité des applications, combinaisons interdites, cycles de vie et RACI : le modèle commun à tous les outils, avec le fichier ou le script qui applique chaque élément.
 
 ## 🗺️ En un coup d'œil
@@ -262,6 +264,45 @@ des comptes à risque vont de la plus haute à la plus basse. Ni l'ordre de
 `Group-Object` ni celui de `Sort-Object` à égalité ne sont les mêmes sous Windows PowerShell 5.1 et
 sous PowerShell 7 : sans cette règle, le dashboard changerait d'ordre selon la machine qui le calcule.
 
+## 🛡️ AccessRisk — Identity Risk Intelligence
+
+Le dashboard ci-dessus mesure le **programme** ; AccessRisk évalue chaque **identité**. Il croise les signaux déjà
+produits par les outils du portfolio pour répondre à trois questions : qui est à risque, pourquoi, et par quoi
+commencer.
+
+```mermaid
+%%{init: {"flowchart":{"wrappingWidth":200}}}%%
+flowchart LR
+  S["Campagne, cumuls SoD,<br/>comptes à risque, privilèges,<br/>mobilités, relevé de l'annuaire"]:::gov
+  R["Normalize-Identities.ps1<br/>une personne,<br/>tous ses comptes"]:::gov
+  M["Get-IdentityRisk.ps1<br/>score expliqué,<br/>actions recommandées"]:::gov
+  V["✅ Une liste de priorités<br/>où chaque point<br/>a sa source"]:::value
+  S --> R --> M --> V
+  classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
+  classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
+```
+
+![AccessRisk, vue globale](screenshots/accessrisk-vue-globale.png)
+
+**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener.
+
+![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
+
+**L'analyse montre ce qui pèse le plus** : facteurs dominants, applications concernées, matrice.
+
+![AccessRisk, analyse des risques](screenshots/accessrisk-analyse.png)
+
+**Au relevé du 16/12/2026** (personnes fictives du lab) : 92 identités, dont 4 critiques, 5 élevées, 19 modérées et
+64 faibles ; 9 révocations décidées sont hors délai.
+
+```powershell
+.\accessrisk\Get-IdentityRisk.ps1   # recalcule depuis les dépôts voisins, puis ouvrir docs\accessrisk\index.html
+```
+
+**Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils et le poids d'une
+révocation en retard restent à confirmer. La courbe d'évolution n'a qu'un point : rien n'est reconstitué. Le
+calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
+
 ## ✅ Tests
 
 Chaque push et chaque pull request lancent les tests ([`tests/`](tests/), Pester) sous **Windows
@@ -271,6 +312,8 @@ PowerShell 5.1 et sous PowerShell 7**, avec les cinq dépôts sources récupér�
 |---|---|
 | [`Metrics.Tests.ps1`](tests/Metrics.Tests.ps1) | Les indicateurs recalculés à partir des dépôts reproduisent exactement `docs/data` (hors heure de génération) et laissent l'historique intact ; la page charge le même contenu que le JSON ; **le README ne contredit pas les données** : badges (violations SoD, dont Critique, rôles alibi, accès révoqués, MFA par criticité, sessions du bastion), camembert de la campagne et dernier instantané de l'historique |
 | [`Quality.Tests.ps1`](tests/Quality.Tests.ps1) | Analyse statique (PSScriptAnalyzer) du script, zéro avertissement avec les réglages de [`PSScriptAnalyzerSettings.psd1`](PSScriptAnalyzerSettings.psd1), et encodage UTF-8 avec BOM |
+| [`AccessRisk.Identities.Tests.ps1`](tests/AccessRisk.Identities.Tests.ps1) | Le rapprochement des comptes en identités : comptes d'administration, références inconnues, comptes non humains |
+| [`AccessRisk.Engine.Tests.ps1`](tests/AccessRisk.Engine.Tests.ps1) | Les scénarios de calcul du risque, et la reproduction à l'identique de `docs/accessrisk` depuis les dépôts voisins |
 
 ```powershell
 Install-Module Pester -RequiredVersion 6.2.0 -Scope CurrentUser -SkipPublisherCheck

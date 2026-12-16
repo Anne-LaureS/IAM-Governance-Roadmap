@@ -1,0 +1,1865 @@
+{
+  "asOf": "2026-12-16",
+  "counts": {
+    "identities": 92,
+    "toReview": 4,
+    "attachedAccounts": 0,
+    "excludedNonHuman": 9
+  },
+  "identities": [
+    {
+      "identityId": "acolas",
+      "displayName": "Arthur Colas",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Developpeurs",
+      "matching": "referentiel",
+      "accounts": [
+        "acolas"
+      ],
+      "aliases": [
+        "acolas",
+        "Arthur Colas"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adelmas",
+      "displayName": "Amelie Delmas",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "adelmas"
+      ],
+      "aliases": [
+        "Amelie Delmas"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adm-cbonnin",
+      "displayName": "Christophe Bonnin",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "adm-cbonnin"
+      ],
+      "aliases": [
+        "adm-cbonnin",
+        "Christophe Bonnin (adm-cbonnin)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adm-ebarbier",
+      "displayName": "Etienne Barbier",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "adm-ebarbier"
+      ],
+      "aliases": [
+        "adm-ebarbier",
+        "Etienne Barbier (adm-ebarbier)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adm-kdupuis",
+      "displayName": "Karine Dupuis",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "adm-kdupuis"
+      ],
+      "aliases": [
+        "adm-kdupuis",
+        "Karine Dupuis (adm-kdupuis)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adm-lroux",
+      "displayName": "Laurent Roux",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "adm-lroux"
+      ],
+      "aliases": [
+        "adm-lroux",
+        "Laurent Roux (adm-lroux)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adm-mfabre",
+      "displayName": "Mathieu Fabre",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "adm-mfabre"
+      ],
+      "aliases": [
+        "adm-mfabre",
+        "Mathieu Fabre (adm-mfabre)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adm-pmartel",
+      "displayName": "Pierre Martel",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "adm-pmartel"
+      ],
+      "aliases": [
+        "adm-pmartel",
+        "Pierre Martel (adm-pmartel)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "adm-snguyen",
+      "displayName": "Sophie Nguyen",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "adm-snguyen"
+      ],
+      "aliases": [
+        "adm-snguyen",
+        "Sophie Nguyen (adm-snguyen)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "afontaine",
+      "displayName": "Alice Fontaine",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "ERP",
+      "matching": "referentiel",
+      "accounts": [
+        "afontaine"
+      ],
+      "aliases": [
+        "Alice Fontaine"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "agarcia",
+      "displayName": "agarcia",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "agarcia"
+      ],
+      "aliases": [
+        "agarcia"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "ajacob",
+      "displayName": "Ambre Jacob",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Developpeurs",
+      "matching": "referentiel",
+      "accounts": [
+        "ajacob"
+      ],
+      "aliases": [
+        "Ambre Jacob"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "aleclerc",
+      "displayName": "Alix Leclerc",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Audit-Interne",
+      "matching": "referentiel",
+      "accounts": [
+        "aleclerc"
+      ],
+      "aliases": [
+        "Alix Leclerc"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "amaillard",
+      "displayName": "Alexis Maillard",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Tresorerie",
+      "matching": "referentiel",
+      "accounts": [
+        "amaillard"
+      ],
+      "aliases": [
+        "Alexis Maillard"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "bcaron",
+      "displayName": "Bertrand Caron",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "bcaron"
+      ],
+      "aliases": [
+        "bcaron",
+        "Bertrand Caron"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "bhenry",
+      "displayName": "Bastien Henry",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Paiements",
+      "matching": "referentiel",
+      "accounts": [
+        "bhenry"
+      ],
+      "aliases": [
+        "Bastien Henry",
+        "bhenry"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Remediation_Actions.csv",
+        "sod-exceptions.json",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "bvasseur",
+      "displayName": "Baptiste Vasseur",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Audit-Interne",
+      "matching": "referentiel",
+      "accounts": [
+        "bvasseur"
+      ],
+      "aliases": [
+        "Baptiste Vasseur"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "cbenali",
+      "displayName": "cbenali",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "cbenali"
+      ],
+      "aliases": [
+        "cbenali"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "cdurand",
+      "displayName": "Cecile Durand",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Direction",
+      "matching": "referentiel",
+      "accounts": [
+        "cdurand"
+      ],
+      "aliases": [
+        "cdurand",
+        "Cecile Durand"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "cmarchand",
+      "displayName": "Chloe Marchand",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "cmarchand"
+      ],
+      "aliases": [
+        "Chloe Marchand"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "compte-perso",
+      "displayName": "compte-perso",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "compte-perso"
+      ],
+      "aliases": [
+        "compte-perso"
+      ],
+      "sources": [
+        "Dormant_Accounts.csv"
+      ]
+    },
+    {
+      "identityId": "cpicard",
+      "displayName": "Clara Picard",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Back-Office",
+      "matching": "referentiel",
+      "accounts": [
+        "cpicard"
+      ],
+      "aliases": [
+        "Clara Picard"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "croussel",
+      "displayName": "Camille Roussel",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Agences",
+      "matching": "referentiel",
+      "accounts": [
+        "croussel"
+      ],
+      "aliases": [
+        "Camille Roussel"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "dfabre",
+      "displayName": "David Fabre",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Paiements",
+      "matching": "referentiel",
+      "accounts": [
+        "dfabre"
+      ],
+      "aliases": [
+        "David Fabre"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "droy",
+      "displayName": "Damien Roy",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Achats",
+      "matching": "referentiel",
+      "accounts": [
+        "droy"
+      ],
+      "aliases": [
+        "Damien Roy"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "ebonnet",
+      "displayName": "Emma Bonnet",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Agences",
+      "matching": "referentiel",
+      "accounts": [
+        "ebonnet"
+      ],
+      "aliases": [
+        "Emma Bonnet"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "eloiseau",
+      "displayName": "Elodie Loiseau",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Tresorerie",
+      "matching": "referentiel",
+      "accounts": [
+        "eloiseau"
+      ],
+      "aliases": [
+        "Elodie Loiseau"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv"
+      ]
+    },
+    {
+      "identityId": "eriou",
+      "displayName": "Enzo Riou",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Developpeurs",
+      "matching": "referentiel",
+      "accounts": [
+        "eriou"
+      ],
+      "aliases": [
+        "Enzo Riou",
+        "eriou"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Remediation_Actions.csv",
+        "sod-exceptions.json",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "fandre",
+      "displayName": "fandre",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "fandre"
+      ],
+      "aliases": [
+        "fandre"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "fguillot",
+      "displayName": "Fabien Guillot",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Risques",
+      "matching": "referentiel",
+      "accounts": [
+        "fguillot"
+      ],
+      "aliases": [
+        "Fabien Guillot",
+        "fguillot"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "former-employee",
+      "displayName": "Ancien Collaborateur (former-employee)",
+      "identityType": "Employee",
+      "status": "Left",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "former-employee"
+      ],
+      "aliases": [
+        "Ancien Collaborateur (former-employee)",
+        "former-employee"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Dormant_Accounts.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "gfleury",
+      "displayName": "Gaspard Fleury",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Direction",
+      "matching": "referentiel",
+      "accounts": [
+        "gfleury"
+      ],
+      "aliases": [
+        "Gaspard Fleury"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "grenaud",
+      "displayName": "Guillaume Renaud",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Achats",
+      "matching": "referentiel",
+      "accounts": [
+        "grenaud"
+      ],
+      "aliases": [
+        "Guillaume Renaud"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "hbertin",
+      "displayName": "Hector Bertin",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Monetique",
+      "matching": "referentiel",
+      "accounts": [
+        "hbertin"
+      ],
+      "aliases": [
+        "Hector Bertin"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "hcherif",
+      "displayName": "Hamza Cherif",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Securite",
+      "matching": "referentiel",
+      "accounts": [
+        "hcherif"
+      ],
+      "aliases": [
+        "Hamza Cherif"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "hguerin",
+      "displayName": "Hugo Guerin",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Conformite",
+      "matching": "referentiel",
+      "accounts": [
+        "hguerin"
+      ],
+      "aliases": [
+        "Hugo Guerin"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Remediation_Actions.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "hlemoine",
+      "displayName": "hlemoine",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "hlemoine"
+      ],
+      "aliases": [
+        "hlemoine"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv"
+      ]
+    },
+    {
+      "identityId": "imercier",
+      "displayName": "Ines Mercier",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Securite",
+      "matching": "referentiel",
+      "accounts": [
+        "imercier"
+      ],
+      "aliases": [
+        "Ines Mercier"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "ividal",
+      "displayName": "Ines Vidal",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "ividal"
+      ],
+      "aliases": [
+        "Ines Vidal"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "jbarre",
+      "displayName": "Jules Barre",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Paiements",
+      "matching": "referentiel",
+      "accounts": [
+        "jbarre"
+      ],
+      "aliases": [
+        "Jules Barre"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "jdupont",
+      "displayName": "jdupont",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "jdupont"
+      ],
+      "aliases": [
+        "jdupont"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv"
+      ]
+    },
+    {
+      "identityId": "jmasson",
+      "displayName": "Julie Masson",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Agences",
+      "matching": "referentiel",
+      "accounts": [
+        "jmasson"
+      ],
+      "aliases": [
+        "Julie Masson",
+        "Julie Masson (jmasson)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "MoverMicroCertification_2026-11-28.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "jmoulin",
+      "displayName": "Jade Moulin",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Monetique",
+      "matching": "referentiel",
+      "accounts": [
+        "jmoulin"
+      ],
+      "aliases": [
+        "Jade Moulin"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "jroche",
+      "displayName": "Julien Roche",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "jroche"
+      ],
+      "aliases": [
+        "Julien Roche"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "kbenatia",
+      "displayName": "Karim Benatia",
+      "identityType": "Employee",
+      "status": "Left",
+      "department": "RH",
+      "matching": "referentiel",
+      "accounts": [
+        "kbenatia"
+      ],
+      "aliases": [],
+      "sources": []
+    },
+    {
+      "identityId": "kdiallo",
+      "displayName": "kdiallo",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "kdiallo"
+      ],
+      "aliases": [
+        "kdiallo"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "kmeyer",
+      "displayName": "Karl Meyer",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Conformite",
+      "matching": "referentiel",
+      "accounts": [
+        "kmeyer"
+      ],
+      "aliases": [
+        "Karl Meyer"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "lbaron",
+      "displayName": "Lucas Baron",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Securite",
+      "matching": "referentiel",
+      "accounts": [
+        "lbaron"
+      ],
+      "aliases": [
+        "lbaron",
+        "Lucas Baron"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "lcarpentier",
+      "displayName": "Laura Carpentier",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Conformite",
+      "matching": "referentiel",
+      "accounts": [
+        "lcarpentier"
+      ],
+      "aliases": [
+        "Laura Carpentier"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "legacy-admin",
+      "displayName": "Legacy Admin",
+      "identityType": "Unknown",
+      "status": "Unknown",
+      "department": "",
+      "matching": "a_revoir",
+      "accounts": [
+        "legacy-admin"
+      ],
+      "aliases": [
+        "Legacy Admin (legacy-admin)",
+        "legacy-admin"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Dormant_Accounts.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "lfaure",
+      "displayName": "Lena Faure",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Developpeurs",
+      "matching": "referentiel",
+      "accounts": [
+        "lfaure"
+      ],
+      "aliases": [
+        "Lena Faure"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "lgaillard",
+      "displayName": "Lucie Gaillard",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Helpdesk",
+      "matching": "referentiel",
+      "accounts": [
+        "lgaillard"
+      ],
+      "aliases": [
+        "lgaillard",
+        "Lucie Gaillard"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "llemaire",
+      "displayName": "Lea Lemaire",
+      "identityType": "Employee",
+      "status": "Left",
+      "department": "Agences",
+      "matching": "referentiel",
+      "accounts": [
+        "llemaire"
+      ],
+      "aliases": [],
+      "sources": []
+    },
+    {
+      "identityId": "lrousseau",
+      "displayName": "lrousseau",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "lrousseau"
+      ],
+      "aliases": [
+        "lrousseau"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv"
+      ]
+    },
+    {
+      "identityId": "mchevalier",
+      "displayName": "Maxime Chevalier",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "mchevalier"
+      ],
+      "aliases": [
+        "Maxime Chevalier",
+        "Maxime Chevalier (mchevalier)"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "MoverMicroCertification_2026-11-28.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "mkaci",
+      "displayName": "Mehdi Kaci",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "IT",
+      "matching": "referentiel",
+      "accounts": [
+        "mkaci"
+      ],
+      "aliases": [
+        "Mehdi Kaci",
+        "mkaci"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "mleroy",
+      "displayName": "Mathis Leroy",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Helpdesk",
+      "matching": "referentiel",
+      "accounts": [
+        "mleroy"
+      ],
+      "aliases": [
+        "Mathis Leroy"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "mmarechal",
+      "displayName": "Manon Marechal",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Risques",
+      "matching": "referentiel",
+      "accounts": [
+        "mmarechal"
+      ],
+      "aliases": [
+        "Manon Marechal"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "mmartin",
+      "displayName": "mmartin",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "mmartin"
+      ],
+      "aliases": [
+        "mmartin"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "mriviere",
+      "displayName": "Marion Riviere",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Paiements",
+      "matching": "referentiel",
+      "accounts": [
+        "mriviere"
+      ],
+      "aliases": [
+        "Marion Riviere"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "naubert",
+      "displayName": "Nicolas Aubert",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "IT",
+      "matching": "referentiel",
+      "accounts": [
+        "naubert"
+      ],
+      "aliases": [
+        "naubert",
+        "Nicolas Aubert"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Remediation_Actions.csv",
+        "sod-exceptions.json",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "nfaure",
+      "displayName": "Nadia Faure",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "nfaure"
+      ],
+      "aliases": [
+        "Nadia Faure"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "nhamon",
+      "displayName": "Nadir Hamon",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Conformite",
+      "matching": "referentiel",
+      "accounts": [
+        "nhamon"
+      ],
+      "aliases": [
+        "Nadir Hamon"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "nleroy",
+      "displayName": "nleroy",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "nleroy"
+      ],
+      "aliases": [
+        "nleroy"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "nperrin",
+      "displayName": "Nicolas Perrin",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "nperrin"
+      ],
+      "aliases": [
+        "Nicolas Perrin"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "obourgeois",
+      "displayName": "Olivier Bourgeois",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Back-Office",
+      "matching": "referentiel",
+      "accounts": [
+        "obourgeois"
+      ],
+      "aliases": [
+        "Olivier Bourgeois"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "old-user01",
+      "displayName": "Ancien Utilisateur01",
+      "identityType": "Unknown",
+      "status": "Unknown",
+      "department": "",
+      "matching": "a_revoir",
+      "accounts": [
+        "old-user01"
+      ],
+      "aliases": [
+        "Ancien Utilisateur01 (old-user01)",
+        "old-user01"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Dormant_Accounts.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "old-user02",
+      "displayName": "Ancien Utilisateur02",
+      "identityType": "Unknown",
+      "status": "Unknown",
+      "department": "",
+      "matching": "a_revoir",
+      "accounts": [
+        "old-user02"
+      ],
+      "aliases": [
+        "Ancien Utilisateur02 (old-user02)",
+        "old-user02"
+      ],
+      "sources": [
+        "CertificationCampaign.csv",
+        "Dormant_Accounts.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "opetit",
+      "displayName": "opetit",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "opetit"
+      ],
+      "aliases": [
+        "opetit"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "ozimmer",
+      "displayName": "Oceane Zimmer",
+      "identityType": "Employee",
+      "status": "Left",
+      "department": "Paiements",
+      "matching": "referentiel",
+      "accounts": [
+        "ozimmer"
+      ],
+      "aliases": [],
+      "sources": []
+    },
+    {
+      "identityId": "pbernard",
+      "displayName": "pbernard",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "pbernard"
+      ],
+      "aliases": [
+        "pbernard"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "pdumont",
+      "displayName": "Paul Dumont",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "pdumont"
+      ],
+      "aliases": [
+        "Paul Dumont"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "prenard",
+      "displayName": "Pauline Renard",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "IT",
+      "matching": "referentiel",
+      "accounts": [
+        "prenard"
+      ],
+      "aliases": [
+        "Pauline Renard"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "rmoreau",
+      "displayName": "rmoreau",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "rmoreau"
+      ],
+      "aliases": [
+        "rmoreau"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "rpoirier",
+      "displayName": "Romain Poirier",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "rpoirier"
+      ],
+      "aliases": [
+        "Romain Poirier"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "sbrunet",
+      "displayName": "Sofia Brunet",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Conformite",
+      "matching": "referentiel",
+      "accounts": [
+        "sbrunet"
+      ],
+      "aliases": [
+        "Sofia Brunet"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "scolin",
+      "displayName": "Sarah Colin",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Agences",
+      "matching": "referentiel",
+      "accounts": [
+        "scolin"
+      ],
+      "aliases": [
+        "Sarah Colin"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "sfontaine",
+      "displayName": "sfontaine",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "sfontaine"
+      ],
+      "aliases": [
+        "sfontaine"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "slaporte",
+      "displayName": "Stella Laporte",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Risques",
+      "matching": "referentiel",
+      "accounts": [
+        "slaporte"
+      ],
+      "aliases": [
+        "Stella Laporte"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "slopes",
+      "displayName": "Sabrina Lopes",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Achats",
+      "matching": "referentiel",
+      "accounts": [
+        "slopes"
+      ],
+      "aliases": [
+        "Sabrina Lopes"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Remediation_Actions.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "stagiaire-2023",
+      "displayName": "Stagiaire Conformite2023 (stagiaire-2023)",
+      "identityType": "Employee",
+      "status": "Left",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "stagiaire-2023"
+      ],
+      "aliases": [
+        "Stagiaire Conformite2023 (stagiaire-2023)",
+        "stagiaire-2023"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Dormant_Accounts.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "test-user",
+      "displayName": "Compte Test",
+      "identityType": "Unknown",
+      "status": "Unknown",
+      "department": "",
+      "matching": "a_revoir",
+      "accounts": [
+        "test-user"
+      ],
+      "aliases": [
+        "Compte Test (test-user)",
+        "test-user"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Dormant_Accounts.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "tgirard",
+      "displayName": "tgirard",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "tgirard"
+      ],
+      "aliases": [
+        "tgirard"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "tlambert",
+      "displayName": "Thomas Lambert",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Agences",
+      "matching": "referentiel",
+      "accounts": [
+        "tlambert"
+      ],
+      "aliases": [
+        "Thomas Lambert"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "tnoel",
+      "displayName": "tnoel",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "tnoel"
+      ],
+      "aliases": [
+        "tnoel"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "ttessier",
+      "displayName": "Theo Tessier",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Monetique",
+      "matching": "referentiel",
+      "accounts": [
+        "ttessier"
+      ],
+      "aliases": [
+        "Theo Tessier"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "vlefevre",
+      "displayName": "vlefevre",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "vlefevre"
+      ],
+      "aliases": [
+        "vlefevre"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "vnavarro",
+      "displayName": "Victor Navarro",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Tresorerie",
+      "matching": "referentiel",
+      "accounts": [
+        "vnavarro"
+      ],
+      "aliases": [
+        "Victor Navarro"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "wroux",
+      "displayName": "wroux",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "wroux"
+      ],
+      "aliases": [
+        "wroux"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "ycollet",
+      "displayName": "Yanis Collet",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Risques",
+      "matching": "referentiel",
+      "accounts": [
+        "ycollet"
+      ],
+      "aliases": [
+        "Yanis Collet"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "ymichel",
+      "displayName": "ymichel",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "ymichel"
+      ],
+      "aliases": [
+        "ymichel"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "identityId": "zpetit",
+      "displayName": "Zoe Petit",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Helpdesk",
+      "matching": "referentiel",
+      "accounts": [
+        "zpetit"
+      ],
+      "aliases": [
+        "Zoe Petit"
+      ],
+      "sources": [
+        "Audit_ResolveNested.csv",
+        "CertificationCampaign.csv",
+        "SoD_Violations.csv",
+        "Untreated_Actions.csv"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "account": "Administrateur",
+      "type": "Builtin"
+    },
+    {
+      "account": "btest",
+      "type": "Test"
+    },
+    {
+      "account": "Invité",
+      "type": "Builtin"
+    },
+    {
+      "account": "krbtgt",
+      "type": "Builtin"
+    },
+    {
+      "account": "svc-backup",
+      "type": "Service"
+    },
+    {
+      "account": "svc-batch-sepa",
+      "type": "Service"
+    },
+    {
+      "account": "svc-deploy",
+      "type": "Service"
+    },
+    {
+      "account": "svc-monitoring",
+      "type": "Service"
+    },
+    {
+      "account": "svc-vault-test",
+      "type": "Test"
+    }
+  ]
+}
