@@ -79,35 +79,43 @@
     return el("div", { "class": "donut" }, [svg, legend]);
   }
 
+  // Un relevé par campagne ou par mois fait une tendance ; plusieurs relevés rapprochés n'en font pas. La courbe
+  // garde donc le point de départ puis le dernier relevé de chaque mois, et ne se trace qu'à partir de deux mois.
+  function periods() {
+    var last = {};
+    points.forEach(function (p) { last[p.asOf.slice(0, 7)] = p; });
+    return Object.keys(last).sort().map(function (m) { return last[m]; });
+  }
+
   function trend() {
-    var series = [["critical", "Critiques", "var(--critical)"], ["high", "Élevées", "var(--high)"], ["revocationsOverdue", "Révocations en retard", "var(--blue-bright)"]];
-    // Un seul point ne fait pas une courbe : on affiche le point de départ en chiffres.
-    if (points.length < 2) {
+    var series = [["critical", "Critiques", "var(--critical)"], ["high", "Élevées", "var(--high)"], ["medium", "Modérées", "var(--medium)"], ["revocationsOverdue", "Révocations en retard", "var(--blue-bright)"]];
+    if (!points.length) return el("p", { "class": "empty", text: "Aucun relevé." });
+    var months = periods(), first = points[0];
+    if (months.length < 2) {
+      var now = points[points.length - 1];
+      var rows = [["critical", "Critique"], ["high", "Élevé"], ["medium", "Modéré"], ["low", "Faible"], ["revocationsOverdue", "Révocations en retard"]];
       return el("div", {}, [
-        el("div", { "class": "start" }, series.map(function (s) {
-          return el("div", { style: "border-top-color:" + s[2] }, [el("b", { text: String(points.length ? points[0][s[0]] : 0) }), el("span", { text: s[1] })]);
-        })),
-        el("p", { "class": "empty", text: "Point de départ, relevé du " + date(data.asOf) + ". La courbe apparaîtra au prochain relevé : rien n'est reconstitué." })]);
+        table(["", "Au départ", "Aujourd'hui"], rows.map(function (r) { return [r[1], num(first[r[0]]), num(now[r[0]])]; })),
+        el("p", { "class": "empty", text: "Du premier au dernier relevé (" + points.length + "). La courbe apparaîtra avec un relevé d'un autre mois." })]);
     }
+    var shown = [first].concat(months);
     var W = 420, H = 170, max = 1;
-    points.forEach(function (p) { series.forEach(function (s) { max = Math.max(max, p[s[0]]); }); });
-    var x = function (i) { return 75 + i * (W - 150) / (points.length - 1); };
+    shown.forEach(function (p) { series.forEach(function (s) { max = Math.max(max, p[s[0]]); }); });
+    var x = function (i) { return 75 + i * (W - 150) / (shown.length - 1); };
     var y = function (v) { return H - 30 - v * (H - 50) / max; };
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Évolution par date de relevé" });
     svg.appendChild(el("line", { x1: 20, x2: W - 20, y1: y(0), y2: y(0), stroke: "var(--line)" }));
-    var sameDay = points.every(function (p) { return p.asOf === points[0].asOf; });
-    // Le même jour, les dates se chevaucheraient sans rien apprendre : les relevés sont numérotés.
-    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: sameDay ? "R" + (i + 1) : date(p.asOf).slice(0, 5) })); });
+    shown.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: i ? date(p.asOf).slice(3) : "Départ" })); });
     series.forEach(function (s) {
-      svg.appendChild(el("polyline", { fill: "none", stroke: s[2], "stroke-width": 2.5, points: points.map(function (p, i) { return x(i) + "," + y(p[s[0]]); }).join(" ") }));
-      points.forEach(function (p, i) {
+      svg.appendChild(el("polyline", { fill: "none", stroke: s[2], "stroke-width": 2.5, points: shown.map(function (p, i) { return x(i) + "," + y(p[s[0]]); }).join(" ") }));
+      shown.forEach(function (p, i) {
         svg.appendChild(el("circle", { cx: x(i), cy: y(p[s[0]]), r: 4.5, fill: s[2] }));
         svg.appendChild(el("text", { x: x(i) + 9, y: y(p[s[0]]) + 4, "class": "axis", text: String(p[s[0]]) }));
       });
     });
     return el("div", { "class": "trend" }, [svg,
       el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
-      sameDay ? el("p", { "class": "empty", text: "Relevés R1 à R" + points.length + " du même jour, le " + date(points[0].asOf) + " : ils montrent l'effet des actions, pas une tendance dans le temps." }) : null]);
+      el("p", { "class": "empty", text: "Le départ, puis le dernier relevé de chaque mois." })]);
   }
 
   function ranking(list) {

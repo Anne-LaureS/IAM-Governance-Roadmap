@@ -240,7 +240,8 @@ Enfin, `former-employee`, `stagiaire-2023` et `old-user01` ont perdu leur dernie
 (`releves/2026-12-16-6`). Le rôle d'administration
 permanent d'`adm-cbonnin` est enfin remplacé par un accès juste-à-temps (`releves/2026-12-16-7`). La révocation par
 défaut de la clôture a ensuite été appliquée à 61 accès jamais revus (`releves/2026-12-16-8`, 61 vérifiées), hors rôles
-d'administration, comptes de service et dérogation.
+d'administration, comptes de service et dérogation. `old-user02`, dernier compte orphelin, déjà sans
+rôle, est ensuite désactivé (`releves/2026-12-16-9`) : son risque résiduel tombe à zéro.
 
 ## ⏰ Échéances de traitement
 
@@ -306,7 +307,7 @@ accès et le nombre d'autres facteurs.
 **Cinq écrans** : Vue globale, Classement des identités, Fiche identité, Analyse, Remédiation.
 
 - L'utilisatrice connectée est « Anne-Laure Simonnet ». Les profils à risque sont les personnes **fictives** du lab.
-- Tous les chiffres sont calculés. La courbe d'évolution commence au premier calcul et n'est pas reconstituée.
+- Tous les chiffres sont calculés. La courbe d'évolution garde le premier calcul puis le dernier relevé de chaque mois ; elle n'est pas reconstituée.
 - Style professionnel inspiré des outils du marché, sans reprendre la marque ni les écrans d'un éditeur.
 
 ## 🛣️ 8. Emplacement et étapes
