@@ -42,25 +42,25 @@
 
   /* ---------- KPI ---------- */
   var kpiDefs = [
-    { label: "Violations SoD", value: n(k.sodViolations),
+    { tone: "amber", label: "Violations SoD", value: n(k.sodViolations),
       sub: n(k.sodPeople) + " personnes concernées" + (qualified ? ", dont " + n(k.sodCritical) + " Critique" : "") },
-    qualified ? { label: "SoD hors délai", value: n(k.sodOverdue),
+    qualified ? { tone: "amber", label: "SoD hors délai", value: n(k.sodOverdue),
       sub: "au " + asOf + " ; " + n(k.sodPending) + " à valider, " + n(k.exceptionsActive) + " dérogation active, " + n(k.exceptionsExpired) + " expirée" } : null,
-    { label: "Comptes à risque", value: n(k.riskAccounts), sub: n(k.riskFindings) + " constats (dormants, orphelins, leavers actifs)" },
-    { label: "Rôles alibi", value: n(k.alibiRoles), sub: n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides" },
-    { label: "Accès à révoquer", value: n(k.revocations), sub: "issus de la campagne de recertification" +
+    { tone: "red", label: "Comptes à risque", value: n(k.riskAccounts), sub: n(k.riskFindings) + " constats (dormants, orphelins, leavers actifs)" },
+    { tone: "blue", label: "Rôles alibi", value: n(k.alibiRoles), sub: n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides" },
+    { tone: "teal", label: "Accès à révoquer", value: n(k.revocations), sub: "issus de la campagne de recertification" +
       (M.remediation.verification ? " ; vérifiés dans l'annuaire : " + n(M.remediation.verification.verified) + ", échec : " + n(M.remediation.verification.failed) : "") },
-    (M.roleModel && M.roleModel.naming) ? { label: "Rôles bien nommés", value: pct(k.namingRate),
+    (M.roleModel && M.roleModel.naming) ? { tone: "blue", label: "Rôles bien nommés", value: pct(k.namingRate),
       sub: n(M.roleModel.naming.compliant) + " sur " + n(M.roleModel.naming.total) + " ; " + n(M.roleModel.naming.issues.length) + " écarts" } : null,
-    (M.leavers && M.leavers.measured) ? { label: "Départs traités sous 24 h", value: n(M.leavers.withinSla) + " / " + n(M.leavers.measured),
+    (M.leavers && M.leavers.measured) ? { tone: "teal", label: "Départs traités sous 24 h", value: n(M.leavers.withinSla) + " / " + n(M.leavers.measured),
       sub: "délai moyen " + n(M.leavers.avgDelay) + " h, maximum " + n(M.leavers.maxDelay) + " h" } : null,
-    (M.mfa && M.mfa.checked) ? { label: "MFA conforme à la criticité", value: n(M.mfa.compliant) + " / " + n(M.mfa.checked),
+    (M.mfa && M.mfa.checked) ? { tone: "blue", label: "MFA conforme à la criticité", value: n(M.mfa.compliant) + " / " + n(M.mfa.checked),
       sub: "applications Okta ; 2 facteurs exigés si Très élevé ou Élevé" } : null,
-    M.privileged ? { label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
+    M.privileged ? { tone: "red", label: "Admin sur compte nominatif", value: n(k.privilegedNominative),
       sub: "sur " + n(M.privileged.withRoles) + " comptes avec un rôle Admin ; " + n(M.privileged.dedicated) + " comptes dédiés" } : null,
-    M.nhi ? { label: "Identités non humaines conformes", value: n(M.nhi.compliant) + " / " + n(M.nhi.total),
+    M.nhi ? { tone: "amber", label: "Identités non humaines conformes", value: n(M.nhi.compliant) + " / " + n(M.nhi.total),
       sub: n(M.nhi.high) + " à risque élevé" + (M.nhi.disabled ? ", " + n(M.nhi.disabled) + " désactivées" : "") + " ; comptes de service et de test, jetons et applications Okta" } : null,
-    { label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) +
+    { tone: "teal", label: "Campagne décidée", value: pct(k.decidedPercent), sub: n(M.campaign.approved + M.campaign.revoked) + " lignes sur " + n(k.campaignLines) +
       (function () {
         var hp = M.campaign.review && (M.campaign.review.byPriority || []).filter(function (p) { return p.priority === "Haute"; })[0];
         return hp ? " ; priorité Haute : " + n(hp.decided) + " sur " + n(hp.count) : "";
@@ -69,7 +69,7 @@
   var kpis = document.getElementById("kpis");
   kpiDefs.forEach(function (d) {
     if (!d) return;
-    kpis.appendChild(el("div", { class: "kpi" }, [
+    kpis.appendChild(el("div", { class: "kpi t-" + d.tone }, [
       el("div", { class: "label", text: d.label }),
       el("div", { class: "value", text: d.value }),
       el("div", { class: "sub", text: d.sub })
