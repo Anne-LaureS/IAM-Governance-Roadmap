@@ -10,11 +10,56 @@ Le volet pilotage du portfolio IAM : comment un programme de gouvernance des acc
 construit et se pilote en entreprise, phase par phase — avec, pour chaque phase, l'outillage
 technique réellement construit et testé pour la livrer (pas une maquette théorique).
 
-📈 **[Voir le dashboard Access Risk en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/)** — indicateurs calculés automatiquement depuis les sorties des outils du portfolio.
-
-🛡️ **[Ouvrir AccessRisk](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** — le risque identité par identité : qui traiter en premier, pourquoi, et que faire ([détails](#️-accessrisk--identity-risk-intelligence)).
-
 🧩 **[Modèle de rôles](MODELE-DE-ROLES.md)** — familles de rôles, criticité des applications, combinaisons interdites, cycles de vie et RACI : le modèle commun à tous les outils, avec le fichier ou le script qui applique chaque élément.
+
+## 🛡️ AccessRisk — Identity Risk Intelligence
+
+**[Ouvrir la démo en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/)**
+
+AccessRisk évalue chaque **identité** ; les [KPI du programme](#-kpi-du-programme), plus bas, mesurent l'avancement d'ensemble. Il croise les signaux déjà
+produits par les outils du portfolio pour répondre à trois questions : qui est à risque, pourquoi, et par quoi
+commencer.
+
+```mermaid
+%%{init: {"flowchart":{"wrappingWidth":200}}}%%
+flowchart LR
+  S["Campagne, cumuls SoD,<br/>comptes à risque, privilèges,<br/>mobilités, relevé de l'annuaire"]:::gov
+  R["Normalize-Identities.ps1<br/>une personne,<br/>tous ses comptes"]:::gov
+  M["Get-IdentityRisk.ps1<br/>score expliqué,<br/>actions recommandées"]:::gov
+  V["✅ Une liste de priorités<br/>où chaque point<br/>a sa source"]:::value
+  S --> R --> M --> V
+  classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
+  classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
+```
+
+![AccessRisk, vue globale](screenshots/accessrisk-vue-globale.png)
+
+**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener.
+
+![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
+
+**Le classement** filtre par niveau, facteur ou application.
+
+![AccessRisk, classement des identités](screenshots/accessrisk-identites.png)
+
+**La remédiation** met les actions dans l'ordre, avec leur responsable quand il est connu et leur retard.
+
+![AccessRisk, plan de remédiation](screenshots/accessrisk-remediation.png)
+
+**L'analyse montre ce qui pèse le plus** : facteurs dominants, applications concernées, matrice.
+
+![AccessRisk, analyse des risques](screenshots/accessrisk-analyse.png)
+
+**Au relevé du 16/12/2026** (personnes fictives du lab) : 92 identités, dont 4 critiques, 5 élevées, 19 modérées et
+64 faibles ; 9 révocations décidées sont hors délai.
+
+```powershell
+.\accessrisk\Get-IdentityRisk.ps1   # lit IAM-Access-Recertification et IAM-JIT-PAM, clonés à côté ; puis ouvrir docs\accessrisk\index.html
+```
+
+**Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils et le poids d'une
+révocation en retard restent à confirmer. La courbe d'évolution n'a qu'un point : rien n'est reconstitué. Le
+calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
 
 ## 🗺️ En un coup d'œil
 
@@ -30,7 +75,7 @@ flowchart LR
   PAM["⏱️ JIT-PAM<br/>privilèges, bastion"]:::pam
   OK["🔑 Okta<br/>MFA par criticité"]:::okta
   G["Get-RiskMetrics.ps1<br/>aucune saisie manuelle"]:::gov
-  D["Dashboard Access Risk<br/>en ligne, historique"]:::gov
+  D["AccessRisk et KPI<br/>en ligne, historique"]:::gov
   P["Phases, RACI,<br/>comité de pilotage"]:::gov
   V["✅ Chaque décision du comité<br/>s'appuie sur un indicateur<br/>recalculé depuis le lab"]:::value
   R --> REC & AUD & JML & PAM & OK
@@ -67,7 +112,7 @@ reste s'appuie.
 mindmap
   root((Programme IAM))
     Cadrage
-      IAM-Governance-Roadmap<br/>modèle de rôles, KPI,<br/>dashboard Access Risk
+      IAM-Governance-Roadmap<br/>modèle de rôles, KPI,<br/>AccessRisk par identité,<br/>KPI du programme
     Visibilité
       LDAP-App-Role-Audit<br/>audit des rôles, familles,<br/>convention de nommage
     Gouvernance
@@ -207,22 +252,22 @@ d'exemple : 148 lignes sur 177 restent à revoir par les propriétaires d'accès
 anomalies attendues et de l'outil qui doit chacune les trouver :
 [`Lab_ANOMALIES.md`](https://github.com/Anne-LaureS/IAM-JML-Lifecycle/blob/main/sample-data/Lab_ANOMALIES.md).
 
-## 📈 Dashboard Access Risk
+## 📈 KPI du programme
 
 Les KPIs ci-dessus sont calculés automatiquement et affichés dans un tableau de bord statique :
-[`docs/index.html`](docs/index.html), sans dépendance externe (HTML, CSS et JavaScript), avec mode
+[`docs/kpi.html`](docs/kpi.html), sans dépendance externe (HTML, CSS et JavaScript), avec mode
 sombre et une version tableau de chaque graphique.
 
-![Dashboard Access Risk](screenshots/dashboard-access-risk.png)
+![KPI du programme](screenshots/dashboard-access-risk.png)
 
-**[Voir le dashboard en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/)**
+**[Voir les KPI en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html)**
 
 **Chaîne de production, sans saisie manuelle :**
 
 ```
 IAM-Access-Recertification (CSV)
 + LDAP-App-Role-Audit, IAM-JIT-PAM, IAM-JML-Lifecycle, Okta-SSO-Debug-Lab (facultatifs)
-    --> scripts/Get-RiskMetrics.ps1 --> docs/data/risk-metrics.js --> docs/index.html
+    --> scripts/Get-RiskMetrics.ps1 --> docs/data/risk-metrics.js --> docs/kpi.html
 ```
 
 ```powershell
@@ -246,8 +291,8 @@ IAM-Access-Recertification (CSV)
   validée ou une révocation dont l'échéance est antérieure est comptée « hors délai ». Les colonnes de
   qualification (niveau, criticité, dérogation, échéance) sont facultatives : avec un ancien
   `SoD_Violations.csv` qui ne les a pas, le dashboard affiche la vue d'origine.
-- **Consulter le dashboard :** en ligne sur **https://anne-laures.github.io/IAM-Governance-Roadmap/**
-  (GitHub Pages, publié depuis `main` / `/docs`), ou en local en ouvrant `docs/index.html`.
+- **Consulter le dashboard :** en ligne sur **https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html**
+  (GitHub Pages, publié depuis `main` / `/docs`), ou en local en ouvrant `docs/kpi.html`.
 
 **Ce que ce dashboard ne couvre pas, volontairement :** les indicateurs de couverture du programme
 (applications avec SSO ou provisioning) et le suivi de
@@ -263,45 +308,6 @@ constats, signaux) sont classés par nom, comparé octet par octet sans accents 
 des comptes à risque vont de la plus haute à la plus basse. Ni l'ordre de
 `Group-Object` ni celui de `Sort-Object` à égalité ne sont les mêmes sous Windows PowerShell 5.1 et
 sous PowerShell 7 : sans cette règle, le dashboard changerait d'ordre selon la machine qui le calcule.
-
-## 🛡️ AccessRisk — Identity Risk Intelligence
-
-Le dashboard ci-dessus mesure le **programme** ; AccessRisk évalue chaque **identité**. Il croise les signaux déjà
-produits par les outils du portfolio pour répondre à trois questions : qui est à risque, pourquoi, et par quoi
-commencer.
-
-```mermaid
-%%{init: {"flowchart":{"wrappingWidth":200}}}%%
-flowchart LR
-  S["Campagne, cumuls SoD,<br/>comptes à risque, privilèges,<br/>mobilités, relevé de l'annuaire"]:::gov
-  R["Normalize-Identities.ps1<br/>une personne,<br/>tous ses comptes"]:::gov
-  M["Get-IdentityRisk.ps1<br/>score expliqué,<br/>actions recommandées"]:::gov
-  V["✅ Une liste de priorités<br/>où chaque point<br/>a sa source"]:::value
-  S --> R --> M --> V
-  classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
-  classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
-```
-
-![AccessRisk, vue globale](screenshots/accessrisk-vue-globale.png)
-
-**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener.
-
-![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
-
-**L'analyse montre ce qui pèse le plus** : facteurs dominants, applications concernées, matrice.
-
-![AccessRisk, analyse des risques](screenshots/accessrisk-analyse.png)
-
-**Au relevé du 16/12/2026** (personnes fictives du lab) : 92 identités, dont 4 critiques, 5 élevées, 19 modérées et
-64 faibles ; 9 révocations décidées sont hors délai.
-
-```powershell
-.\accessrisk\Get-IdentityRisk.ps1   # recalcule depuis les dépôts voisins, puis ouvrir docs\accessrisk\index.html
-```
-
-**Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils et le poids d'une
-révocation en retard restent à confirmer. La courbe d'évolution n'a qu'un point : rien n'est reconstitué. Le
-calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
 
 ## ✅ Tests
 

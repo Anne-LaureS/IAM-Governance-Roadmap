@@ -176,7 +176,7 @@ A : approuve ; R : réalise ; C : consulté ; I : informé.
 | Campagnes et échéances | `New-CertificationCampaign.ps1`, `Complete-CertificationCampaign.ps1` | IAM-Access-Recertification |
 | Arrivées, mouvements, départs | `Update-Mover.ps1`, `Disable-Leaver.ps1` | IAM-JML-Lifecycle |
 | Comptes à privilèges | `jit-policy.json`, `Grant-JitAccess.ps1`, `Get-PrivilegedAccountReview.ps1` | IAM-JIT-PAM |
-| Indicateurs | `scripts/Get-RiskMetrics.ps1`, [dashboard](https://anne-laures.github.io/IAM-Governance-Roadmap/) | IAM-Governance-Roadmap |
+| Indicateurs | `scripts/Get-RiskMetrics.ps1`, [KPI du programme](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html) | IAM-Governance-Roadmap |
 
 ## 10. Limites
 
