@@ -307,7 +307,7 @@ accès et le nombre d'autres facteurs.
 **Cinq écrans** : Vue globale, Classement des identités, Fiche identité, Analyse, Remédiation.
 
 - L'utilisatrice connectée est « Anne-Laure Simonnet ». Les profils à risque sont les personnes **fictives** du lab.
-- Tous les chiffres sont calculés. La courbe d'évolution commence au premier calcul et n'est pas reconstituée.
+- Tous les chiffres sont calculés. La courbe d'évolution garde le premier calcul puis le dernier relevé de chaque mois ; elle n'est pas reconstituée.
 - Style professionnel inspiré des outils du marché, sans reprendre la marque ni les écrans d'un éditeur.
 
 ## 🛣️ 8. Emplacement et étapes

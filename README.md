@@ -93,7 +93,7 @@ de l'annuaire après chacun. Personnes fictives du lab.
 ```
 
 **Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils (12, 9, 6) et le poids d'une
-révocation en retard (+2) sont des choix assumés, pas des mesures. La courbe d'évolution ne compte que les relevés réellement faits. Le
+révocation en retard (+2) sont des choix assumés, pas des mesures. Un relevé est pris par campagne ou par mois : tant qu'ils datent tous du même mois, la page compare le départ à aujourd'hui au lieu de tracer une courbe. Le
 calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
 
 ## 🗺️ En un coup d'œil
