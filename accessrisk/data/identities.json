@@ -1001,7 +1001,6 @@
         "legacy-admin"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Dormant_Accounts.csv",
         "Privileged_Account_Review.csv",

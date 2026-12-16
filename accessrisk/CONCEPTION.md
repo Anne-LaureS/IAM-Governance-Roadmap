@@ -4,7 +4,7 @@
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
 les choix de calcul sont dans [Décisions](#décisions).
 
-> Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les révocations. Aucune donnée d'entreprise.
+> Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les corrections. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
 
 ## 1. Ce qui change
@@ -217,9 +217,11 @@ Les 9 révocations hors délai ont été appliquées dans l'AD le 16/12, puis l'
 | | Critique | Élevé | Modéré | Faible | Hors délai |
 |---|---|---|---|---|---|
 | Avant | 4 | 5 | 19 | 64 | 9 |
-| Après | 1 | 1 | 18 | 72 | 0 |
+| Après les révocations | 1 | 1 | 18 | 72 | 0 |
+| Après `legacy-admin` | 0 | 1 | 18 | 73 | 0 |
 
-Restent `legacy-admin` (Critique d'office) et Jules Barre (Élevé, révocation due le 28/12).
+`legacy-admin`, orphelin, a été retiré de son rôle puis désactivé (`releves/2026-12-16-3`, avec l'inventaire des
+comptes désactivés). Reste Jules Barre (Élevé, révocation due le 28/12).
 
 ## 6. Scénarios de test (Pester)
 

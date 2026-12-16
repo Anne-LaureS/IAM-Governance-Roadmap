@@ -50,22 +50,23 @@ flowchart LR
 
 ![AccessRisk, analyse des risques](screenshots/accessrisk-analyse.png)
 
-### Avant / après : l'effet des révocations
+### Avant / après : l'effet des corrections
 
-Les 9 révocations hors délai que la démo mettait en tête ont été appliquées dans l'AD du lab le 16/12/2026
-([`Invoke-Revocation.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Invoke-Revocation.ps1)),
-puis l'annuaire a été relevé de nouveau (171 accès, puis 162). Personnes fictives du lab.
+Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en deux temps, avec un nouveau relevé
+de l'annuaire après chacun. Personnes fictives du lab.
 
-| Sur 92 identités | Avant | Après |
-|---|---|---|
-| Critiques | 4 | **1** |
-| Élevées | 5 | **1** |
-| Modérées | 19 | 18 |
-| Faibles | 64 | 72 |
-| Révocations hors délai | 9 | **0** |
+| Sur 92 identités | Au départ | Après les 9 révocations | Après `legacy-admin` |
+|---|---|---|---|
+| Critiques | 4 | 1 | **0** |
+| Élevées | 5 | 1 | **1** |
+| Modérées | 19 | 18 | 18 |
+| Faibles | 64 | 72 | 73 |
+| Révocations hors délai | 9 | 0 | **0** |
+| Accès dans l'annuaire | 171 | 162 | 161 |
 
-La seule identité encore critique est `legacy-admin` : un compte orphelin avec un rôle d'administration, qu'aucune
-décision de campagne ne vise.
+1. Les 9 révocations hors délai, avec [`Invoke-Revocation.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Invoke-Revocation.ps1).
+2. Le compte orphelin `legacy-admin`, retiré de son rôle d'administration puis désactivé, avec
+   [`Disable-OrphanAccount.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Disable-OrphanAccount.ps1).
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
