@@ -60,6 +60,9 @@ soit son score, parce que personne n'en répond. La fiche affiche cette raison. 
 **Classement** : le niveau d'abord, puis le score résiduel, le nombre de facteurs et l'identifiant. Un compte
 critique d'office passe donc devant un score plus élevé de niveau « Élevé ».
 
+**Compte neutralisé** : quand le relevé contient l'inventaire des comptes, un compte à risque dont tous les logins
+sont désactivés et qui n'a plus aucun accès ne pèse plus dans le risque résiduel.
+
 **Pas de double comptage** : chaque famille de facteurs compte une fois par personne. Un rôle d'administration
 vu à la fois par la campagne et par la revue des privilèges vaut 2 points, pas 4.
 
@@ -77,7 +80,7 @@ Réalisé par [`Normalize-Identities.ps1`](Normalize-Identities.ps1), résultat 
    départagés au hasard.
 5. **Tout le reste** : identité à part, marquée **à revoir**, jamais fusionnée sur la ressemblance des noms.
 
-**Résultat sur le lab** : 92 identités, dont 88 avec au moins un accès.
+**Résultat sur le lab** (au départ) : 92 identités, dont 88 avec au moins un accès.
 
 | | Nombre |
 |---|---|
@@ -87,7 +90,7 @@ Réalisé par [`Normalize-Identities.ps1`](Normalize-Identities.ps1), résultat 
 
 ## 4. Modèle de données (`docs/accessrisk/identity-risk.json`)
 
-Produit par [`Get-IdentityRisk.ps1`](Get-IdentityRisk.ps1). Extrait réel, abrégé (chaque identité porte aussi
+Produit par [`Get-IdentityRisk.ps1`](Get-IdentityRisk.ps1). Extrait réel du relevé de départ (avant les corrections), abrégé (chaque identité porte aussi
 ses accès, ses dérogations et le détail de chaque facteur) :
 
 ```json
@@ -293,7 +296,8 @@ L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveu
 ### Mettre à jour après un nouveau relevé
 
 1. Dans IAM-Access-Recertification, créer `releves/AAAA-MM-JJ/` (`AAAA-MM-JJ-2` pour un second relevé le même jour) avec `Audit_Direct.csv` et
-   `Audit_ResolveNested.csv`, produits par l'audit de LDAP-App-Role-Audit (lecture seule).
+   `Audit_ResolveNested.csv`, produits par l'audit de LDAP-App-Role-Audit (lecture seule). Si un compte a été
+   désactivé, ajouter `Accounts_Inventory.csv` (logins désactivés seulement).
 2. Vérifier les révocations contre ce relevé :
 
 ```powershell
@@ -320,3 +324,4 @@ $r = '.\releves\AAAA-MM-JJ'
 | `legacy-admin` (orphelin, rôle d'administration) | **Critique** d'office | 16/12 |
 | Révocation hors délai | **+2**, une fois par personne | 16/12 |
 | Points et seuils de la section 5 | **confirmés** : critique à 12, élevé à 9, modéré à 6 | 16/12 |
+| Délais de traitement par niveau ([pilotage par le risque](../README.md#-pilotage-par-le-risque)) | 48 h, 15 jours, 30 jours, campagne suivante | 16/12 |

@@ -339,7 +339,7 @@ IAM-Access-Recertification (CSV)
 ```
 
 - **Sources :** `SoD_Violations.csv`, `Alibi_Roles_Candidates.csv`, `Dormant_Accounts.csv`,
-  `CertificationCampaign.csv`, `Remediation_Actions.csv`, `Review_Quality.csv`, `Untreated_Actions.csv`, `Remediation_Verification.csv`,
+  `CertificationCampaign.csv`, `Remediation_Actions.csv`, `Review_Quality.csv`, `Untreated_Actions.csv`, `Remediation_Verification.csv` (celui du dernier relevé daté, `releves/`),
   `app-criticality.json` et l'audit des rôles
   (IAM-Access-Recertification), plus, s'ils sont présents dans les dépôts voisins,
   `Role_Family_Mapping.csv` et `Naming_Convention_Report.csv` (LDAP-App-Role-Audit, `-RoleAuditPath`) et
