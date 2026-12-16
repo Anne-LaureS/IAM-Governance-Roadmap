@@ -80,9 +80,17 @@
 
   function trend() {
     var series = [["critical", "Critiques", "var(--critical)"], ["high", "Élevées", "var(--high)"], ["revocationsOverdue", "Révocations en retard", "var(--blue-bright)"]];
+    // Un seul point ne fait pas une courbe : on affiche le point de départ en chiffres.
+    if (points.length < 2) {
+      return el("div", {}, [
+        el("div", { "class": "start" }, series.map(function (s) {
+          return el("div", { style: "border-top-color:" + s[2] }, [el("b", { text: String(points.length ? points[0][s[0]] : 0) }), el("span", { text: s[1] })]);
+        })),
+        el("p", { "class": "empty", text: "Point de départ, relevé du " + date(data.asOf) + ". La courbe apparaîtra au prochain relevé : rien n'est reconstitué." })]);
+    }
     var W = 420, H = 170, max = 1;
     points.forEach(function (p) { series.forEach(function (s) { max = Math.max(max, p[s[0]]); }); });
-    var x = function (i) { return points.length === 1 ? W / 2 : 40 + i * (W - 80) / (points.length - 1); };
+    var x = function (i) { return 40 + i * (W - 80) / (points.length - 1); };
     var y = function (v) { return H - 30 - v * (H - 50) / max; };
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Évolution par date de relevé" });
     svg.appendChild(el("line", { x1: 20, x2: W - 20, y1: y(0), y2: y(0), stroke: "var(--line)" }));
@@ -95,8 +103,7 @@
       });
     });
     return el("div", { "class": "trend" }, [svg,
-      el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
-      points.length < 2 ? el("p", { "class": "empty", text: "Un seul relevé mesuré : la courbe apparaîtra au suivant. Rien n'est reconstitué." }) : null]);
+      el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); }))]);
   }
 
   function ranking(list) {

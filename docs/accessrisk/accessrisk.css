@@ -101,6 +101,10 @@ td.num { font-weight: 700; white-space: nowrap; }
 
 .trend svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .trend .axis { font-size: 11px; fill: var(--ink-2); }
+.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.start div { border: 1px solid var(--line); border-top: 4px solid; border-radius: 10px; padding: 14px 10px; text-align: center; }
+.start b { display: block; font-size: 30px; line-height: 1.2; }
+.start span { color: var(--ink-2); font-size: 12.5px; }
 
 .matrix td, .matrix th { text-align: center; }
 .matrix th:first-child { text-align: left; }
