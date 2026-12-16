@@ -38,11 +38,15 @@ flowchart LR
 
 ![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
 
+**Une identité à risque porte son échéance et son décideur.** Ici un délai dépassé.
+
+![AccessRisk, identité hors délai](screenshots/accessrisk-fiche-echeance.png)
+
 **Le classement** filtre par niveau, facteur ou application.
 
 ![AccessRisk, classement des identités](screenshots/accessrisk-identites.png)
 
-**La remédiation** met les actions dans l'ordre, avec leur responsable quand il est connu et leur retard.
+**La remédiation** met les actions dans l'ordre, avec leur décideur, leur échéance et leur retard.
 
 ![AccessRisk, plan de remédiation](screenshots/accessrisk-remediation.png)
 
@@ -218,9 +222,17 @@ flowchart LR
 **Première boucle sur le lab (16/12/2026) :** les identités critiques sont passées de 4 à 0 après les révocations et la
 neutralisation d'un compte orphelin ([avant / après](#avant--après--leffet-des-corrections)). Reste une identité élevée,
 dont la révocation est due le 28/12.
+AccessRisk signale **2 identités hors délai** au 16/12 : Jules Barre et Sabrina Lopes, dont un cumul SoD validé était à
+traiter les 29/11 et 03/12. La révocation décidée ensuite, due le 28/12, ne repousse pas le délai de la violation.
 
-**Limites :** ces délais sont une règle de gouvernance proposée pour le lab. AccessRisk ne les calcule pas et ne relance
-personne ; il faut les suivre au comité. Trois relevés le même jour démontrent la boucle, pas un suivi dans la durée.
+**Suivi dans AccessRisk :** chaque identité au-dessus de « Faible » porte son échéance et son décideur, visibles sur sa
+fiche et dans « Remédiation ». Le délai est déclaré dépassé quand un relevé postérieur à l'échéance trouve encore le même
+risque. Une aggravation ne repousse jamais une échéance déjà fixée. L'échéance d'un cumul SoD validé ou d'une
+révocation décidée l'emporte quand elle est plus courte, même pour un risque faible.
+
+**Limites :** ces délais sont une règle de gouvernance proposée pour le lab. Le dépassement n'est constaté qu'à un
+nouveau relevé, avec une date au jour près (48 heures comptent pour deux jours), et AccessRisk ne relance personne.
+Trois relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 
 ## 📊 Indicateurs (KPIs)
 

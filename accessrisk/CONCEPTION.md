@@ -226,6 +226,16 @@ Les 9 révocations hors délai ont été appliquées dans l'AD le 16/12, puis l'
 `legacy-admin`, orphelin, a été retiré de son rôle puis désactivé (`releves/2026-12-16-3`, avec l'inventaire des
 comptes désactivés). Reste Jules Barre (Élevé, révocation due le 28/12).
 
+## Échéances de traitement
+
+Le moteur date chaque niveau : `levelSince` est le relevé qui l'a établi, repris du résultat précédent tant que le niveau
+ne change pas ; `dueDate` ajoute le délai (critique 2 jours, élevé 15, modéré 30) ; `delayOverdue` passe à vrai quand le
+relevé traité est postérieur à l'échéance. Une aggravation ne repousse pas une échéance déjà fixée ; une amélioration
+ouvre le délai du nouveau niveau.
+
+`levelDueDate` garde cette échéance liée au niveau. `dueDate` retient la plus courte entre elle et celles des constats
+encore ouverts (cumul SoD validé sans dérogation active, révocation décidée).
+
 ## 6. Scénarios de test (Pester)
 
 | | Situation | Attendu |

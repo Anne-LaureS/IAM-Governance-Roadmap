@@ -12,6 +12,11 @@
         vérifiée, ou absents du dernier relevé de l'annuaire) ne comptent plus.
     Une révocation décidée et hors délai ajoute 2 points : le risque est connu et n'est pas traité.
     Un compte orphelin qui détient un rôle d'administration est Critique d'office.
+    Chaque niveau au-dessus de Faible a un délai de traitement et un décideur (README, pilotage par le risque). Le
+    délai court à partir du relevé qui établit le niveau, lu dans le résultat précédent ; il est dépassé quand le
+    relevé traité est postérieur à l'échéance. Une aggravation ne repousse jamais une échéance déjà fixée. L'échéance
+    d'un constat encore ouvert (cumul SoD validé sans dérogation active, révocation décidée) l'emporte quand elle est
+    plus courte, même pour un risque faible.
     Le score est un indicateur relatif d'aide à la décision, pas une probabilité de compromission.
 
 .PARAMETER SourcePath
@@ -68,6 +73,37 @@ $sodPoints         = @{ 'Critique' = 5; 'Élevé' = 4; 'Modéré' = 3 }
 $accountPoints     = @{ 'Élevée' = 4; 'Moyenne' = 3; 'Faible' = 1 }
 $thresholds        = [ordered]@{ CRITICAL = 12; HIGH = 9; MEDIUM = 6 }
 $levelRank         = @{ CRITICAL = 4; HIGH = 3; MEDIUM = 2; LOW = 1 }
+
+$delayDays          = @{ CRITICAL = 2; HIGH = 15; MEDIUM = 30 }   # 48 heures = 2 jours : les relevés sont datés au jour
+$deciders           = @{ CRITICAL = 'RSSI'; HIGH = 'Propriétaire de l''application'; MEDIUM = 'Propriétaire de l''application'; LOW = 'Responsable hiérarchique' }
+
+# Résultat précédent : il porte la date à laquelle chaque niveau a été établi.
+$previous = @{}
+if (Test-Path -LiteralPath $OutputPath) {
+    $old = Get-Content -LiteralPath $OutputPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($item in @($old.identities)) {
+        # PowerShell 7 relit une date ISO en DateTime : elle est remise au format AAAA-MM-JJ.
+        $since = if ($item.levelSince) { $item.levelSince } else { $old.asOf }
+        $previous[$item.identityId] = @{ level = $item.level; since = ('{0:yyyy-MM-dd}' -f [datetime]$since); due = $(if ($item.levelDueDate) { '{0:yyyy-MM-dd}' -f [datetime]$item.levelDueDate } else { '' }) }
+    }
+}
+
+function Get-Delay([string]$Id, [string]$Level, [string[]]$FindingDates) {
+    $since = $AsOf
+    $due = ''
+    $before = $previous[$Id]
+    if ($before -and $before.since -gt $AsOf) { $before = $null }   # relevé plus ancien rejoué : rien à reprendre
+    if ($before -and $before.level -eq $Level) { $since = $before.since }
+    if ($delayDays.ContainsKey($Level)) {
+        $culture = [Globalization.CultureInfo]::InvariantCulture
+        $due = [datetime]::ParseExact($since, 'yyyy-MM-dd', $culture).AddDays($delayDays[$Level]).ToString('yyyy-MM-dd')
+        # Niveau inchangé ou aggravé : l'échéance déjà fixée reste un plafond.
+        if ($before -and $before.due -and $levelRank[$Level] -ge $levelRank[$before.level] -and $before.due -lt $due) { $due = $before.due }
+    }
+    # Les dates des constats ne sont pas mémorisées : elles disparaissent avec le constat.
+    $shortest = @(Get-OrdinalSort @(@($due) + @($FindingDates) | Where-Object { $_ })) | Select-Object -First 1
+    @{ since = $since; levelDue = $due; due = "$shortest"; overdue = [bool]($shortest -and $AsOf -gt $shortest) }
+}
 
 function Get-Level([int]$Score) {
     foreach ($level in $thresholds.Keys) { if ($Score -ge $thresholds[$level]) { return $level } }
@@ -201,6 +237,7 @@ $results = foreach ($identity in $identities) {
     $rules = @{}
     foreach ($row in @($sodRows[$id] | Where-Object { $_ })) { $rules[$row.RuleName] = $row }
     $all = New-Object System.Collections.ArrayList
+    $findingDates = New-Object System.Collections.ArrayList
     $remaining = New-Object System.Collections.ArrayList
     foreach ($name in (Get-OrdinalSort @($rules.Keys))) {
         $row = $rules[$name]
@@ -212,6 +249,7 @@ $results = foreach ($identity in $identities) {
             [void]$exceptions.Add([ordered]@{ rule = $name; state = $row.Exception; effect = $(if ($active) { 'cumul ramené à 1 point' } else { 'aucun' }); compensatingControl = "$($controls["$id|$name"])" })
         }
         if ($gone[$row.Access1] -or $gone[$row.Access2]) { continue }   # cumul levé : l'un des deux accès est retiré
+        if (-not $active -and $validated -and $row.DueDate) { [void]$findingDates.Add($row.DueDate) }
         [void]$remaining.Add([pscustomobject]@{ Name = $name; Points = $(if ($active) { 1 } else { $value }); Active = $active })
         if ($active) { [void]$recommendations.Add("Maintenir sous dérogation et appliquer le contrôle compensatoire : $name") }
         elseif (-not $validated) { [void]$recommendations.Add("Faire valider la règle puis justifier ou retirer le cumul : $name") }
@@ -295,6 +333,10 @@ $results = foreach ($identity in $identities) {
         $level = 'CRITICAL'; $inherentLevel = 'CRITICAL'
         $override = "Compte orphelin détenant un rôle d'administration : personne n'en répond."
     }
+    foreach ($row in @($verified[$id] | Where-Object { $_ -and $_.Status -in 'En attente', 'Hors délai' })) {
+        if ($row.DueDate -and -not $gone["$($row.Application):$($row.Role)"]) { [void]$findingDates.Add($row.DueDate) }
+    }
+    $delay = Get-Delay $id $level @($findingDates)
     $why = @($factors | Where-Object { $_.residualPoints } | Sort-Object @{ Expression = { $_.residualPoints }; Descending = $true }, @{ Expression = { $_.type } } |
         ForEach-Object { "$($_.label) (+$($_.residualPoints))" })
 
@@ -311,6 +353,11 @@ $results = foreach ($identity in $identities) {
         residualScore   = $final
         level           = $level
         override        = $override
+        levelSince      = $delay.since
+        levelDueDate    = $delay.levelDue
+        dueDate         = $delay.due
+        delayOverdue    = $delay.overdue
+        decider         = $deciders[$level]
         summary         = $(if ($why.Count) { $why -join ', ' } else { 'Aucun facteur de risque relevé' })
         factors         = @($factors)
         exceptions      = @($exceptions)
@@ -345,6 +392,7 @@ $output = [ordered]@{
         privilegedAtRisk  = @($ranked | Where-Object { $_.level -in 'CRITICAL', 'HIGH' -and @($_.factors | Where-Object { $_.type -eq 'PRIVILEGED_ACCESS' -and $_.residualPoints }).Count }).Count
         toReview          = @($ranked | Where-Object { $_.matching -eq 'a_revoir' }).Count
         revocationsOverdue = @($ranked | ForEach-Object { $_.accesses } | Where-Object { $_.revocationOverdue }).Count
+        delaysOverdue     = @($ranked | Where-Object { $_.delayOverdue }).Count
     }
     identities = $ranked
 }
