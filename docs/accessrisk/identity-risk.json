@@ -20,7 +20,8 @@
     "sodViolations": 21,
     "privilegedAtRisk": 0,
     "toReview": 4,
-    "revocationsOverdue": 0
+    "revocationsOverdue": 0,
+    "delaysOverdue": 2
   },
   "identities": [
     {
@@ -39,6 +40,11 @@
       "residualScore": 9,
       "level": "HIGH",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2026-12-31",
+      "dueDate": "2026-11-29",
+      "delayOverdue": true,
+      "decider": "Propriétaire de l'application",
       "summary": "Séparation des tâches (+5), Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -123,6 +129,11 @@
       "residualScore": 8,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Séparation des tâches (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -229,6 +240,11 @@
       "residualScore": 7,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Compte à risque (+3), Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -304,6 +320,11 @@
       "residualScore": 7,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Compte à risque (+3), Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -371,6 +392,11 @@
       "residualScore": 7,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Compte à risque (+3), Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -437,6 +463,11 @@
       "residualScore": 7,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Compte à risque (+3), Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -503,6 +534,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -570,6 +606,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -637,6 +678,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -704,6 +750,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -771,6 +822,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -838,6 +894,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -905,6 +966,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Séparation des tâches (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -1016,6 +1082,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+2), Droit privilégié (+2), Séparation des tâches (+2)",
       "factors": [
         {
@@ -1093,6 +1164,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+2), Droit privilégié (+2), Séparation des tâches (+2)",
       "factors": [
         {
@@ -1188,6 +1264,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+2), Droit privilégié (+2), Séparation des tâches (+2)",
       "factors": [
         {
@@ -1283,6 +1364,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -1360,6 +1446,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2027-01-15",
+      "delayOverdue": false,
+      "decider": "Propriétaire de l'application",
       "summary": "Application critique (+3), Séparation des tâches (+2), Recertification non faite (+1)",
       "factors": [
         {
@@ -1435,6 +1526,11 @@
       "residualScore": 6,
       "level": "MEDIUM",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "2027-01-15",
+      "dueDate": "2026-12-03",
+      "delayOverdue": true,
+      "decider": "Propriétaire de l'application",
       "summary": "Séparation des tâches (+4), Application critique (+2)",
       "factors": [
         {
@@ -1508,6 +1604,11 @@
       "residualScore": 5,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Accès non justifié après mobilité (+1), Recertification non faite (+1)",
       "factors": [
         {
@@ -1611,6 +1712,11 @@
       "residualScore": 5,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Accès non justifié après mobilité (+1), Recertification non faite (+1)",
       "factors": [
         {
@@ -1705,6 +1811,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -1771,6 +1882,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -1835,6 +1951,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -1891,6 +2012,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -1946,6 +2072,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2046,6 +2177,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2101,6 +2237,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -2158,6 +2299,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2278,6 +2424,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2378,6 +2529,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -2435,6 +2591,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2538,6 +2699,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2602,6 +2768,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2666,6 +2837,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2739,6 +2915,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2822,6 +3003,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -2886,6 +3072,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -2978,6 +3169,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3033,6 +3229,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3097,6 +3298,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3161,6 +3367,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -3237,6 +3448,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3292,6 +3508,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3356,6 +3577,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3411,6 +3637,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3466,6 +3697,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -3551,6 +3787,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3615,6 +3856,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3679,6 +3925,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Droit privilégié (+2)",
       "factors": [
         {
@@ -3780,6 +4031,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3835,6 +4091,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3899,6 +4160,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -3963,6 +4229,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4027,6 +4298,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4091,6 +4367,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4155,6 +4436,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4219,6 +4505,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4283,6 +4574,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4347,6 +4643,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4411,6 +4712,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4466,6 +4772,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4521,6 +4832,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3), Recertification non faite (+1)",
       "factors": [
         {
@@ -4585,6 +4901,11 @@
       "residualScore": 4,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2), Séparation des tâches (+2)",
       "factors": [
         {
@@ -4658,6 +4979,11 @@
       "residualScore": 3,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+3)",
       "factors": [
         {
@@ -4720,6 +5046,11 @@
       "residualScore": 3,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Compte à risque (+3)",
       "factors": [
         {
@@ -4775,6 +5106,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -4827,6 +5163,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -4870,6 +5211,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -4922,6 +5268,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -4965,6 +5316,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5008,6 +5364,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5051,6 +5412,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5124,6 +5490,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5167,6 +5538,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5210,6 +5586,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5253,6 +5634,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5305,6 +5691,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5357,6 +5748,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5400,6 +5796,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5452,6 +5853,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5504,6 +5910,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5547,6 +5958,11 @@
       "residualScore": 2,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+2)",
       "factors": [
         {
@@ -5590,6 +6006,11 @@
       "residualScore": 1,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Compte à risque (+1)",
       "factors": [
         {
@@ -5625,6 +6046,11 @@
       "residualScore": 1,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+1)",
       "factors": [
         {
@@ -5668,6 +6094,11 @@
       "residualScore": 1,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+1)",
       "factors": [
         {
@@ -5711,6 +6142,11 @@
       "residualScore": 1,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+1)",
       "factors": [
         {
@@ -5754,6 +6190,11 @@
       "residualScore": 1,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Application critique (+1)",
       "factors": [
         {
@@ -5797,6 +6238,11 @@
       "residualScore": 0,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Aucun facteur de risque relevé",
       "factors": [],
       "exceptions": [],
@@ -5819,6 +6265,11 @@
       "residualScore": 0,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Aucun facteur de risque relevé",
       "factors": [
         {
@@ -5883,6 +6334,11 @@
       "residualScore": 0,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Aucun facteur de risque relevé",
       "factors": [],
       "exceptions": [],
@@ -5905,6 +6361,11 @@
       "residualScore": 0,
       "level": "LOW",
       "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
       "summary": "Aucun facteur de risque relevé",
       "factors": [],
       "exceptions": [],

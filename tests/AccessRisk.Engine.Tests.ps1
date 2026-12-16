@@ -202,10 +202,64 @@ Describe 'Relevé daté de l''annuaire (jeu fictif)' {
     }
 }
 
+Describe 'Délais de traitement (jeu fictif)' {
+    BeforeAll {
+        $src = Join-Path $TestDrive 'delai'
+        New-Item -ItemType Directory -Path "$src\sample-data", "$src\pam" -Force | Out-Null
+        Set-Source "$src\sample-data\HR_Referential.csv" @('SamAccountName,Name,Status,Type,Owner,Department', 'sod,P sod,Active,Employee,,IT', 'simple,P simple,Active,Employee,,IT')
+        Set-Source "$src\sample-data\Accounts_Inventory.csv" @('SamAccountName,Name')
+        Set-Source "$src\CertificationCampaign.csv" @('Person,Application,Role,AppCriticality', 'P sod,Coeur,Coeur-Saisie,Très élevé', 'P simple,Intranet,Intranet-Lecture,Non sensible')
+        Set-Source "$src\SoD_Violations.csv" @('Person,RuleName,Access1,Access2,Level,Status,Exception', 'P sod,Saisie et validation,Coeur:Coeur-Saisie,Coeur:Coeur-Valid,Critique,Validée,Aucune')
+        foreach ($name in 'Untreated_Actions', 'Remediation_Actions') { Set-Source "$src\$name.csv" @('Person') }
+        Set-Source "$src\Remediation_Verification.csv" @('Person,Application,Role,Status')
+        Set-Source "$src\Dormant_Accounts.csv" @('SamAccountName,Signal,Severity')
+        Set-Source "$src\pam\Privileged_Account_Review.csv" @('SamAccountName,PrivilegedRoles,Compliant,Findings')
+        $out = Join-Path $TestDrive 'delai.json'
+        function Invoke-At([string]$Date) {
+            & $Engine -SourcePath $src -PamPath "$src\pam" -OutputPath $out -IdentitiesPath (Join-Path $TestDrive 'delai-id.json') -AsOf $Date 3> $null 6> $null
+            $data = Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json
+            @{ data = $data; sod = $data.identities | Where-Object identityId -eq 'sod'; simple = $data.identities | Where-Object identityId -eq 'simple' }
+        }
+        $first = Invoke-At '2026-01-01'
+        $later = Invoke-At '2026-01-31'
+        $after = Invoke-At '2026-02-01'
+    }
+    It 'fixe l''échéance à partir du relevé qui établit le niveau' {
+        $first.sod.level | Should -Be 'MEDIUM'
+        '{0:yyyy-MM-dd}' -f [datetime]$first.sod.dueDate | Should -Be '2026-01-31'
+        $first.sod.decider | Should -Be 'Propriétaire de l''application'
+    }
+    It 'ne repousse pas l''échéance au relevé suivant, et ne la dépasse pas le jour même' {
+        '{0:yyyy-MM-dd}' -f [datetime]$later.sod.dueDate | Should -Be '2026-01-31'
+        $later.sod.delayOverdue | Should -BeFalse
+    }
+    It 'signale le délai dépassé le lendemain de l''échéance' {
+        $after.sod.delayOverdue | Should -BeTrue
+        $after.data.summary.delaysOverdue | Should -Be 1
+    }
+    It 'retient l''échéance d''un constat ouvert quand elle est plus courte, puis l''oublie avec le constat' {
+        $rows = @('Person,RuleName,Access1,Access2,Level,Status,Exception,DueDate', 'P sod,Saisie et validation,Coeur:Coeur-Saisie,Coeur:Coeur-Valid,Critique,Validée,Aucune,2026-01-02')
+        Set-Source "$src\SoD_Violations.csv" $rows
+        $open = Invoke-At '2026-02-01'
+        '{0:yyyy-MM-dd}' -f [datetime]$open.sod.dueDate | Should -Be '2026-01-02'
+        $open.sod.delayOverdue | Should -BeTrue
+        Set-Source "$src\SoD_Violations.csv" @($rows[0])
+        (Invoke-At '2026-02-01').simple.delayOverdue | Should -BeFalse
+        (Invoke-At '2026-02-01').sod.delayOverdue | Should -BeFalse
+    }
+
+    It 'ne donne pas d''échéance à une identité au risque faible' {
+        $first.simple.level | Should -Be 'LOW'
+        $first.simple.dueDate | Should -BeNullOrEmpty
+    }
+}
+
 Describe 'Risque des identités du lab' -Skip:($missing.Count -gt 0) {
     BeforeAll {
         $SourceRoot = Join-Path $Root '..\IAM-Access-Recertification'
         $out = Join-Path $TestDrive 'lab-risk.json'
+        # Le résultat précédent porte les dates des niveaux : il est repris comme le ferait le moteur sur place.
+        Copy-Item (Join-Path $Root 'docs\accessrisk\identity-risk.json') $out
         & $Engine -OutputPath $out -IdentitiesPath (Join-Path $TestDrive 'lab-id.json') 6> $null
         $produced = Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json
         $published = Get-Content (Join-Path $Root 'docs\accessrisk\identity-risk.json') -Raw -Encoding UTF8 | ConvertFrom-Json
