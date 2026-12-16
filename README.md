@@ -226,6 +226,12 @@ flowchart LR
 Barre et Sabrina Lopes, dont un cumul SoD validé était à traiter les 29/11 et 03/12, alors que le retrait décidé n'était
 dû que le 28/12. Le retrait a été appliqué le 16/12 et vérifié par un nouveau relevé : **plus aucun délai dépassé**.
 
+**Accepter un risque, exemple :** Fabien Guillot garde son cumul Admin + Analyste sur `Risques`. La règle a été validée
+et une dérogation accordée jusqu'au 31/03/2027, avec une revue mensuelle par la suppléante. Son risque passe de 10
+(inhérent, Élevé) à 7 (résiduel, Modéré) : il reste à traiter avant le 15/01/2027 pour ses rôles d'administration.
+
+![AccessRisk, identité sous dérogation](screenshots/accessrisk-fiche-derogation.png)
+
 **Suivi dans AccessRisk :** chaque identité au-dessus de « Faible » porte son échéance et son décideur, visibles sur sa
 fiche et dans « Remédiation ». Le délai est déclaré dépassé quand un relevé postérieur à l'échéance trouve encore le même
 risque. Une aggravation ne repousse jamais une échéance déjà fixée. L'échéance d'un cumul SoD validé ou d'une

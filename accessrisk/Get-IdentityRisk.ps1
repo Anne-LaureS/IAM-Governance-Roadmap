@@ -198,6 +198,16 @@ function ConvertTo-Factor([string]$Type, [string]$Label, [int]$Points, [int]$Res
     [ordered]@{ type = $Type; label = $Label; points = $Points; residualPoints = $Residual; sources = @($Sources); detail = $Detail }
 }
 
+# Décisions prises après la campagne (releves\sod-decisions.json) : règle validée et dérogation datée. La campagne
+# close reste inchangée ; la dérogation est évaluée à la date du relevé, expirée elle redevient un retard.
+$decisions = @{}
+$decisionsFile = Join-Path $SourcePath 'releves\sod-decisions.json'
+if (Test-Path -LiteralPath $decisionsFile) {
+    foreach ($item in (Get-Content -LiteralPath $decisionsFile -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })) {
+        if ($idOf.ContainsKey($item.Person)) { $decisions["$($idOf[$item.Person])|$($item.RuleName)"] = $item }
+    }
+}
+
 $results = foreach ($identity in $identities) {
     $id = $identity.identityId
     $factors = New-Object System.Collections.ArrayList
@@ -241,6 +251,18 @@ $results = foreach ($identity in $identities) {
     $remaining = New-Object System.Collections.ArrayList
     foreach ($name in (Get-OrdinalSort @($rules.Keys))) {
         $row = $rules[$name]
+        $decision = $decisions["$id|$name"]
+        if ($decision -and ('{0:yyyy-MM-dd}' -f [datetime]$decision.DecidedOn) -le $AsOf) {
+            $end = '{0:yyyy-MM-dd}' -f [datetime]$decision.EndDate
+            $row.Status = 'Validée'
+            if ($row.Level -ne 'Critique') {
+                # Une règle Critique n'est pas dérogeable.
+                $running = $AsOf -le $end
+                $row.Exception = if ($running) { "Active jusqu'au $end" } else { "Expirée le $end" }
+                $row | Add-Member -NotePropertyName DueDate -NotePropertyValue $(if ($running) { '' } else { $end }) -Force
+                $controls["$id|$name"] = $decision.CompensatingControl
+            }
+        }
         $validated = (-not $row.Status) -or ($row.Status -eq 'Validée')
         $value = if ($validated) { $sodPoints[$row.Level] } else { 2 }
         $active = $row.Exception -like 'Active*'

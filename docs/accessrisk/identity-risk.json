@@ -35,9 +35,9 @@
       "accounts": [
         "fguillot"
       ],
-      "inherentScore": 8,
-      "inherentLevel": "MEDIUM",
-      "residualScore": 8,
+      "inherentScore": 10,
+      "inherentLevel": "HIGH",
+      "residualScore": 7,
       "level": "MEDIUM",
       "override": "",
       "levelSince": "2026-12-16",
@@ -45,7 +45,7 @@
       "dueDate": "2027-01-15",
       "delayOverdue": false,
       "decider": "Propriétaire de l'application",
-      "summary": "Application critique (+3), Droit privilégié (+2), Séparation des tâches (+2), Recertification non faite (+1)",
+      "summary": "Application critique (+3), Droit privilégié (+2), Recertification non faite (+1), Séparation des tâches (+1)",
       "factors": [
         {
           "type": "APP_CRITICALITY",
@@ -60,8 +60,8 @@
         {
           "type": "SOD",
           "label": "Séparation des tâches",
-          "points": 2,
-          "residualPoints": 2,
+          "points": 4,
+          "residualPoints": 1,
           "sources": [
             "SoD_Violations.csv"
           ],
@@ -89,9 +89,16 @@
           "detail": "2 accès Très élevé non revus"
         }
       ],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "rule": "Risques — Admin + Analyste",
+          "state": "Active jusqu'au 2027-03-31",
+          "effect": "cumul ramené à 1 point",
+          "compensatingControl": "Revue mensuelle par la suppléante de l'application (Manon Marechal) des paramètres et limites modifiés avec Risques-Admin."
+        }
+      ],
       "recommendations": [
-        "Faire valider la règle puis justifier ou retirer le cumul : Risques — Admin + Analyste",
+        "Maintenir sous dérogation et appliquer le contrôle compensatoire : Risques — Admin + Analyste",
         "Justifier le rôle d'administration ou passer en accès juste-à-temps",
         "Compte nominatif avec privilège : créer un compte d'administration dédié",
         "Faire revoir les accès par leur propriétaire"
