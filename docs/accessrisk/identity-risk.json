@@ -126,7 +126,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CoreBanking",
@@ -134,7 +135,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Paiements-SEPA",
@@ -142,7 +144,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         },
         {
           "application": "Paiements-SEPA",
@@ -150,7 +153,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "Marion Riviere"
         }
       ]
     },
@@ -237,7 +241,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CoreBanking",
@@ -245,7 +250,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CRM",
@@ -253,7 +259,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         },
         {
           "application": "KYC-LCBFT",
@@ -261,7 +268,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "Sofia Brunet"
         }
       ]
     },
@@ -348,7 +356,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -356,7 +365,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Perrin"
         },
         {
           "application": "Credit",
@@ -364,7 +374,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "Nicolas Perrin"
         }
       ]
     },
@@ -442,7 +453,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         }
       ]
     },
@@ -527,7 +539,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "DevOps",
@@ -535,7 +548,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Arthur Colas"
         },
         {
           "application": "DevOps",
@@ -543,7 +557,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Arthur Colas"
         }
       ]
     },
@@ -621,7 +636,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         },
         {
           "application": "ERP",
@@ -629,7 +645,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "rmoreau"
         }
       ]
     },
@@ -707,7 +724,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         },
         {
           "application": "ERP",
@@ -715,7 +733,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "rmoreau"
         }
       ]
     },
@@ -793,7 +812,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         },
         {
           "application": "CRM",
@@ -801,7 +821,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         },
         {
           "application": "SIRH",
@@ -809,7 +830,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "pbernard"
         }
       ]
     },
@@ -874,7 +896,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "mmartin"
         },
         {
           "application": "CoreBanking",
@@ -882,7 +905,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Paiements-SEPA",
@@ -890,7 +914,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         }
       ]
     },
@@ -968,7 +993,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         },
         {
           "application": "Monetique",
@@ -976,7 +1002,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
         },
         {
           "application": "Risques",
@@ -984,7 +1011,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         },
         {
           "application": "Risques",
@@ -992,7 +1020,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         }
       ]
     },
@@ -1077,7 +1106,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Pauline Renard"
         },
         {
           "application": "ITSM",
@@ -1085,7 +1115,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Pauline Renard"
         },
         {
           "application": "ITSM",
@@ -1093,7 +1124,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Pauline Renard"
         },
         {
           "application": "SecOps",
@@ -1101,7 +1133,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": true
+          "revocationOverdue": true,
+          "reviewer": "Lucas Baron"
         }
       ]
     },
@@ -1166,7 +1199,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
         },
         {
           "application": "Paiements-SEPA",
@@ -1174,7 +1208,8 @@
           "criticality": "Très élevé",
           "removed": true,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         }
       ]
     },
@@ -1240,7 +1275,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -1305,7 +1341,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         }
       ]
     },
@@ -1370,7 +1407,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         }
       ]
     },
@@ -1436,7 +1474,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         }
       ]
     },
@@ -1502,7 +1541,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
         }
       ]
     },
@@ -1568,7 +1608,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Victor Navarro"
         }
       ]
     },
@@ -1634,7 +1675,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         }
       ]
     },
@@ -1700,7 +1742,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         }
       ]
     },
@@ -1766,7 +1809,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -1831,7 +1875,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -1839,7 +1884,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         },
         {
           "application": "ERP",
@@ -1847,7 +1893,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
         },
         {
           "application": "ERP",
@@ -1855,7 +1902,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
         },
         {
           "application": "IAM-Portail",
@@ -1863,7 +1911,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         },
         {
           "application": "Risques",
@@ -1871,7 +1920,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         }
       ]
     },
@@ -1938,7 +1988,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Ines Mercier"
         },
         {
           "application": "SecOps",
@@ -1946,7 +1997,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Ines Mercier"
         }
       ]
     },
@@ -2013,7 +2065,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Mathis Leroy"
         },
         {
           "application": "Helpdesk",
@@ -2021,7 +2074,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Mathis Leroy"
         },
         {
           "application": "IAM-Portail",
@@ -2029,7 +2083,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         },
         {
           "application": "IAM-Portail",
@@ -2037,7 +2092,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         }
       ]
     },
@@ -2104,7 +2160,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Aubert"
         },
         {
           "application": "ITSM",
@@ -2112,7 +2169,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Aubert"
         },
         {
           "application": "ITSM",
@@ -2120,7 +2178,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Aubert"
         },
         {
           "application": "ITSM",
@@ -2128,7 +2187,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Aubert"
         }
       ]
     },
@@ -2195,7 +2255,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "tnoel"
         },
         {
           "application": "RH",
@@ -2203,7 +2264,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "sfontaine"
         }
       ]
     },
@@ -2268,7 +2330,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Laura Carpentier"
         },
         {
           "application": "KYC-LCBFT",
@@ -2276,7 +2339,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Laura Carpentier"
         }
       ]
     },
@@ -2330,7 +2394,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Damien Roy"
         },
         {
           "application": "Achats",
@@ -2338,7 +2403,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Damien Roy"
         },
         {
           "application": "Comptabilite",
@@ -2346,7 +2412,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         }
       ]
     },
@@ -2402,7 +2469,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lena Faure"
         },
         {
           "application": "DevOps",
@@ -2410,7 +2478,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lena Faure"
         }
       ]
     },
@@ -2464,7 +2533,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -2472,7 +2542,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -2527,7 +2598,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sabrina Lopes"
         }
       ]
     },
@@ -2581,7 +2653,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
         }
       ]
     },
@@ -2635,7 +2708,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -2643,7 +2717,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         },
         {
           "application": "KYC-LCBFT",
@@ -2651,7 +2726,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         },
         {
           "application": "Monetique",
@@ -2659,7 +2735,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
         },
         {
           "application": "Paiements-SEPA",
@@ -2667,7 +2744,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         },
         {
           "application": "Risques",
@@ -2675,7 +2753,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         }
       ]
     },
@@ -2729,7 +2808,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Victor Navarro"
         }
       ]
     },
@@ -2785,7 +2865,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Julien Roche"
         }
       ]
     },
@@ -2839,7 +2920,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -2847,7 +2929,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         },
         {
           "application": "KYC-LCBFT",
@@ -2855,7 +2938,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         },
         {
           "application": "Monetique",
@@ -2863,7 +2947,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
         },
         {
           "application": "Paiements-SEPA",
@@ -2871,7 +2956,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         },
         {
           "application": "Risques",
@@ -2879,7 +2965,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         }
       ]
     },
@@ -2935,7 +3022,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "vlefevre"
         }
       ]
     },
@@ -3010,7 +3098,8 @@
           "criticality": "Très élevé",
           "removed": true,
           "revocationVerified": true,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CoreBanking",
@@ -3018,7 +3107,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Paiements-SEPA",
@@ -3026,7 +3116,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         },
         {
           "application": "Risques",
@@ -3034,7 +3125,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         }
       ]
     },
@@ -3088,7 +3180,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -3096,7 +3189,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -3150,7 +3244,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Tresorerie-Marches",
@@ -3158,7 +3253,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Victor Navarro"
         }
       ]
     },
@@ -3212,7 +3308,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CRM",
@@ -3220,7 +3317,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Emma Bonnet"
         },
         {
           "application": "CRM",
@@ -3228,7 +3326,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Emma Bonnet"
         }
       ]
     },
@@ -3292,7 +3391,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Paiements-SEPA",
@@ -3300,7 +3400,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         },
         {
           "application": "Paiements-SEPA",
@@ -3308,7 +3409,8 @@
           "criticality": "Très élevé",
           "removed": true,
           "revocationVerified": true,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         }
       ]
     },
@@ -3362,7 +3464,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CRM",
@@ -3370,7 +3473,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         }
       ]
     },
@@ -3424,7 +3528,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jade Moulin"
         }
       ]
     },
@@ -3478,7 +3583,8 @@
           "criticality": "Élevé",
           "removed": true,
           "revocationVerified": true,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         },
         {
           "application": "KYC-LCBFT",
@@ -3486,7 +3592,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         }
       ]
     },
@@ -3540,7 +3647,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -3548,7 +3656,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -3602,7 +3711,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
         }
       ]
     },
@@ -3656,7 +3766,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
         },
         {
           "application": "RH",
@@ -3664,7 +3775,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "sfontaine"
         }
       ]
     },
@@ -3718,7 +3830,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         }
       ]
     },
@@ -3772,7 +3885,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         }
       ]
     },
@@ -3826,7 +3940,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         },
         {
           "application": "Risques",
@@ -3834,7 +3949,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         }
       ]
     },
@@ -3888,7 +4004,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Paiements-SEPA",
@@ -3896,7 +4013,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         }
       ]
     },
@@ -3950,7 +4068,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
         }
       ]
     },
@@ -4004,7 +4123,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -4012,7 +4132,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -4066,7 +4187,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Clara Picard"
         },
         {
           "application": "Tresorerie-Marches",
@@ -4074,7 +4196,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Victor Navarro"
         }
       ]
     },
@@ -4128,7 +4251,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -4136,7 +4260,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -4190,7 +4315,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "Credit",
@@ -4198,7 +4324,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         }
       ]
     },
@@ -4252,7 +4379,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CRM",
@@ -4260,7 +4388,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         }
       ]
     },
@@ -4314,7 +4443,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
         },
         {
           "application": "RH",
@@ -4322,7 +4452,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "kdiallo"
         }
       ]
     },
@@ -4376,7 +4507,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         },
         {
           "application": "Risques",
@@ -4384,7 +4516,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Manon Marechal"
         }
       ]
     },
@@ -4438,7 +4571,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
         },
         {
           "application": "CRM",
@@ -4446,7 +4580,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         }
       ]
     },
@@ -4500,7 +4635,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         },
         {
           "application": "ERP",
@@ -4508,7 +4644,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
         }
       ]
     },
@@ -4562,7 +4699,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
         }
       ]
     },
@@ -4616,7 +4754,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Alexis Maillard"
         }
       ]
     },
@@ -4670,7 +4809,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
         },
         {
           "application": "Risques",
@@ -4678,7 +4818,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Stella Laporte"
         }
       ]
     },
@@ -4732,7 +4873,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucie Gaillard"
         },
         {
           "application": "IAM-Portail",
@@ -4740,7 +4882,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         },
         {
           "application": "IAM-Portail",
@@ -4748,7 +4891,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         }
       ]
     },
@@ -4800,7 +4944,8 @@
           "criticality": "Très élevé",
           "removed": true,
           "revocationVerified": true,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Victor Navarro"
         },
         {
           "application": "Tresorerie-Marches",
@@ -4808,7 +4953,8 @@
           "criticality": "Très élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Victor Navarro"
         }
       ]
     },
@@ -4862,7 +5008,8 @@
           "criticality": "Très élevé",
           "removed": true,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
         }
       ]
     },
@@ -4904,7 +5051,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         },
         {
           "application": "SIRH",
@@ -4912,7 +5060,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "lrousseau"
         }
       ]
     },
@@ -4954,7 +5103,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Arthur Colas"
         }
       ]
     },
@@ -4996,7 +5146,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sabrina Lopes"
         },
         {
           "application": "Achats",
@@ -5004,7 +5155,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sabrina Lopes"
         }
       ]
     },
@@ -5046,7 +5198,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         }
       ]
     },
@@ -5088,7 +5241,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Sabrina Lopes"
         }
       ]
     },
@@ -5130,7 +5284,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         }
       ]
     },
@@ -5172,7 +5327,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         }
       ]
     },
@@ -5214,7 +5370,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Bertrand Caron"
         }
       ]
     },
@@ -5256,7 +5413,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Arthur Colas"
         }
       ]
     },
@@ -5298,7 +5456,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucie Gaillard"
         },
         {
           "application": "IAM-Portail",
@@ -5306,7 +5465,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
         }
       ]
     },
@@ -5348,7 +5508,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         },
         {
           "application": "SIRH",
@@ -5356,7 +5517,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "lrousseau"
         }
       ]
     },
@@ -5398,7 +5560,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Bertrand Caron"
         }
       ]
     },
@@ -5440,7 +5603,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
         },
         {
           "application": "SIRH",
@@ -5448,7 +5612,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "lrousseau"
         }
       ]
     },
@@ -5490,7 +5655,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Aubert"
         },
         {
           "application": "ITSM",
@@ -5498,7 +5664,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Aubert"
         }
       ]
     },
@@ -5540,7 +5707,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "cbenali"
         }
       ]
     },
@@ -5582,7 +5750,8 @@
           "criticality": "Élevé",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
         }
       ]
     },
@@ -5659,7 +5828,8 @@
           "criticality": "Non sensible",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "ymichel"
         }
       ]
     },
@@ -5701,7 +5871,8 @@
           "criticality": "Non sensible",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "ymichel"
         }
       ]
     },
@@ -5743,7 +5914,8 @@
           "criticality": "Non sensible",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "ymichel"
         }
       ]
     },
@@ -5785,7 +5957,8 @@
           "criticality": "Non sensible",
           "removed": false,
           "revocationVerified": false,
-          "revocationOverdue": false
+          "revocationOverdue": false,
+          "reviewer": "tgirard"
         }
       ]
     },

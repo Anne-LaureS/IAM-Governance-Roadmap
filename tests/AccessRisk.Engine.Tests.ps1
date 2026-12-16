@@ -213,4 +213,18 @@ Describe 'Risque des identités du lab' -Skip:($missing.Count -gt 0) {
     It 'reproduit docs/accessrisk/identity-risk.json' {
         ($produced | ConvertTo-Json -Depth 8 -Compress) | Should -BeExactly ($published | ConvertTo-Json -Depth 8 -Compress)
     }
+
+    It 'la copie chargée par la page porte les mêmes résultats' {
+        $line = Get-Content (Join-Path $Root 'docs\accessrisk\identity-risk.js') -Encoding UTF8 | Where-Object { $_ -like 'window.ACCESSRISK = *' }
+        $page = ($line -replace '^window\.ACCESSRISK = ', '' -replace ';$', '') | ConvertFrom-Json
+        ($page | ConvertTo-Json -Depth 8 -Compress) | Should -BeExactly ($published | ConvertTo-Json -Depth 8 -Compress)
+    }
+
+    It 'l''historique garde un seul point par date de relevé' {
+        & $Engine -OutputPath $out -IdentitiesPath (Join-Path $TestDrive 'lab-id.json') 6> $null
+        $points = @(Get-Content (Join-Path $TestDrive 'history.json') -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
+        $points.Count | Should -Be 1
+        $points[0].asOf | Should -Be $produced.asOf
+        $points[0].critical | Should -Be $produced.summary.byLevel.CRITICAL
+    }
 }

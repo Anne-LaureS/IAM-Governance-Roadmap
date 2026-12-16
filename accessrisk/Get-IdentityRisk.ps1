@@ -177,7 +177,7 @@ $results = foreach ($identity in $identities) {
         $level = if ($line) { $line.AppCriticality } elseif ($appCriticality.ContainsKey($application)) { $appCriticality[$application] } else { 'Non classée' }
         $removed = [bool]($revoked[$key] -or ($membership -and -not ($present -and $present[$key])))
         if ($removed) { $gone[$key] = $true }
-        [ordered]@{ application = $application; role = $role; criticality = $level; removed = $removed; revocationVerified = [bool]$revoked[$key]; revocationOverdue = [bool]($overdue[$key] -and -not $removed) }
+        [ordered]@{ application = $application; role = $role; criticality = $level; removed = $removed; revocationVerified = [bool]$revoked[$key]; revocationOverdue = [bool]($overdue[$key] -and -not $removed); reviewer = $(if ($line) { "$($line.Reviewer)" } else { '' }) }
     })
     $current = @($accesses | Where-Object { -not $_.removed })
 
@@ -342,5 +342,20 @@ $folder = Split-Path $OutputPath -Parent
 if ($folder -and -not (Test-Path -LiteralPath $folder)) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
 [IO.File]::WriteAllText($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath),
     (($output | ConvertTo-Json -Depth 8) + "`n"), (New-Object Text.UTF8Encoding $false))
+# Copie chargée par la page (ouverte aussi depuis le disque, sans serveur) et historique : un point par
+# date de relevé, jamais reconstitué après coup.
+$utf8 = New-Object Text.UTF8Encoding $false
+$full = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
+$folder = Split-Path $full -Parent
+$historyFile = Join-Path $folder 'history.json'
+$points = @()
+if (Test-Path -LiteralPath $historyFile) { $points = @(Get-Content -LiteralPath $historyFile -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.asOf -ne $AsOf }) }
+$points += [pscustomobject][ordered]@{ asOf = $AsOf; identities = $ranked.Count; critical = $byLevel.CRITICAL; high = $byLevel.HIGH; medium = $byLevel.MEDIUM; low = $byLevel.LOW; revocationsOverdue = $output.summary.revocationsOverdue }
+$points = @($points | Sort-Object asOf)
+$historyJson = ConvertTo-Json -InputObject $points -Depth 3
+[IO.File]::WriteAllText($historyFile, $historyJson + "`n", $utf8)
+[IO.File]::WriteAllText((Join-Path $folder 'identity-risk.js'),
+    "// Généré par accessrisk/Get-IdentityRisk.ps1 : ne pas modifier.`nwindow.ACCESSRISK = " + ($output | ConvertTo-Json -Depth 8 -Compress) + ";`nwindow.ACCESSRISK_HISTORY = " + (ConvertTo-Json -InputObject $points -Depth 3 -Compress) + ";`n", $utf8)
+
 Write-Host ("{0} identités : {1} critiques, {2} élevées, {3} modérées, {4} faibles -> {5}" -f `
     $ranked.Count, $byLevel.CRITICAL, $byLevel.HIGH, $byLevel.MEDIUM, $byLevel.LOW, $OutputPath)

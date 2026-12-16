@@ -264,14 +264,18 @@ Le dashboard actuel (`docs/`) reste tel quel ; AccessRisk s'ajoute à côté, su
 ```
 accessrisk/            moteur (PowerShell 5.1 et 7) et ce cahier
 tests/AccessRisk.*     scénarios Pester
-docs/accessrisk/       interface et identity-risk.json
+docs/accessrisk/       interface, identity-risk.json et history.json
 ```
+
+L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveur : le moteur écrit aussi
+`identity-risk.js`, que la page charge. La page ne calcule aucun risque, elle présente ceux du moteur.
 
 1. ~~Choisir le calcul~~ : option C retenue.
 2. ~~Rapprochement des identités~~ : fait, avec ses tests (`tests/AccessRisk.Identities.Tests.ps1`).
 3. ~~Moteur, scénarios A à I, explications, `identity-risk.json`~~ : fait (`tests/AccessRisk.Engine.Tests.ps1`).
-4. Interface : vue globale, classement, fiche.
-5. Analyse, remédiation, effet des corrections (test I).
+4. ~~Interface : vue globale, classement, fiche~~ : fait, thème sombre et affichage étroit compris.
+5. ~~Analyse, remédiation~~ : fait. Reste à **mesurer l'effet des corrections** dans le lab : appliquer les
+   révocations en retard, relever l'annuaire, relancer le moteur.
 
 ## Décisions
 

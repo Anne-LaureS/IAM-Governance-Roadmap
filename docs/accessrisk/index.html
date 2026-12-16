@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessRisk — Identity Risk Intelligence</title>
+<meta name="description" content="AccessRisk : évaluer, expliquer et prioriser le risque lié aux identités et aux habilitations. Données d'un lab fictif.">
+<link rel="stylesheet" href="accessrisk.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#/vue">
+      <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 31 6v11c0 9-6 15-15 18C7 32 1 26 1 17V6z"/><text x="16" y="24">A</text></svg>
+      <span><strong>AccessRisk</strong><small>Identity Risk Intelligence</small></span>
+    </a>
+    <nav id="nav" aria-label="Écrans">
+      <a href="#/vue" data-view="vue">Vue globale</a>
+      <a href="#/identites" data-view="identites">Identités</a>
+      <a href="#/analyse" data-view="analyse">Analyse des risques</a>
+      <a href="#/remediation" data-view="remediation">Remédiation</a>
+      <a href="../index.html">Dashboard IAM ↗</a>
+    </nav>
+    <p class="side-note">Lab <code>society.local</code>, données fictives.<br>Le score aide à décider : ce n'est pas une probabilité de compromission.</p>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <form id="search" role="search">
+        <input id="q" type="search" placeholder="Rechercher une identité, une application…" aria-label="Rechercher une identité ou une application" autocomplete="off">
+      </form>
+      <button id="theme" type="button" aria-label="Changer de thème">◐</button>
+      <div class="user"><span class="avatar">AS</span><span>Anne-Laure Simonnet</span></div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<script src="identity-risk.js"></script>
+<script src="accessrisk.js"></script>
+</body>
+</html>
