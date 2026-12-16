@@ -34,7 +34,7 @@ flowchart LR
 
 ![AccessRisk, vue globale](screenshots/accessrisk-vue-globale.png)
 
-**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener. Ici après les révocations : 12 points de risque inhérent, 4 de risque résiduel.
+**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener. Ici après les corrections : 11 points de risque inhérent, 3 de risque résiduel.
 
 ![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
 
