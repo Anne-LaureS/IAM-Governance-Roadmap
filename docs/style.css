@@ -87,9 +87,6 @@ h2 { margin: 0 0 12px; font-size: 18px; }
 .grid-2.inner .subhead { margin-top: 4px; }
 .chips-top { margin: 0 0 10px; }
 td.overdue { color: var(--bad); font-weight: 600; }
-.bar-fill.lvl-high { background: var(--bad); }
-.bar-fill.lvl-mid { background: var(--warn); }
-.bar-fill.lvl-low { background: var(--neutral); }
 
 /* --- KPI --- */
 .kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
@@ -118,6 +115,21 @@ td.overdue { color: var(--bad); font-weight: 600; }
 .bar-fill { background: var(--accent); height: 100%; border-radius: 6px; min-width: 4px; }
 .bar-value { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* --- une couleur par bloc, la même que celle de la tuile du thème --- */
+.card { border-top: 4px solid var(--tone, var(--accent)); }
+.card[aria-labelledby="h-campaign"] { --tone: #0c9c8c; }
+.card[aria-labelledby="h-accounts"], .card[aria-labelledby="h-priv"], .card[aria-labelledby="h-risk"] { --tone: #d92a42; }
+.card[aria-labelledby="h-sod"] { --tone: #f89c18; }
+.card[aria-labelledby="h-compare"], .card[aria-labelledby="h-crit"], .card[aria-labelledby="h-families"],
+.card[aria-labelledby="h-naming"], .card[aria-labelledby="h-alibi"] { --tone: #0a66ee; }
+.card h2::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 9px; background: var(--tone, var(--accent)); }
+.card .bar-fill { background: var(--tone, var(--accent)); }
+.card .bar-track { background: color-mix(in srgb, var(--tone, var(--accent)) 14%, transparent); }
+.card th { background: color-mix(in srgb, var(--tone, var(--accent)) 10%, transparent); color: var(--ink); }
+.card .bar-fill.lvl-high { background: #e53048; }
+.card .bar-fill.lvl-mid { background: #f89c18; }
+.card .bar-fill.lvl-low { background: #17bfa0; }
+
 /* --- donut --- */
 .donut-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
 #donut svg { display: block; width: 180px; height: 180px; }
@@ -135,9 +147,9 @@ td.overdue { color: var(--bad); font-weight: 600; }
   border: 1px solid var(--line); border-radius: 999px;
   padding: 3px 11px; font-size: 13px; font-weight: 600;
 }
-.sev-high { color: var(--bad); border-color: var(--bad); }
-.sev-mid { color: var(--warn); border-color: var(--warn); }
-.sev-low { color: var(--ink-2); }
+.sev-high { color: #b3172e; background: #fde0e4; border-color: transparent; }
+.sev-mid { color: #8a5300; background: #fef0d6; border-color: transparent; }
+.sev-low { color: #0f6b5a; background: #ddf6f0; border-color: transparent; }
 
 /* --- tables --- */
 .table-wrap { overflow-x: auto; }
