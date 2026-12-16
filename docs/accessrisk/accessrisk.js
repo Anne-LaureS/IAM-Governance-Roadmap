@@ -91,11 +91,11 @@
     }
     var W = 420, H = 170, max = 1;
     points.forEach(function (p) { series.forEach(function (s) { max = Math.max(max, p[s[0]]); }); });
-    var x = function (i) { return 40 + i * (W - 80) / (points.length - 1); };
+    var x = function (i) { return 75 + i * (W - 150) / (points.length - 1); };
     var y = function (v) { return H - 30 - v * (H - 50) / max; };
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Évolution par date de relevé" });
     svg.appendChild(el("line", { x1: 20, x2: W - 20, y1: y(0), y2: y(0), stroke: "var(--line)" }));
-    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: date(p.asOf) })); });
+    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: date(p.asOf) + (p.releve && p.releve !== p.asOf ? " (après)" : points[i + 1] && points[i + 1].asOf === p.asOf ? " (avant)" : "") })); });
     series.forEach(function (s) {
       svg.appendChild(el("polyline", { fill: "none", stroke: s[2], "stroke-width": 2.5, points: points.map(function (p, i) { return x(i) + "," + y(p[s[0]]); }).join(" ") }));
       points.forEach(function (p, i) {
@@ -133,7 +133,7 @@
         el("div", { "class": "grid cols-3" }, [
           card("Répartition des risques", [donut()]),
           card("Évolution du risque", [trend()]),
-          card(critical.length + " identités critiques", critical.map(function (i) {
+          card(critical.length + (critical.length > 1 ? " identités critiques" : " identité critique"), critical.map(function (i) {
             return el("a", { "class": "item", href: profile(i) }, [el("b", { text: i.displayName }), el("small", { text: i.override || i.summary })]);
           }), "alerts")]),
         card("Priorités de traitement", [ranking(ids.slice(0, 8)), el("p", {}, [el("a", { href: "#/identites", text: "Voir les " + ids.length + " identités →" })])])

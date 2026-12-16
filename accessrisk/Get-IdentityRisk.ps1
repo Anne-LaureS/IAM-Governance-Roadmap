@@ -51,12 +51,13 @@ if (-not $IdentitiesPath) { $IdentitiesPath = Join-Path $PSScriptRoot 'data\iden
 if (-not $RelevePath) {
     $releves = Join-Path $SourcePath 'releves'
     if (Test-Path -LiteralPath $releves) {
-        # Dossiers nommés AAAA-MM-JJ : le plus récent est le dernier dans l'ordre alphabétique.
-        $last = @(Get-ChildItem -LiteralPath $releves -Directory | Where-Object Name -match '^\d{4}-\d{2}-\d{2}$' | ForEach-Object Name | Sort-Object) | Select-Object -Last 1
+        # Dossiers nommés AAAA-MM-JJ, puis AAAA-MM-JJ-2 pour un second relevé le même jour : le plus récent est
+        # le dernier dans l'ordre alphabétique.
+        $last = @(Get-ChildItem -LiteralPath $releves -Directory | Where-Object Name -match '^\d{4}-\d{2}-\d{2}(-\d+)?$' | ForEach-Object Name | Sort-Object) | Select-Object -Last 1
         if ($last) { $RelevePath = Join-Path $releves $last }
     }
 }
-if (-not $AsOf) { $AsOf = if ($RelevePath) { Split-Path $RelevePath -Leaf } else { '2026-11-28' } }
+if (-not $AsOf) { $AsOf = if ($RelevePath) { (Split-Path $RelevePath -Leaf) -replace '^(\d{4}-\d{2}-\d{2})-\d+$', '$1' } else { '2026-11-28' } }
 
 & (Join-Path $PSScriptRoot 'Normalize-Identities.ps1') -SourcePath $SourcePath -PamPath $PamPath -OutputPath $IdentitiesPath -RelevePath $RelevePath -AsOf $AsOf 6> $null
 $identities = @((Get-Content -LiteralPath $IdentitiesPath -Raw -Encoding UTF8 | ConvertFrom-Json).identities)
@@ -343,15 +344,16 @@ if ($folder -and -not (Test-Path -LiteralPath $folder)) { New-Item -ItemType Dir
 [IO.File]::WriteAllText($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath),
     (($output | ConvertTo-Json -Depth 8) + "`n"), (New-Object Text.UTF8Encoding $false))
 # Copie chargée par la page (ouverte aussi depuis le disque, sans serveur) et historique : un point par
-# date de relevé, jamais reconstitué après coup.
+# relevé, jamais reconstitué après coup.
 $utf8 = New-Object Text.UTF8Encoding $false
 $full = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 $folder = Split-Path $full -Parent
 $historyFile = Join-Path $folder 'history.json'
+$releve = if ($RelevePath) { Split-Path $RelevePath -Leaf } else { $AsOf }
 $points = @()
-if (Test-Path -LiteralPath $historyFile) { $points = @(Get-Content -LiteralPath $historyFile -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.asOf -ne $AsOf }) }
-$points += [pscustomobject][ordered]@{ asOf = $AsOf; identities = $ranked.Count; critical = $byLevel.CRITICAL; high = $byLevel.HIGH; medium = $byLevel.MEDIUM; low = $byLevel.LOW; revocationsOverdue = $output.summary.revocationsOverdue }
-$points = @($points | Sort-Object asOf)
+if (Test-Path -LiteralPath $historyFile) { $points = @(Get-Content -LiteralPath $historyFile -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $(if ($_.releve) { $_.releve } else { $_.asOf }) -ne $releve }) }
+$points += [pscustomobject][ordered]@{ releve = $releve; asOf = $AsOf; identities = $ranked.Count; critical = $byLevel.CRITICAL; high = $byLevel.HIGH; medium = $byLevel.MEDIUM; low = $byLevel.LOW; revocationsOverdue = $output.summary.revocationsOverdue }
+$points = @($points | Sort-Object @{ Expression = { if ($_.releve) { $_.releve } else { $_.asOf } } })
 $historyJson = ConvertTo-Json -InputObject $points -Depth 3
 [IO.File]::WriteAllText($historyFile, $historyJson + "`n", $utf8)
 [IO.File]::WriteAllText((Join-Path $folder 'identity-risk.js'),

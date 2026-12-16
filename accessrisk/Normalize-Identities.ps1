@@ -47,12 +47,13 @@ if (-not $OutputPath) { $OutputPath = Join-Path $PSScriptRoot 'data\identities.j
 if (-not $RelevePath) {
     $releves = Join-Path $SourcePath 'releves'
     if (Test-Path -LiteralPath $releves) {
-        # Dossiers nommés AAAA-MM-JJ : le plus récent est le dernier dans l'ordre alphabétique.
-        $last = @(Get-ChildItem -LiteralPath $releves -Directory | Where-Object Name -match '^\d{4}-\d{2}-\d{2}$' | ForEach-Object Name | Sort-Object) | Select-Object -Last 1
+        # Dossiers nommés AAAA-MM-JJ, puis AAAA-MM-JJ-2 pour un second relevé le même jour : le plus récent est
+        # le dernier dans l'ordre alphabétique.
+        $last = @(Get-ChildItem -LiteralPath $releves -Directory | Where-Object Name -match '^\d{4}-\d{2}-\d{2}(-\d+)?$' | ForEach-Object Name | Sort-Object) | Select-Object -Last 1
         if ($last) { $RelevePath = Join-Path $releves $last }
     }
 }
-if (-not $AsOf) { $AsOf = if ($RelevePath) { Split-Path $RelevePath -Leaf } else { '2026-11-28' } }
+if (-not $AsOf) { $AsOf = if ($RelevePath) { (Split-Path $RelevePath -Leaf) -replace '^(\d{4}-\d{2}-\d{2})-\d+$', '$1' } else { '2026-11-28' } }
 
 function Read-Source([string]$Path) {
     if (Test-Path -LiteralPath $Path) { Import-Csv -LiteralPath $Path -Encoding UTF8 }
