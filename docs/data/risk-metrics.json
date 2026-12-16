@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30 00:56",
+  "generatedAt": "2026-12-16 03:02",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -91,20 +91,36 @@
     ],
     "overdue": 0,
     "verification": {
-      "verifiedOn": "2026-11-28",
+      "verifiedOn": "2026-12-16",
       "byStatus": [
         {
           "status": "Vérifiée",
-          "count": 4
+          "count": 13
         },
         {
           "status": "En attente",
-          "count": 11
+          "count": 2
         }
       ],
-      "verified": 4,
+      "verified": 13,
       "failed": 0,
       "items": [
+        {
+          "person": "Bastien Henry",
+          "role": "CoreBanking-Admin",
+          "ticket": "REM-2026-006",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Bastien Henry",
+          "role": "Paiements-Validateur",
+          "ticket": "REM-2026-007",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
         {
           "person": "Cecile Durand",
           "role": "CoreBanking-Admin",
@@ -125,6 +141,62 @@
           "person": "Elodie Loiseau",
           "role": "Tresorerie-BackOffice",
           "ticket": "REM-2026-002",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Enzo Riou",
+          "role": "CoreBanking-Admin",
+          "ticket": "REM-2026-008",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "hlemoine",
+          "role": "ERP-Admin",
+          "ticket": "REM-2026-009",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "jdupont",
+          "role": "ERP-Utilisateur",
+          "ticket": "REM-2026-010",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Julie Masson",
+          "role": "KYC-Validateur",
+          "ticket": "REM-2026-011",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "lrousseau",
+          "role": "SIRH-Admin",
+          "ticket": "REM-2026-012",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Maxime Chevalier",
+          "role": "Credit-Decisionnaire",
+          "ticket": "REM-2026-013",
+          "path": "—",
+          "status": "Vérifiée",
+          "detail": ""
+        },
+        {
+          "person": "Nicolas Aubert",
+          "role": "Security-Admin",
+          "ticket": "REM-2026-014",
           "path": "—",
           "status": "Vérifiée",
           "detail": ""

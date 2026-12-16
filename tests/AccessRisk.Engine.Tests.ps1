@@ -233,6 +233,23 @@ Describe 'Risque des identités du lab' -Skip:($missing.Count -gt 0) {
         @($points.asOf | Select-Object -Unique) | Should -Be @($first.Name)
     }
 
+    It 'un compte orphelin désactivé et sans accès ne pèse plus' {
+        $releves = Join-Path $SourceRoot 'releves'
+        $last = @(Get-ChildItem $releves -Directory | Sort-Object Name)[-1].FullName
+        $folder = Join-Path $TestDrive 'neutre'
+        New-Item -ItemType Directory (Join-Path $folder 'releve') | Out-Null
+        foreach ($name in 'Audit_ResolveNested.csv', 'Remediation_Verification.csv') {
+            (Get-Content (Join-Path $last $name) -Raw -Encoding UTF8) -replace '(; )?Legacy Admin \(legacy-admin\)', '' |
+                Set-Content (Join-Path $folder "releve\$name") -Encoding UTF8
+        }
+        '"SamAccountName","Enabled"', '"legacy-admin","False"' | Set-Content (Join-Path $folder 'releve\Accounts_Inventory.csv') -Encoding UTF8
+        & $Engine -OutputPath (Join-Path $folder 'r.json') -IdentitiesPath (Join-Path $folder 'id.json') -RelevePath (Join-Path $folder 'releve') -AsOf $produced.asOf 6> $null
+        $legacy = (Get-Content (Join-Path $folder 'r.json') -Raw -Encoding UTF8 | ConvertFrom-Json).identities | Where-Object identityId -eq 'legacy-admin'
+        $legacy.level | Should -Be 'LOW'
+        $legacy.residualScore | Should -Be 0
+        @($legacy.recommendations).Count | Should -Be 0
+    }
+
     It 'l''historique garde un seul point par relevé' {
         & $Engine -OutputPath $out -IdentitiesPath (Join-Path $TestDrive 'lab-id.json') 6> $null
         $points = @(Get-Content (Join-Path $TestDrive 'history.json') -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })

@@ -168,7 +168,14 @@ $remByDue = @($remediation | Where-Object DueDate | Group-Object DueDate | Sort-
     ForEach-Object { [PSCustomObject]@{ dueDate = $_.Name; count = $_.Count } })
 $remOverdue = Get-Count $remediation { $_.DueDate -and ([datetime]$_.DueDate) -lt $asOf }
 # Vérification dans l'annuaire (Test-RemediationApplied.ps1) : une révocation décidée n'est pas faite.
-$verifRows = Read-Optional (Join-Path $SourcePath "Remediation_Verification.csv")
+# Le dernier relevé daté (releves\AAAA-MM-JJ, ou -2 le même jour) fait foi ; sinon la vérification de la campagne.
+$verifFile = Join-Path $SourcePath "Remediation_Verification.csv"
+$releves = Join-Path $SourcePath "releves"
+if (Test-Path $releves) {
+    $last = @(Get-ChildItem $releves -Directory | Where-Object Name -match '^\d{4}-\d{2}-\d{2}(-\d+)?$' | ForEach-Object Name | Sort-Object) | Select-Object -Last 1
+    if ($last) { $verifFile = Join-Path (Join-Path $releves $last) "Remediation_Verification.csv" }
+}
+$verifRows = Read-Optional $verifFile
 $verification = $null
 if ($verifRows) {
     $verification = [ordered]@{

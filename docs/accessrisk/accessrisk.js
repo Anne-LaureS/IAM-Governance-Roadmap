@@ -95,7 +95,7 @@
     var y = function (v) { return H - 30 - v * (H - 50) / max; };
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Évolution par date de relevé" });
     svg.appendChild(el("line", { x1: 20, x2: W - 20, y1: y(0), y2: y(0), stroke: "var(--line)" }));
-    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: date(p.asOf) + (p.releve && p.releve !== p.asOf ? " (après)" : points[i + 1] && points[i + 1].asOf === p.asOf ? " (avant)" : "") })); });
+    points.forEach(function (p, i) { svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: date(p.asOf) + (count(points, function (o) { return o.asOf === p.asOf; }) > 1 ? " · " + count(points.slice(0, i + 1), function (o) { return o.asOf === p.asOf; }) : "") })); });
     series.forEach(function (s) {
       svg.appendChild(el("polyline", { fill: "none", stroke: s[2], "stroke-width": 2.5, points: points.map(function (p, i) { return x(i) + "," + y(p[s[0]]); }).join(" ") }));
       points.forEach(function (p, i) {
