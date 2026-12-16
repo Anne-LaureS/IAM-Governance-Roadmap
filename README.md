@@ -34,7 +34,7 @@ flowchart LR
 
 ![AccessRisk, vue globale](screenshots/accessrisk-vue-globale.png)
 
-**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener.
+**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener. Ici après les révocations : 12 points de risque inhérent, 4 de risque résiduel.
 
 ![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
 
@@ -50,15 +50,31 @@ flowchart LR
 
 ![AccessRisk, analyse des risques](screenshots/accessrisk-analyse.png)
 
-**Au relevé du 16/12/2026** (personnes fictives du lab) : 92 identités, dont 4 critiques, 5 élevées, 19 modérées et
-64 faibles ; 9 révocations décidées sont hors délai.
+### Avant / après : l'effet des révocations
+
+Les 9 révocations hors délai que la démo mettait en tête ont été appliquées dans l'AD du lab le 16/12/2026
+([`Invoke-Revocation.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Invoke-Revocation.ps1)),
+puis l'annuaire a été relevé de nouveau (171 accès, puis 162). Personnes fictives du lab.
+
+| Sur 92 identités | Avant | Après |
+|---|---|---|
+| Critiques | 4 | **1** |
+| Élevées | 5 | **1** |
+| Modérées | 19 | 18 |
+| Faibles | 64 | 72 |
+| Révocations hors délai | 9 | **0** |
+
+La seule identité encore critique est `legacy-admin` : un compte orphelin avec un rôle d'administration, qu'aucune
+décision de campagne ne vise.
+
+![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
 ```powershell
 .\accessrisk\Get-IdentityRisk.ps1   # lit IAM-Access-Recertification et IAM-JIT-PAM, clonés à côté ; puis ouvrir docs\accessrisk\index.html
 ```
 
 **Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils et le poids d'une
-révocation en retard restent à confirmer. La courbe d'évolution n'a qu'un point : rien n'est reconstitué. Le
+révocation en retard restent à confirmer. La courbe d'évolution ne compte que les relevés réellement faits. Le
 calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
 
 ## 🗺️ En un coup d'œil

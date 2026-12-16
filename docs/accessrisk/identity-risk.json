@@ -12,375 +12,19 @@
   "summary": {
     "identities": 92,
     "byLevel": {
-      "CRITICAL": 4,
-      "HIGH": 5,
-      "MEDIUM": 19,
-      "LOW": 64
+      "CRITICAL": 1,
+      "HIGH": 1,
+      "MEDIUM": 18,
+      "LOW": 72
     },
     "sodViolations": 21,
-    "privilegedAtRisk": 6,
+    "privilegedAtRisk": 1,
     "toReview": 4,
-    "revocationsOverdue": 9
+    "revocationsOverdue": 0
   },
   "identities": [
     {
       "rank": 1,
-      "identityId": "bhenry",
-      "displayName": "Bastien Henry",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "Paiements",
-      "matching": "referentiel",
-      "accounts": [
-        "bhenry"
-      ],
-      "inherentScore": 14,
-      "inherentLevel": "CRITICAL",
-      "residualScore": 14,
-      "level": "CRITICAL",
-      "override": "",
-      "summary": "Séparation des tâches (+5), Application critique (+3), Droit privilégié (+2), Révocation hors délai (+2), Recertification non faite (+1), Cumuls supplémentaires (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "CoreBanking, Paiements-SEPA"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 5,
-          "residualPoints": 5,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "Admin Coeur bancaire + Validateur Paiements | Paiements — Initiateur + Validateur (4 yeux)"
-        },
-        {
-          "type": "SOD_EXTRA",
-          "label": "Cumuls supplémentaires",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "2 règles distinctes"
-        },
-        {
-          "type": "PRIVILEGED_ACCESS",
-          "label": "Droit privilégié",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
-          ],
-          "detail": "CoreBanking-Admin"
-        },
-        {
-          "type": "RECERTIFICATION_PENDING",
-          "label": "Recertification non faite",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "Untreated_Actions.csv"
-          ],
-          "detail": "1 accès Très élevé non revus"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "CoreBanking-Admin, Paiements-Validateur (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [
-        {
-          "rule": "Paiements — Initiateur + Validateur (4 yeux)",
-          "state": "Non recevable (règle Critique)",
-          "effect": "aucun",
-          "compensatingControl": "Contrôle a posteriori des virements par le back-office."
-        }
-      ],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : CoreBanking-Admin, Paiements-Validateur",
-        "Retirer l'un des deux rôles : CoreBanking:CoreBanking-Admin ou Paiements-SEPA:Paiements-Validateur",
-        "Retirer l'un des deux rôles : Paiements-SEPA:Paiements-Initiateur ou Paiements-SEPA:Paiements-Validateur",
-        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
-        "Compte nominatif avec privilège : créer un compte d'administration dédié",
-        "Faire revoir les accès par leur propriétaire"
-      ],
-      "accesses": [
-        {
-          "application": "CoreBanking",
-          "role": "CoreBanking-Admin",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "Olivier Bourgeois"
-        },
-        {
-          "application": "CoreBanking",
-          "role": "CoreBanking-Consultation",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Olivier Bourgeois"
-        },
-        {
-          "application": "Paiements-SEPA",
-          "role": "Paiements-Initiateur",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Marion Riviere"
-        },
-        {
-          "application": "Paiements-SEPA",
-          "role": "Paiements-Validateur",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "Marion Riviere"
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "identityId": "jmasson",
-      "displayName": "Julie Masson",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "Agences",
-      "matching": "referentiel",
-      "accounts": [
-        "jmasson"
-      ],
-      "inherentScore": 12,
-      "inherentLevel": "CRITICAL",
-      "residualScore": 12,
-      "level": "CRITICAL",
-      "override": "",
-      "summary": "Séparation des tâches (+5), Application critique (+3), Révocation hors délai (+2), Accès non justifié après mobilité (+1), Recertification non faite (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "CoreBanking, KYC-LCBFT"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 5,
-          "residualPoints": 5,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "Opérateur Coeur bancaire + Validateur KYC"
-        },
-        {
-          "type": "RECERTIFICATION_PENDING",
-          "label": "Recertification non faite",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "Untreated_Actions.csv"
-          ],
-          "detail": "1 accès Très élevé non revus"
-        },
-        {
-          "type": "MOBILITY_LEFTOVER",
-          "label": "Accès non justifié après mobilité",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "MoverMicroCertification"
-          ],
-          "detail": "KYC-LCBFT / KYC-Validateur"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "KYC-Validateur (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : KYC-Validateur",
-        "Retirer l'un des deux rôles : CoreBanking:CoreBanking-Operateur ou KYC-LCBFT:KYC-Validateur",
-        "Faire revoir les accès par leur propriétaire",
-        "Décider des accès restés après la mobilité"
-      ],
-      "accesses": [
-        {
-          "application": "CoreBanking",
-          "role": "CoreBanking-Consultation",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Olivier Bourgeois"
-        },
-        {
-          "application": "CoreBanking",
-          "role": "CoreBanking-Operateur",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Olivier Bourgeois"
-        },
-        {
-          "application": "CRM",
-          "role": "CRM-Lecture",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Camille Roussel"
-        },
-        {
-          "application": "KYC-LCBFT",
-          "role": "KYC-Validateur",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "Sofia Brunet"
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "identityId": "mchevalier",
-      "displayName": "Maxime Chevalier",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "Credit",
-      "matching": "referentiel",
-      "accounts": [
-        "mchevalier"
-      ],
-      "inherentScore": 12,
-      "inherentLevel": "CRITICAL",
-      "residualScore": 12,
-      "level": "CRITICAL",
-      "override": "",
-      "summary": "Séparation des tâches (+5), Application critique (+3), Révocation hors délai (+2), Accès non justifié après mobilité (+1), Recertification non faite (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "CoreBanking, Credit"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 5,
-          "residualPoints": 5,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "Crédit — Analyste + Décisionnaire"
-        },
-        {
-          "type": "RECERTIFICATION_PENDING",
-          "label": "Recertification non faite",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "Untreated_Actions.csv"
-          ],
-          "detail": "1 accès Très élevé non revus"
-        },
-        {
-          "type": "MOBILITY_LEFTOVER",
-          "label": "Accès non justifié après mobilité",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "MoverMicroCertification"
-          ],
-          "detail": "Credit / Credit-Decisionnaire"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "Credit-Decisionnaire (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : Credit-Decisionnaire",
-        "Retirer l'un des deux rôles : Credit:Credit-Analyste ou Credit:Credit-Decisionnaire",
-        "Faire revoir les accès par leur propriétaire",
-        "Décider des accès restés après la mobilité"
-      ],
-      "accesses": [
-        {
-          "application": "CoreBanking",
-          "role": "CoreBanking-Consultation",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Olivier Bourgeois"
-        },
-        {
-          "application": "Credit",
-          "role": "Credit-Analyste",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Nicolas Perrin"
-        },
-        {
-          "application": "Credit",
-          "role": "Credit-Decisionnaire",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "Nicolas Perrin"
-        }
-      ]
-    },
-    {
-      "rank": 4,
       "identityId": "legacy-admin",
       "displayName": "Legacy Admin",
       "identityType": "Unknown",
@@ -459,384 +103,7 @@
       ]
     },
     {
-      "rank": 5,
-      "identityId": "eriou",
-      "displayName": "Enzo Riou",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "Developpeurs",
-      "matching": "referentiel",
-      "accounts": [
-        "eriou"
-      ],
-      "inherentScore": 11,
-      "inherentLevel": "HIGH",
-      "residualScore": 11,
-      "level": "HIGH",
-      "override": "",
-      "summary": "Séparation des tâches (+4), Application critique (+3), Droit privilégié (+2), Révocation hors délai (+2)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "CoreBanking"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 4,
-          "residualPoints": 4,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "DevOps — Admin Dev + Admin Coeur bancaire (production)"
-        },
-        {
-          "type": "PRIVILEGED_ACCESS",
-          "label": "Droit privilégié",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
-          ],
-          "detail": "CoreBanking-Admin, Dev-Admin"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "CoreBanking-Admin (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [
-        {
-          "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
-          "state": "Expirée le 2026-10-31",
-          "effect": "aucun",
-          "compensatingControl": "Mises en production tracées dans l'outil de changement, contrôle a posteriori par un tiers."
-        }
-      ],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : CoreBanking-Admin",
-        "Retirer l'un des deux rôles : DevOps:Dev-Admin ou CoreBanking:CoreBanking-Admin",
-        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
-        "Compte nominatif avec privilège : créer un compte d'administration dédié"
-      ],
-      "accesses": [
-        {
-          "application": "CoreBanking",
-          "role": "CoreBanking-Admin",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "Olivier Bourgeois"
-        },
-        {
-          "application": "DevOps",
-          "role": "Dev-Admin",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Arthur Colas"
-        },
-        {
-          "application": "DevOps",
-          "role": "Dev-Standard",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Arthur Colas"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "identityId": "hlemoine",
-      "displayName": "hlemoine",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "",
-      "matching": "referentiel",
-      "accounts": [
-        "hlemoine"
-      ],
-      "inherentScore": 11,
-      "inherentLevel": "HIGH",
-      "residualScore": 11,
-      "level": "HIGH",
-      "override": "",
-      "summary": "Séparation des tâches (+4), Application critique (+3), Droit privilégié (+2), Révocation hors délai (+2)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "ERP"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 4,
-          "residualPoints": 4,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "ERP — Admin ERP + accès Comptabilite"
-        },
-        {
-          "type": "PRIVILEGED_ACCESS",
-          "label": "Droit privilégié",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
-          ],
-          "detail": "ERP-Admin"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "ERP-Admin (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : ERP-Admin",
-        "Retirer l'un des deux rôles : ERP:ERP-Admin ou Comptabilite:Comptabilite-Standard",
-        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
-        "Compte nominatif avec privilège : créer un compte d'administration dédié"
-      ],
-      "accesses": [
-        {
-          "application": "Comptabilite",
-          "role": "Comptabilite-Standard",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Jules Barre"
-        },
-        {
-          "application": "ERP",
-          "role": "ERP-Admin",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "rmoreau"
-        }
-      ]
-    },
-    {
-      "rank": 7,
-      "identityId": "jdupont",
-      "displayName": "jdupont",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "",
-      "matching": "referentiel",
-      "accounts": [
-        "jdupont"
-      ],
-      "inherentScore": 11,
-      "inherentLevel": "HIGH",
-      "residualScore": 11,
-      "level": "HIGH",
-      "override": "",
-      "summary": "Séparation des tâches (+4), Application critique (+3), Droit privilégié (+2), Révocation hors délai (+2)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "ERP"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 4,
-          "residualPoints": 4,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "Comptabilité — Admin Comptabilite + accès ERP"
-        },
-        {
-          "type": "PRIVILEGED_ACCESS",
-          "label": "Droit privilégié",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
-          ],
-          "detail": "Comptabilite-Admin"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "ERP-Utilisateur (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : ERP-Utilisateur",
-        "Retirer l'un des deux rôles : Comptabilite:Comptabilite-Admin ou ERP:ERP-Utilisateur",
-        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
-        "Compte nominatif avec privilège : créer un compte d'administration dédié"
-      ],
-      "accesses": [
-        {
-          "application": "Comptabilite",
-          "role": "Comptabilite-Admin",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Jules Barre"
-        },
-        {
-          "application": "ERP",
-          "role": "ERP-Utilisateur",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "rmoreau"
-        }
-      ]
-    },
-    {
-      "rank": 8,
-      "identityId": "lrousseau",
-      "displayName": "lrousseau",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "",
-      "matching": "referentiel",
-      "accounts": [
-        "lrousseau"
-      ],
-      "inherentScore": 10,
-      "inherentLevel": "HIGH",
-      "residualScore": 10,
-      "level": "HIGH",
-      "override": "",
-      "summary": "Séparation des tâches (+4), Application critique (+2), Droit privilégié (+2), Révocation hors délai (+2)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "CRM, SIRH"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 4,
-          "residualPoints": 4,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "Admin cross-métier — CRM + SIRH"
-        },
-        {
-          "type": "PRIVILEGED_ACCESS",
-          "label": "Droit privilégié",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
-          ],
-          "detail": "CRM-Admin, SIRH-Admin"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "SIRH-Admin (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : SIRH-Admin",
-        "Retirer l'un des deux rôles : CRM:CRM-Admin ou SIRH:SIRH-Admin",
-        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
-        "Compte nominatif avec privilège : créer un compte d'administration dédié"
-      ],
-      "accesses": [
-        {
-          "application": "CRM",
-          "role": "CRM-Admin",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Camille Roussel"
-        },
-        {
-          "application": "CRM",
-          "role": "CRM-Lecture",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Camille Roussel"
-        },
-        {
-          "application": "SIRH",
-          "role": "SIRH-Admin",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "pbernard"
-        }
-      ]
-    },
-    {
-      "rank": 9,
+      "rank": 2,
       "identityId": "jbarre",
       "displayName": "Jules Barre",
       "identityType": "Employee",
@@ -920,7 +187,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 3,
       "identityId": "fguillot",
       "displayName": "Fabien Guillot",
       "identityType": "Employee",
@@ -1026,120 +293,7 @@
       ]
     },
     {
-      "rank": 11,
-      "identityId": "naubert",
-      "displayName": "Nicolas Aubert",
-      "identityType": "Employee",
-      "status": "Active",
-      "department": "IT",
-      "matching": "referentiel",
-      "accounts": [
-        "naubert"
-      ],
-      "inherentScore": 10,
-      "inherentLevel": "HIGH",
-      "residualScore": 7,
-      "level": "MEDIUM",
-      "override": "",
-      "summary": "Application critique (+2), Droit privilégié (+2), Révocation hors délai (+2), Séparation des tâches (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "ITSM, SecOps"
-        },
-        {
-          "type": "SOD",
-          "label": "Séparation des tâches",
-          "points": 4,
-          "residualPoints": 1,
-          "sources": [
-            "SoD_Violations.csv"
-          ],
-          "detail": "IT — Admin IT + Admin Sécurité"
-        },
-        {
-          "type": "PRIVILEGED_ACCESS",
-          "label": "Droit privilégié",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
-          ],
-          "detail": "IT-Admin, Security-Admin"
-        },
-        {
-          "type": "REVOCATION_OVERDUE",
-          "label": "Révocation hors délai",
-          "points": 2,
-          "residualPoints": 2,
-          "sources": [
-            "Remediation_Verification.csv"
-          ],
-          "detail": "Security-Admin (échéance du 2026-12-13)"
-        }
-      ],
-      "exceptions": [
-        {
-          "rule": "IT — Admin IT + Admin Sécurité",
-          "state": "Active jusqu'au 2027-04-30",
-          "effect": "cumul ramené à 1 point",
-          "compensatingControl": "Journalisation des actions d'administration et revue mensuelle des journaux par le RSSI."
-        }
-      ],
-      "recommendations": [
-        "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : Security-Admin",
-        "Maintenir sous dérogation et appliquer le contrôle compensatoire : IT — Admin IT + Admin Sécurité",
-        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
-        "Compte nominatif avec privilège : créer un compte d'administration dédié"
-      ],
-      "accesses": [
-        {
-          "application": "ITSM",
-          "role": "IT-Admin",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Pauline Renard"
-        },
-        {
-          "application": "ITSM",
-          "role": "IT-Standard",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Pauline Renard"
-        },
-        {
-          "application": "ITSM",
-          "role": "ITSM-ApprobateurChangement",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Pauline Renard"
-        },
-        {
-          "application": "SecOps",
-          "role": "Security-Admin",
-          "criticality": "Élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": true,
-          "reviewer": "Lucas Baron"
-        }
-      ]
-    },
-    {
-      "rank": 12,
+      "rank": 4,
       "identityId": "former-employee",
       "displayName": "Ancien Collaborateur (former-employee)",
       "identityType": "Employee",
@@ -1214,7 +368,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 5,
       "identityId": "old-user01",
       "displayName": "Ancien Utilisateur01",
       "identityType": "Unknown",
@@ -1281,7 +435,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 6,
       "identityId": "stagiaire-2023",
       "displayName": "Stagiaire Conformite2023 (stagiaire-2023)",
       "identityType": "Employee",
@@ -1347,7 +501,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 7,
       "identityId": "test-user",
       "displayName": "Compte Test",
       "identityType": "Unknown",
@@ -1413,7 +567,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 8,
       "identityId": "adm-cbonnin",
       "displayName": "Christophe Bonnin",
       "identityType": "Employee",
@@ -1480,7 +634,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 9,
       "identityId": "adm-kdupuis",
       "displayName": "Karine Dupuis",
       "identityType": "Employee",
@@ -1547,7 +701,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 10,
       "identityId": "adm-lroux",
       "displayName": "Laurent Roux",
       "identityType": "Employee",
@@ -1614,7 +768,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 11,
       "identityId": "adm-mfabre",
       "displayName": "Mathieu Fabre",
       "identityType": "Employee",
@@ -1681,7 +835,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 12,
       "identityId": "adm-pmartel",
       "displayName": "Pierre Martel",
       "identityType": "Employee",
@@ -1748,7 +902,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 13,
       "identityId": "adm-snguyen",
       "displayName": "Sophie Nguyen",
       "identityType": "Employee",
@@ -1815,7 +969,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 14,
       "identityId": "gfleury",
       "displayName": "Gaspard Fleury",
       "identityType": "Employee",
@@ -1926,7 +1080,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 15,
       "identityId": "lbaron",
       "displayName": "Lucas Baron",
       "identityType": "Employee",
@@ -2003,7 +1157,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 16,
       "identityId": "lgaillard",
       "displayName": "Lucie Gaillard",
       "identityType": "Employee",
@@ -2098,7 +1252,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 17,
       "identityId": "mkaci",
       "displayName": "Mehdi Kaci",
       "identityType": "Employee",
@@ -2193,7 +1347,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 18,
       "identityId": "rmoreau",
       "displayName": "rmoreau",
       "identityType": "Employee",
@@ -2270,7 +1424,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 19,
       "identityId": "sbrunet",
       "displayName": "Sofia Brunet",
       "identityType": "Employee",
@@ -2345,7 +1499,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 20,
       "identityId": "slopes",
       "displayName": "Sabrina Lopes",
       "identityType": "Employee",
@@ -2418,7 +1572,204 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 21,
+      "identityId": "jmasson",
+      "displayName": "Julie Masson",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Agences",
+      "matching": "referentiel",
+      "accounts": [
+        "jmasson"
+      ],
+      "inherentScore": 10,
+      "inherentLevel": "HIGH",
+      "residualScore": 5,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+3), Accès non justifié après mobilité (+1), Recertification non faite (+1)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 3,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "CoreBanking, KYC-LCBFT"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 5,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "Opérateur Coeur bancaire + Validateur KYC"
+        },
+        {
+          "type": "RECERTIFICATION_PENDING",
+          "label": "Recertification non faite",
+          "points": 1,
+          "residualPoints": 1,
+          "sources": [
+            "Untreated_Actions.csv"
+          ],
+          "detail": "1 accès Très élevé non revus"
+        },
+        {
+          "type": "MOBILITY_LEFTOVER",
+          "label": "Accès non justifié après mobilité",
+          "points": 1,
+          "residualPoints": 1,
+          "sources": [
+            "MoverMicroCertification"
+          ],
+          "detail": "KYC-LCBFT / KYC-Validateur"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [
+        "Faire revoir les accès par leur propriétaire",
+        "Décider des accès restés après la mobilité"
+      ],
+      "accesses": [
+        {
+          "application": "CoreBanking",
+          "role": "CoreBanking-Consultation",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
+        },
+        {
+          "application": "CoreBanking",
+          "role": "CoreBanking-Operateur",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
+        },
+        {
+          "application": "CRM",
+          "role": "CRM-Lecture",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
+        },
+        {
+          "application": "KYC-LCBFT",
+          "role": "KYC-Validateur",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "identityId": "mchevalier",
+      "displayName": "Maxime Chevalier",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Credit",
+      "matching": "referentiel",
+      "accounts": [
+        "mchevalier"
+      ],
+      "inherentScore": 10,
+      "inherentLevel": "HIGH",
+      "residualScore": 5,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+3), Accès non justifié après mobilité (+1), Recertification non faite (+1)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 3,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "CoreBanking, Credit"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 5,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "Crédit — Analyste + Décisionnaire"
+        },
+        {
+          "type": "RECERTIFICATION_PENDING",
+          "label": "Recertification non faite",
+          "points": 1,
+          "residualPoints": 1,
+          "sources": [
+            "Untreated_Actions.csv"
+          ],
+          "detail": "1 accès Très élevé non revus"
+        },
+        {
+          "type": "MOBILITY_LEFTOVER",
+          "label": "Accès non justifié après mobilité",
+          "points": 1,
+          "residualPoints": 1,
+          "sources": [
+            "MoverMicroCertification"
+          ],
+          "detail": "Credit / Credit-Decisionnaire"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [
+        "Faire revoir les accès par leur propriétaire",
+        "Décider des accès restés après la mobilité"
+      ],
+      "accesses": [
+        {
+          "application": "CoreBanking",
+          "role": "CoreBanking-Consultation",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
+        },
+        {
+          "application": "Credit",
+          "role": "Credit-Analyste",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Perrin"
+        },
+        {
+          "application": "Credit",
+          "role": "Credit-Decisionnaire",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "Nicolas Perrin"
+        }
+      ]
+    },
+    {
+      "rank": 23,
       "identityId": "acolas",
       "displayName": "Arthur Colas",
       "identityType": "Employee",
@@ -2484,7 +1835,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 24,
       "identityId": "adelmas",
       "displayName": "Amelie Delmas",
       "identityType": "Employee",
@@ -2548,7 +1899,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 25,
       "identityId": "adm-ebarbier",
       "displayName": "Etienne Barbier",
       "identityType": "Employee",
@@ -2604,7 +1955,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 26,
       "identityId": "afontaine",
       "displayName": "Alice Fontaine",
       "identityType": "Employee",
@@ -2659,7 +2010,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 27,
       "identityId": "aleclerc",
       "displayName": "Alix Leclerc",
       "identityType": "Employee",
@@ -2759,7 +2110,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 28,
       "identityId": "amaillard",
       "displayName": "Alexis Maillard",
       "identityType": "Employee",
@@ -2814,7 +2165,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 29,
       "identityId": "bcaron",
       "displayName": "Bertrand Caron",
       "identityType": "Employee",
@@ -2871,7 +2222,127 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 30,
+      "identityId": "bhenry",
+      "displayName": "Bastien Henry",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Paiements",
+      "matching": "referentiel",
+      "accounts": [
+        "bhenry"
+      ],
+      "inherentScore": 12,
+      "inherentLevel": "CRITICAL",
+      "residualScore": 4,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+3), Recertification non faite (+1)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 3,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "CoreBanking, Paiements-SEPA"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 5,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "Admin Coeur bancaire + Validateur Paiements | Paiements — Initiateur + Validateur (4 yeux)"
+        },
+        {
+          "type": "SOD_EXTRA",
+          "label": "Cumuls supplémentaires",
+          "points": 1,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "2 règles distinctes"
+        },
+        {
+          "type": "PRIVILEGED_ACCESS",
+          "label": "Droit privilégié",
+          "points": 2,
+          "residualPoints": 0,
+          "sources": [
+            "CertificationCampaign.csv",
+            "Privileged_Account_Review.csv"
+          ],
+          "detail": "CoreBanking-Admin"
+        },
+        {
+          "type": "RECERTIFICATION_PENDING",
+          "label": "Recertification non faite",
+          "points": 1,
+          "residualPoints": 1,
+          "sources": [
+            "Untreated_Actions.csv"
+          ],
+          "detail": "1 accès Très élevé non revus"
+        }
+      ],
+      "exceptions": [
+        {
+          "rule": "Paiements — Initiateur + Validateur (4 yeux)",
+          "state": "Non recevable (règle Critique)",
+          "effect": "aucun",
+          "compensatingControl": "Contrôle a posteriori des virements par le back-office."
+        }
+      ],
+      "recommendations": [
+        "Faire revoir les accès par leur propriétaire"
+      ],
+      "accesses": [
+        {
+          "application": "CoreBanking",
+          "role": "CoreBanking-Admin",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
+        },
+        {
+          "application": "CoreBanking",
+          "role": "CoreBanking-Consultation",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
+        },
+        {
+          "application": "Paiements-SEPA",
+          "role": "Paiements-Initiateur",
+          "criticality": "Très élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
+        },
+        {
+          "application": "Paiements-SEPA",
+          "role": "Paiements-Validateur",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
+        }
+      ]
+    },
+    {
+      "rank": 31,
       "identityId": "bvasseur",
       "displayName": "Baptiste Vasseur",
       "identityType": "Employee",
@@ -2971,7 +2442,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 32,
       "identityId": "cbenali",
       "displayName": "cbenali",
       "identityType": "Employee",
@@ -3028,7 +2499,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 33,
       "identityId": "cdurand",
       "displayName": "Cecile Durand",
       "identityType": "Employee",
@@ -3131,7 +2602,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 34,
       "identityId": "cmarchand",
       "displayName": "Chloe Marchand",
       "identityType": "Employee",
@@ -3195,7 +2666,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 35,
       "identityId": "cpicard",
       "displayName": "Clara Picard",
       "identityType": "Employee",
@@ -3259,7 +2730,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 36,
       "identityId": "croussel",
       "displayName": "Camille Roussel",
       "identityType": "Employee",
@@ -3332,7 +2803,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 37,
       "identityId": "dfabre",
       "displayName": "David Fabre",
       "identityType": "Employee",
@@ -3415,7 +2886,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 38,
       "identityId": "ebonnet",
       "displayName": "Emma Bonnet",
       "identityType": "Employee",
@@ -3479,7 +2950,99 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 39,
+      "identityId": "eriou",
+      "displayName": "Enzo Riou",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "Developpeurs",
+      "matching": "referentiel",
+      "accounts": [
+        "eriou"
+      ],
+      "inherentScore": 9,
+      "inherentLevel": "HIGH",
+      "residualScore": 4,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+2), Droit privilégié (+2)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "CoreBanking"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 4,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "DevOps — Admin Dev + Admin Coeur bancaire (production)"
+        },
+        {
+          "type": "PRIVILEGED_ACCESS",
+          "label": "Droit privilégié",
+          "points": 2,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv",
+            "Privileged_Account_Review.csv"
+          ],
+          "detail": "CoreBanking-Admin, Dev-Admin"
+        }
+      ],
+      "exceptions": [
+        {
+          "rule": "DevOps — Admin Dev + Admin Coeur bancaire (production)",
+          "state": "Expirée le 2026-10-31",
+          "effect": "aucun",
+          "compensatingControl": "Mises en production tracées dans l'outil de changement, contrôle a posteriori par un tiers."
+        }
+      ],
+      "recommendations": [
+        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
+        "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      ],
+      "accesses": [
+        {
+          "application": "CoreBanking",
+          "role": "CoreBanking-Admin",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "Olivier Bourgeois"
+        },
+        {
+          "application": "DevOps",
+          "role": "Dev-Admin",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Arthur Colas"
+        },
+        {
+          "application": "DevOps",
+          "role": "Dev-Standard",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Arthur Colas"
+        }
+      ]
+    },
+    {
+      "rank": 40,
       "identityId": "hbertin",
       "displayName": "Hector Bertin",
       "identityType": "Employee",
@@ -3534,7 +3097,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 41,
       "identityId": "hguerin",
       "displayName": "Hugo Guerin",
       "identityType": "Employee",
@@ -3598,7 +3161,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 42,
       "identityId": "ividal",
       "displayName": "Ines Vidal",
       "identityType": "Employee",
@@ -3662,7 +3225,83 @@
       ]
     },
     {
-      "rank": 47,
+      "rank": 43,
+      "identityId": "jdupont",
+      "displayName": "jdupont",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "jdupont"
+      ],
+      "inherentScore": 9,
+      "inherentLevel": "HIGH",
+      "residualScore": 4,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+2), Droit privilégié (+2)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "ERP"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 4,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "Comptabilité — Admin Comptabilite + accès ERP"
+        },
+        {
+          "type": "PRIVILEGED_ACCESS",
+          "label": "Droit privilégié",
+          "points": 2,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv",
+            "Privileged_Account_Review.csv"
+          ],
+          "detail": "Comptabilite-Admin"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [
+        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
+        "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      ],
+      "accesses": [
+        {
+          "application": "Comptabilite",
+          "role": "Comptabilite-Admin",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
+        },
+        {
+          "application": "ERP",
+          "role": "ERP-Utilisateur",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
+        }
+      ]
+    },
+    {
+      "rank": 44,
       "identityId": "jmoulin",
       "displayName": "Jade Moulin",
       "identityType": "Employee",
@@ -3717,7 +3356,7 @@
       ]
     },
     {
-      "rank": 48,
+      "rank": 45,
       "identityId": "kdiallo",
       "displayName": "kdiallo",
       "identityType": "Employee",
@@ -3781,7 +3420,7 @@
       ]
     },
     {
-      "rank": 49,
+      "rank": 46,
       "identityId": "kmeyer",
       "displayName": "Karl Meyer",
       "identityType": "Employee",
@@ -3836,7 +3475,7 @@
       ]
     },
     {
-      "rank": 50,
+      "rank": 47,
       "identityId": "lcarpentier",
       "displayName": "Laura Carpentier",
       "identityType": "Employee",
@@ -3891,7 +3530,92 @@
       ]
     },
     {
-      "rank": 51,
+      "rank": 48,
+      "identityId": "lrousseau",
+      "displayName": "lrousseau",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "lrousseau"
+      ],
+      "inherentScore": 8,
+      "inherentLevel": "MEDIUM",
+      "residualScore": 4,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+2), Droit privilégié (+2)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 2,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "CRM, SIRH"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 4,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "Admin cross-métier — CRM + SIRH"
+        },
+        {
+          "type": "PRIVILEGED_ACCESS",
+          "label": "Droit privilégié",
+          "points": 2,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv",
+            "Privileged_Account_Review.csv"
+          ],
+          "detail": "CRM-Admin, SIRH-Admin"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [
+        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
+        "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      ],
+      "accesses": [
+        {
+          "application": "CRM",
+          "role": "CRM-Admin",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
+        },
+        {
+          "application": "CRM",
+          "role": "CRM-Lecture",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Camille Roussel"
+        },
+        {
+          "application": "SIRH",
+          "role": "SIRH-Admin",
+          "criticality": "Élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "pbernard"
+        }
+      ]
+    },
+    {
+      "rank": 49,
       "identityId": "mmarechal",
       "displayName": "Manon Marechal",
       "identityType": "Employee",
@@ -3955,7 +3679,7 @@
       ]
     },
     {
-      "rank": 52,
+      "rank": 50,
       "identityId": "mriviere",
       "displayName": "Marion Riviere",
       "identityType": "Employee",
@@ -4019,7 +3743,108 @@
       ]
     },
     {
-      "rank": 53,
+      "rank": 51,
+      "identityId": "naubert",
+      "displayName": "Nicolas Aubert",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "IT",
+      "matching": "referentiel",
+      "accounts": [
+        "naubert"
+      ],
+      "inherentScore": 8,
+      "inherentLevel": "MEDIUM",
+      "residualScore": 4,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+2), Droit privilégié (+2)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 2,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "ITSM, SecOps"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 4,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "IT — Admin IT + Admin Sécurité"
+        },
+        {
+          "type": "PRIVILEGED_ACCESS",
+          "label": "Droit privilégié",
+          "points": 2,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv",
+            "Privileged_Account_Review.csv"
+          ],
+          "detail": "IT-Admin, Security-Admin"
+        }
+      ],
+      "exceptions": [
+        {
+          "rule": "IT — Admin IT + Admin Sécurité",
+          "state": "Active jusqu'au 2027-04-30",
+          "effect": "cumul ramené à 1 point",
+          "compensatingControl": "Journalisation des actions d'administration et revue mensuelle des journaux par le RSSI."
+        }
+      ],
+      "recommendations": [
+        "Justifier le rôle d'administration ou passer en accès juste-à-temps",
+        "Compte nominatif avec privilège : créer un compte d'administration dédié"
+      ],
+      "accesses": [
+        {
+          "application": "ITSM",
+          "role": "IT-Admin",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Pauline Renard"
+        },
+        {
+          "application": "ITSM",
+          "role": "IT-Standard",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Pauline Renard"
+        },
+        {
+          "application": "ITSM",
+          "role": "ITSM-ApprobateurChangement",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Pauline Renard"
+        },
+        {
+          "application": "SecOps",
+          "role": "Security-Admin",
+          "criticality": "Élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "Lucas Baron"
+        }
+      ]
+    },
+    {
+      "rank": 52,
       "identityId": "nhamon",
       "displayName": "Nadir Hamon",
       "identityType": "Employee",
@@ -4074,7 +3899,7 @@
       ]
     },
     {
-      "rank": 54,
+      "rank": 53,
       "identityId": "nperrin",
       "displayName": "Nicolas Perrin",
       "identityType": "Employee",
@@ -4138,7 +3963,7 @@
       ]
     },
     {
-      "rank": 55,
+      "rank": 54,
       "identityId": "obourgeois",
       "displayName": "Olivier Bourgeois",
       "identityType": "Employee",
@@ -4202,7 +4027,7 @@
       ]
     },
     {
-      "rank": 56,
+      "rank": 55,
       "identityId": "pdumont",
       "displayName": "Paul Dumont",
       "identityType": "Employee",
@@ -4266,7 +4091,7 @@
       ]
     },
     {
-      "rank": 57,
+      "rank": 56,
       "identityId": "rpoirier",
       "displayName": "Romain Poirier",
       "identityType": "Employee",
@@ -4330,7 +4155,7 @@
       ]
     },
     {
-      "rank": 58,
+      "rank": 57,
       "identityId": "scolin",
       "displayName": "Sarah Colin",
       "identityType": "Employee",
@@ -4394,7 +4219,7 @@
       ]
     },
     {
-      "rank": 59,
+      "rank": 58,
       "identityId": "sfontaine",
       "displayName": "sfontaine",
       "identityType": "Employee",
@@ -4458,7 +4283,7 @@
       ]
     },
     {
-      "rank": 60,
+      "rank": 59,
       "identityId": "slaporte",
       "displayName": "Stella Laporte",
       "identityType": "Employee",
@@ -4522,7 +4347,7 @@
       ]
     },
     {
-      "rank": 61,
+      "rank": 60,
       "identityId": "tlambert",
       "displayName": "Thomas Lambert",
       "identityType": "Employee",
@@ -4586,7 +4411,7 @@
       ]
     },
     {
-      "rank": 62,
+      "rank": 61,
       "identityId": "tnoel",
       "displayName": "tnoel",
       "identityType": "Employee",
@@ -4650,7 +4475,7 @@
       ]
     },
     {
-      "rank": 63,
+      "rank": 62,
       "identityId": "ttessier",
       "displayName": "Theo Tessier",
       "identityType": "Employee",
@@ -4705,7 +4530,7 @@
       ]
     },
     {
-      "rank": 64,
+      "rank": 63,
       "identityId": "vnavarro",
       "displayName": "Victor Navarro",
       "identityType": "Employee",
@@ -4760,7 +4585,7 @@
       ]
     },
     {
-      "rank": 65,
+      "rank": 64,
       "identityId": "ycollet",
       "displayName": "Yanis Collet",
       "identityType": "Employee",
@@ -4824,7 +4649,7 @@
       ]
     },
     {
-      "rank": 66,
+      "rank": 65,
       "identityId": "zpetit",
       "displayName": "Zoe Petit",
       "identityType": "Employee",
@@ -4897,7 +4722,7 @@
       ]
     },
     {
-      "rank": 67,
+      "rank": 66,
       "identityId": "eloiseau",
       "displayName": "Elodie Loiseau",
       "identityType": "Employee",
@@ -4959,7 +4784,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 67,
       "identityId": "old-user02",
       "displayName": "Ancien Utilisateur02",
       "identityType": "Unknown",
@@ -5014,7 +4839,7 @@
       ]
     },
     {
-      "rank": 69,
+      "rank": 68,
       "identityId": "agarcia",
       "displayName": "agarcia",
       "identityType": "Employee",
@@ -5066,7 +4891,7 @@
       ]
     },
     {
-      "rank": 70,
+      "rank": 69,
       "identityId": "ajacob",
       "displayName": "Ambre Jacob",
       "identityType": "Employee",
@@ -5109,7 +4934,7 @@
       ]
     },
     {
-      "rank": 71,
+      "rank": 70,
       "identityId": "droy",
       "displayName": "Damien Roy",
       "identityType": "Employee",
@@ -5161,7 +4986,7 @@
       ]
     },
     {
-      "rank": 72,
+      "rank": 71,
       "identityId": "fandre",
       "displayName": "fandre",
       "identityType": "Employee",
@@ -5204,7 +5029,7 @@
       ]
     },
     {
-      "rank": 73,
+      "rank": 72,
       "identityId": "grenaud",
       "displayName": "Guillaume Renaud",
       "identityType": "Employee",
@@ -5247,7 +5072,7 @@
       ]
     },
     {
-      "rank": 74,
+      "rank": 73,
       "identityId": "hcherif",
       "displayName": "Hamza Cherif",
       "identityType": "Employee",
@@ -5286,6 +5111,79 @@
           "revocationVerified": false,
           "revocationOverdue": false,
           "reviewer": "Lucas Baron"
+        }
+      ]
+    },
+    {
+      "rank": 74,
+      "identityId": "hlemoine",
+      "displayName": "hlemoine",
+      "identityType": "Employee",
+      "status": "Active",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "hlemoine"
+      ],
+      "inherentScore": 9,
+      "inherentLevel": "HIGH",
+      "residualScore": 2,
+      "level": "LOW",
+      "override": "",
+      "summary": "Application critique (+2)",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 2,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "ERP"
+        },
+        {
+          "type": "SOD",
+          "label": "Séparation des tâches",
+          "points": 4,
+          "residualPoints": 0,
+          "sources": [
+            "SoD_Violations.csv"
+          ],
+          "detail": "ERP — Admin ERP + accès Comptabilite"
+        },
+        {
+          "type": "PRIVILEGED_ACCESS",
+          "label": "Droit privilégié",
+          "points": 2,
+          "residualPoints": 0,
+          "sources": [
+            "CertificationCampaign.csv",
+            "Privileged_Account_Review.csv"
+          ],
+          "detail": "ERP-Admin"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [],
+      "accesses": [
+        {
+          "application": "Comptabilite",
+          "role": "Comptabilite-Standard",
+          "criticality": "Élevé",
+          "removed": false,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Jules Barre"
+        },
+        {
+          "application": "ERP",
+          "role": "ERP-Admin",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": true,
+          "revocationOverdue": false,
+          "reviewer": "rmoreau"
         }
       ]
     },

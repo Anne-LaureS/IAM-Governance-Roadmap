@@ -4,7 +4,7 @@
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
 les points qui restent à confirmer sont dans [Décisions](#décisions).
 
-> Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé au **16/12/2026**. Aucune donnée d'entreprise.
+> Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les révocations. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
 
 ## 1. Ce qui change
@@ -193,7 +193,7 @@ Niveaux proposés, et leur effet sur le lab :
 | Modéré | 6 à 8 | 19 |
 | Faible | 5 et moins | 64 |
 
-**Résultat du moteur** au 16/12 (effectifs ci-dessus, sur 92 identités). 9 révocations hors délai concernent
+**Résultat du moteur** au 16/12, avant les révocations (effectifs ci-dessus, sur 92 identités). 9 révocations hors délai concernent
 8 personnes. Risque résiduel inférieur au risque inhérent :
 
 | Personne | Inhérent | Résiduel |
@@ -208,6 +208,18 @@ Les causes : révocations vérifiées, retraits constatés par le relevé, et d�
 
 **Limites à écrire dans le mémoire** : les poids sont des choix, repris de la campagne, et non des mesures ;
 les seuils le sont aussi ; il n'existe pas encore d'historique par personne.
+
+### Effet des corrections, mesuré
+
+Les 9 révocations hors délai ont été appliquées dans l'AD le 16/12, puis l'annuaire relevé de nouveau
+(`releves/2026-12-16-2`) : 13 révocations vérifiées, 2 en attente, aucune hors délai.
+
+| | Critique | Élevé | Modéré | Faible | Hors délai |
+|---|---|---|---|---|---|
+| Avant | 4 | 5 | 19 | 64 | 9 |
+| Après | 1 | 1 | 18 | 72 | 0 |
+
+Restent `legacy-admin` (Critique d'office) et Jules Barre (Élevé, révocation due le 28/12).
 
 ## 6. Scénarios de test (Pester)
 
@@ -278,14 +290,14 @@ L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveu
 
 ### Mettre à jour après un nouveau relevé
 
-1. Dans IAM-Access-Recertification, créer `releves/AAAA-MM-JJ/` avec `Audit_Direct.csv` et
+1. Dans IAM-Access-Recertification, créer `releves/AAAA-MM-JJ/` (`AAAA-MM-JJ-2` pour un second relevé le même jour) avec `Audit_Direct.csv` et
    `Audit_ResolveNested.csv`, produits par l'audit de LDAP-App-Role-Audit (lecture seule).
 2. Vérifier les révocations contre ce relevé :
 
 ```powershell
 $r = '.\releves\AAAA-MM-JJ'
 .\Test-RemediationApplied.ps1 -AuditCsv "$r\Audit_ResolveNested.csv" -DirectAuditCsv "$r\Audit_Direct.csv" `
-    -ExecutionLogCsv .\Remediation_Execution_Log.csv -AsOf AAAA-MM-JJ -OutputCsv "$r\Remediation_Verification.csv"
+    -ExecutionLogCsv .\releves\Remediation_Execution_Log.csv -AsOf AAAA-MM-JJ -OutputCsv "$r\Remediation_Verification.csv"
 ```
 
 3. Ici, lancer `.\accessrisk\Get-IdentityRisk.ps1` : il prend le relevé le plus récent et ajoute un point à
@@ -295,8 +307,8 @@ $r = '.\releves\AAAA-MM-JJ'
 2. ~~Rapprochement des identités~~ : fait, avec ses tests (`tests/AccessRisk.Identities.Tests.ps1`).
 3. ~~Moteur, scénarios A à I, explications, `identity-risk.json`~~ : fait (`tests/AccessRisk.Engine.Tests.ps1`).
 4. ~~Interface : vue globale, classement, fiche~~ : fait, thème sombre et affichage étroit compris.
-5. ~~Analyse, remédiation~~ : fait. Reste à **mesurer l'effet des corrections** dans le lab : appliquer les
-   révocations en retard, relever l'annuaire, relancer le moteur.
+5. ~~Analyse, remédiation~~ : fait.
+6. ~~Mesurer l'effet des corrections~~ : fait, voir « Effet des corrections ».
 
 ## Décisions
 

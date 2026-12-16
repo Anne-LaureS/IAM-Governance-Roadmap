@@ -204,6 +204,7 @@ Describe 'Relevé daté de l''annuaire (jeu fictif)' {
 
 Describe 'Risque des identités du lab' -Skip:($missing.Count -gt 0) {
     BeforeAll {
+        $SourceRoot = Join-Path $Root '..\IAM-Access-Recertification'
         $out = Join-Path $TestDrive 'lab-risk.json'
         & $Engine -OutputPath $out -IdentitiesPath (Join-Path $TestDrive 'lab-id.json') 6> $null
         $produced = Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -220,7 +221,19 @@ Describe 'Risque des identités du lab' -Skip:($missing.Count -gt 0) {
         ($page | ConvertTo-Json -Depth 8 -Compress) | Should -BeExactly ($published | ConvertTo-Json -Depth 8 -Compress)
     }
 
-    It 'l''historique garde un seul point par date de relevé' {
+    It 'un second relevé le même jour ajoute un point au lieu d''écraser le premier' {
+        $releves = Join-Path $SourceRoot 'releves'
+        $first = @(Get-ChildItem $releves -Directory | Where-Object Name -match '^\d{4}-\d{2}-\d{2}$' | Sort-Object Name)[0]
+        $folder = Join-Path $TestDrive 'histo'
+        foreach ($path in $first.FullName, (Join-Path $releves "$($first.Name)-2")) {
+            & $Engine -OutputPath (Join-Path $folder 'r.json') -IdentitiesPath (Join-Path $folder 'id.json') -RelevePath $path 6> $null
+        }
+        $points = @(Get-Content (Join-Path $folder 'history.json') -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
+        @($points.releve) | Should -Be @($first.Name, "$($first.Name)-2")
+        @($points.asOf | Select-Object -Unique) | Should -Be @($first.Name)
+    }
+
+    It 'l''historique garde un seul point par relevé' {
         & $Engine -OutputPath $out -IdentitiesPath (Join-Path $TestDrive 'lab-id.json') 6> $null
         $points = @(Get-Content (Join-Path $TestDrive 'history.json') -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
         $points.Count | Should -Be 1
