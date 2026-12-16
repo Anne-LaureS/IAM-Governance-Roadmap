@@ -56,17 +56,19 @@ flowchart LR
 
 ### Avant / après : l'effet des corrections
 
-Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en six temps, avec un nouveau relevé
+Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en sept temps, avec un nouveau relevé
 de l'annuaire après chacun. Personnes fictives du lab.
 
-| Sur 92 identités | Au départ | Après les 9 révocations | Après `legacy-admin` | Après Jules Barre et Sabrina Lopes | Après 3 comptes partis | Après le compte de test | Après le passage en JIT |
-|---|---|---|---|---|---|---|---|
-| Critiques | 4 | 1 | 0 | 0 | 0 | 0 | **0** |
-| Élevées | 5 | 1 | 1 | 0 | 0 | 0 | **0** |
-| Modérées | 19 | 18 | 18 | 17 | 14 | 13 | 12 |
-| Faibles | 64 | 72 | 73 | 75 | 78 | 79 | 80 |
-| Révocations hors délai | 9 | 0 | 0 | 0 | 0 | 0 | **0** |
-| Accès dans l'annuaire | 171 | 162 | 161 | 159 | 156 | 155 | 154 |
+| Sur 92 identités, après chaque étape | Critiques | Élevées | Modérées | Faibles | Révocations hors délai | Accès dans l'annuaire |
+|---|---|---|---|---|---|---|
+| Au départ | 4 | 5 | 19 | 64 | 9 | 171 |
+| 1. Les 9 révocations en retard | 1 | 1 | 18 | 72 | 0 | 162 |
+| 2. `legacy-admin` | 0 | 1 | 18 | 73 | 0 | 161 |
+| 3. Jules Barre et Sabrina Lopes | 0 | 0 | 17 | 75 | 0 | 159 |
+| 4. Trois comptes de personnes parties | 0 | 0 | 14 | 78 | 0 | 156 |
+| 5. Le compte de test | 0 | 0 | 13 | 79 | 0 | 155 |
+| 6. Passage en juste-à-temps | 0 | 0 | 12 | 80 | 0 | 154 |
+| 7. 61 accès jamais revus | **0** | **0** | **9** | **83** | **0** | **93** |
 
 1. Les 9 révocations hors délai, avec [`Invoke-Revocation.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Invoke-Revocation.ps1).
 2. Le compte orphelin `legacy-admin`, retiré de son rôle d'administration puis désactivé, avec
@@ -79,6 +81,10 @@ de l'annuaire après chacun. Personnes fictives du lab.
 6. Un rôle d'administration permanent sur `CoreBanking` (`adm-cbonnin`), remplacé par un accès
    [juste-à-temps](https://github.com/Anne-LaureS/IAM-JIT-PAM#-remplacer-un-privil%C3%A8ge-permanent) : le besoin reste
    servi, le privilège ne dure plus.
+7. 61 accès que personne n'avait revus sur des applications très sensibles ou à privilège : la révocation par défaut
+   prévue à la clôture de la campagne, appliquée aux utilisateurs courants puis vérifiée ligne par ligne. Les rôles
+   d'administration, les comptes de service et l'accès sous dérogation en sont exclus. Contrepartie : 12 rôles métier
+   n'ont plus de titulaire tant qu'un accès n'est pas redemandé.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -245,7 +251,7 @@ révocation décidée l'emporte quand elle est plus courte, même pour un risque
 
 **Limites :** ces délais sont une règle de gouvernance proposée pour le lab. Le dépassement n'est constaté qu'à un
 nouveau relevé, avec une date au jour près (48 heures comptent pour deux jours), et AccessRisk ne relance personne.
-Sept relevés le même jour démontrent la boucle, pas un suivi dans la durée.
+Huit relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 
 ## 📊 Indicateurs (KPIs)
 
