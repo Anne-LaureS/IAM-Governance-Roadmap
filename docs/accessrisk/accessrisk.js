@@ -14,14 +14,15 @@
   ids.forEach(function (i) { byId[i.identityId] = i; });
   var filters = { q: "", level: "", factor: "", app: "" };
 
+  function french(text) { return String(text).replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1"); }
   function el(tag, attrs, children) {
     var svg = /^(svg|circle|path|text|line|polyline)$/.test(tag);
     var node = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
       // Les textes du moteur portent des dates ISO : elles sont affichées au format français.
-      if (k === "text") node.textContent = String(attrs[k]).replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1"); else node.setAttribute(k, attrs[k]);
+      if (k === "text") node.textContent = french(attrs[k]); else node.setAttribute(k, attrs[k]);
     });
-    (children || []).forEach(function (c) { if (c) node.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    (children || []).forEach(function (c) { if (c) node.appendChild(typeof c === "string" ? document.createTextNode(french(c)) : c); });
     return node;
   }
   function card(title, children, cls) {
