@@ -14,8 +14,8 @@
     "byLevel": {
       "CRITICAL": 0,
       "HIGH": 0,
-      "MEDIUM": 17,
-      "LOW": 75
+      "MEDIUM": 14,
+      "LOW": 78
     },
     "sodViolations": 21,
     "privilegedAtRisk": 0,
@@ -144,229 +144,6 @@
     },
     {
       "rank": 2,
-      "identityId": "former-employee",
-      "displayName": "Ancien Collaborateur (former-employee)",
-      "identityType": "Employee",
-      "status": "Left",
-      "department": "",
-      "matching": "referentiel",
-      "accounts": [
-        "former-employee"
-      ],
-      "inherentScore": 7,
-      "inherentLevel": "MEDIUM",
-      "residualScore": 7,
-      "level": "MEDIUM",
-      "override": "",
-      "levelSince": "2026-12-16",
-      "levelDueDate": "2027-01-15",
-      "dueDate": "2027-01-15",
-      "delayOverdue": false,
-      "decider": "Propriétaire de l'application",
-      "summary": "Compte à risque (+3), Application critique (+3), Recertification non faite (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "Monetique, Paiements-SEPA"
-        },
-        {
-          "type": "ACCOUNT_RISK",
-          "label": "Compte à risque",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "Dormant_Accounts.csv"
-          ],
-          "detail": "Leaver encore actif"
-        },
-        {
-          "type": "RECERTIFICATION_PENDING",
-          "label": "Recertification non faite",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "Untreated_Actions.csv"
-          ],
-          "detail": "1 accès Très élevé non revus"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Désactiver le compte et retirer ses accès (départ)",
-        "Faire revoir les accès par leur propriétaire"
-      ],
-      "accesses": [
-        {
-          "application": "Monetique",
-          "role": "Monetique-Legacy-Operateur",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Hector Bertin"
-        },
-        {
-          "application": "Paiements-SEPA",
-          "role": "Paiements-Validateur",
-          "criticality": "Très élevé",
-          "removed": true,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Marion Riviere"
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "identityId": "old-user01",
-      "displayName": "Ancien Utilisateur01",
-      "identityType": "Unknown",
-      "status": "Unknown",
-      "department": "",
-      "matching": "a_revoir",
-      "accounts": [
-        "old-user01"
-      ],
-      "inherentScore": 7,
-      "inherentLevel": "MEDIUM",
-      "residualScore": 7,
-      "level": "MEDIUM",
-      "override": "",
-      "levelSince": "2026-12-16",
-      "levelDueDate": "2027-01-15",
-      "dueDate": "2027-01-15",
-      "delayOverdue": false,
-      "decider": "Propriétaire de l'application",
-      "summary": "Compte à risque (+3), Application critique (+3), Recertification non faite (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "Credit"
-        },
-        {
-          "type": "ACCOUNT_RISK",
-          "label": "Compte à risque",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "Dormant_Accounts.csv"
-          ],
-          "detail": "Désactivé avec accès, Orphelin"
-        },
-        {
-          "type": "RECERTIFICATION_PENDING",
-          "label": "Recertification non faite",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "Untreated_Actions.csv"
-          ],
-          "detail": "1 accès Très élevé non revus"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Désigner un propriétaire ou désactiver le compte",
-        "Retirer les accès du compte désactivé",
-        "Faire revoir les accès par leur propriétaire"
-      ],
-      "accesses": [
-        {
-          "application": "Credit",
-          "role": "Credit-Consultation",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Maxime Chevalier"
-        }
-      ]
-    },
-    {
-      "rank": 4,
-      "identityId": "stagiaire-2023",
-      "displayName": "Stagiaire Conformite2023 (stagiaire-2023)",
-      "identityType": "Employee",
-      "status": "Left",
-      "department": "",
-      "matching": "referentiel",
-      "accounts": [
-        "stagiaire-2023"
-      ],
-      "inherentScore": 7,
-      "inherentLevel": "MEDIUM",
-      "residualScore": 7,
-      "level": "MEDIUM",
-      "override": "",
-      "levelSince": "2026-12-16",
-      "levelDueDate": "2027-01-15",
-      "dueDate": "2027-01-15",
-      "delayOverdue": false,
-      "decider": "Propriétaire de l'application",
-      "summary": "Compte à risque (+3), Application critique (+3), Recertification non faite (+1)",
-      "factors": [
-        {
-          "type": "APP_CRITICALITY",
-          "label": "Application critique",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "CertificationCampaign.csv"
-          ],
-          "detail": "KYC-LCBFT"
-        },
-        {
-          "type": "ACCOUNT_RISK",
-          "label": "Compte à risque",
-          "points": 3,
-          "residualPoints": 3,
-          "sources": [
-            "Dormant_Accounts.csv"
-          ],
-          "detail": "Leaver encore actif"
-        },
-        {
-          "type": "RECERTIFICATION_PENDING",
-          "label": "Recertification non faite",
-          "points": 1,
-          "residualPoints": 1,
-          "sources": [
-            "Untreated_Actions.csv"
-          ],
-          "detail": "1 accès Très élevé non revus"
-        }
-      ],
-      "exceptions": [],
-      "recommendations": [
-        "Désactiver le compte et retirer ses accès (départ)",
-        "Faire revoir les accès par leur propriétaire"
-      ],
-      "accesses": [
-        {
-          "application": "KYC-LCBFT",
-          "role": "KYC-Consultation",
-          "criticality": "Très élevé",
-          "removed": false,
-          "revocationVerified": false,
-          "revocationOverdue": false,
-          "reviewer": "Sofia Brunet"
-        }
-      ]
-    },
-    {
-      "rank": 5,
       "identityId": "test-user",
       "displayName": "Compte Test",
       "identityType": "Unknown",
@@ -437,7 +214,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 3,
       "identityId": "adm-cbonnin",
       "displayName": "Christophe Bonnin",
       "identityType": "Employee",
@@ -509,7 +286,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 4,
       "identityId": "adm-kdupuis",
       "displayName": "Karine Dupuis",
       "identityType": "Employee",
@@ -581,7 +358,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 5,
       "identityId": "adm-lroux",
       "displayName": "Laurent Roux",
       "identityType": "Employee",
@@ -653,7 +430,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 6,
       "identityId": "adm-mfabre",
       "displayName": "Mathieu Fabre",
       "identityType": "Employee",
@@ -725,7 +502,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 7,
       "identityId": "adm-pmartel",
       "displayName": "Pierre Martel",
       "identityType": "Employee",
@@ -797,7 +574,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 8,
       "identityId": "adm-snguyen",
       "displayName": "Sophie Nguyen",
       "identityType": "Employee",
@@ -869,7 +646,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 9,
       "identityId": "gfleury",
       "displayName": "Gaspard Fleury",
       "identityType": "Employee",
@@ -985,7 +762,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 10,
       "identityId": "lbaron",
       "displayName": "Lucas Baron",
       "identityType": "Employee",
@@ -1067,7 +844,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 11,
       "identityId": "lgaillard",
       "displayName": "Lucie Gaillard",
       "identityType": "Employee",
@@ -1167,7 +944,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 12,
       "identityId": "mkaci",
       "displayName": "Mehdi Kaci",
       "identityType": "Employee",
@@ -1267,7 +1044,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 13,
       "identityId": "rmoreau",
       "displayName": "rmoreau",
       "identityType": "Employee",
@@ -1349,7 +1126,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 14,
       "identityId": "sbrunet",
       "displayName": "Sofia Brunet",
       "identityType": "Employee",
@@ -1429,7 +1206,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 15,
       "identityId": "jmasson",
       "displayName": "Julie Masson",
       "identityType": "Employee",
@@ -1537,7 +1314,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 16,
       "identityId": "mchevalier",
       "displayName": "Maxime Chevalier",
       "identityType": "Employee",
@@ -1636,7 +1413,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 17,
       "identityId": "acolas",
       "displayName": "Arthur Colas",
       "identityType": "Employee",
@@ -1707,7 +1484,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 18,
       "identityId": "adelmas",
       "displayName": "Amelie Delmas",
       "identityType": "Employee",
@@ -1776,7 +1553,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 19,
       "identityId": "adm-ebarbier",
       "displayName": "Etienne Barbier",
       "identityType": "Employee",
@@ -1837,7 +1614,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 20,
       "identityId": "afontaine",
       "displayName": "Alice Fontaine",
       "identityType": "Employee",
@@ -1897,7 +1674,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 21,
       "identityId": "aleclerc",
       "displayName": "Alix Leclerc",
       "identityType": "Employee",
@@ -2002,7 +1779,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 22,
       "identityId": "amaillard",
       "displayName": "Alexis Maillard",
       "identityType": "Employee",
@@ -2062,7 +1839,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 23,
       "identityId": "bcaron",
       "displayName": "Bertrand Caron",
       "identityType": "Employee",
@@ -2124,7 +1901,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 24,
       "identityId": "bhenry",
       "displayName": "Bastien Henry",
       "identityType": "Employee",
@@ -2249,7 +2026,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 25,
       "identityId": "bvasseur",
       "displayName": "Baptiste Vasseur",
       "identityType": "Employee",
@@ -2354,7 +2131,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 26,
       "identityId": "cbenali",
       "displayName": "cbenali",
       "identityType": "Employee",
@@ -2416,7 +2193,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 27,
       "identityId": "cdurand",
       "displayName": "Cecile Durand",
       "identityType": "Employee",
@@ -2524,7 +2301,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 28,
       "identityId": "cmarchand",
       "displayName": "Chloe Marchand",
       "identityType": "Employee",
@@ -2593,7 +2370,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 29,
       "identityId": "cpicard",
       "displayName": "Clara Picard",
       "identityType": "Employee",
@@ -2662,7 +2439,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 30,
       "identityId": "croussel",
       "displayName": "Camille Roussel",
       "identityType": "Employee",
@@ -2740,7 +2517,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 31,
       "identityId": "dfabre",
       "displayName": "David Fabre",
       "identityType": "Employee",
@@ -2828,7 +2605,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 32,
       "identityId": "ebonnet",
       "displayName": "Emma Bonnet",
       "identityType": "Employee",
@@ -2897,7 +2674,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 33,
       "identityId": "eriou",
       "displayName": "Enzo Riou",
       "identityType": "Employee",
@@ -2994,7 +2771,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 34,
       "identityId": "hbertin",
       "displayName": "Hector Bertin",
       "identityType": "Employee",
@@ -3054,7 +2831,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 35,
       "identityId": "hguerin",
       "displayName": "Hugo Guerin",
       "identityType": "Employee",
@@ -3123,7 +2900,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 36,
       "identityId": "ividal",
       "displayName": "Ines Vidal",
       "identityType": "Employee",
@@ -3192,7 +2969,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 37,
       "identityId": "jbarre",
       "displayName": "Jules Barre",
       "identityType": "Employee",
@@ -3280,7 +3057,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 38,
       "identityId": "jdupont",
       "displayName": "jdupont",
       "identityType": "Employee",
@@ -3361,7 +3138,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 39,
       "identityId": "jmoulin",
       "displayName": "Jade Moulin",
       "identityType": "Employee",
@@ -3421,7 +3198,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 40,
       "identityId": "kdiallo",
       "displayName": "kdiallo",
       "identityType": "Employee",
@@ -3490,7 +3267,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 41,
       "identityId": "kmeyer",
       "displayName": "Karl Meyer",
       "identityType": "Employee",
@@ -3550,7 +3327,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 42,
       "identityId": "lcarpentier",
       "displayName": "Laura Carpentier",
       "identityType": "Employee",
@@ -3610,7 +3387,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 43,
       "identityId": "lrousseau",
       "displayName": "lrousseau",
       "identityType": "Employee",
@@ -3700,7 +3477,7 @@
       ]
     },
     {
-      "rank": 47,
+      "rank": 44,
       "identityId": "mmarechal",
       "displayName": "Manon Marechal",
       "identityType": "Employee",
@@ -3769,7 +3546,7 @@
       ]
     },
     {
-      "rank": 48,
+      "rank": 45,
       "identityId": "mriviere",
       "displayName": "Marion Riviere",
       "identityType": "Employee",
@@ -3838,7 +3615,7 @@
       ]
     },
     {
-      "rank": 49,
+      "rank": 46,
       "identityId": "naubert",
       "displayName": "Nicolas Aubert",
       "identityType": "Employee",
@@ -3944,7 +3721,7 @@
       ]
     },
     {
-      "rank": 50,
+      "rank": 47,
       "identityId": "nhamon",
       "displayName": "Nadir Hamon",
       "identityType": "Employee",
@@ -4004,7 +3781,7 @@
       ]
     },
     {
-      "rank": 51,
+      "rank": 48,
       "identityId": "nperrin",
       "displayName": "Nicolas Perrin",
       "identityType": "Employee",
@@ -4073,7 +3850,7 @@
       ]
     },
     {
-      "rank": 52,
+      "rank": 49,
       "identityId": "obourgeois",
       "displayName": "Olivier Bourgeois",
       "identityType": "Employee",
@@ -4142,7 +3919,7 @@
       ]
     },
     {
-      "rank": 53,
+      "rank": 50,
       "identityId": "pdumont",
       "displayName": "Paul Dumont",
       "identityType": "Employee",
@@ -4211,7 +3988,7 @@
       ]
     },
     {
-      "rank": 54,
+      "rank": 51,
       "identityId": "rpoirier",
       "displayName": "Romain Poirier",
       "identityType": "Employee",
@@ -4280,7 +4057,7 @@
       ]
     },
     {
-      "rank": 55,
+      "rank": 52,
       "identityId": "scolin",
       "displayName": "Sarah Colin",
       "identityType": "Employee",
@@ -4349,7 +4126,7 @@
       ]
     },
     {
-      "rank": 56,
+      "rank": 53,
       "identityId": "sfontaine",
       "displayName": "sfontaine",
       "identityType": "Employee",
@@ -4418,7 +4195,7 @@
       ]
     },
     {
-      "rank": 57,
+      "rank": 54,
       "identityId": "slaporte",
       "displayName": "Stella Laporte",
       "identityType": "Employee",
@@ -4487,7 +4264,7 @@
       ]
     },
     {
-      "rank": 58,
+      "rank": 55,
       "identityId": "tlambert",
       "displayName": "Thomas Lambert",
       "identityType": "Employee",
@@ -4556,7 +4333,7 @@
       ]
     },
     {
-      "rank": 59,
+      "rank": 56,
       "identityId": "tnoel",
       "displayName": "tnoel",
       "identityType": "Employee",
@@ -4625,7 +4402,7 @@
       ]
     },
     {
-      "rank": 60,
+      "rank": 57,
       "identityId": "ttessier",
       "displayName": "Theo Tessier",
       "identityType": "Employee",
@@ -4685,7 +4462,7 @@
       ]
     },
     {
-      "rank": 61,
+      "rank": 58,
       "identityId": "vnavarro",
       "displayName": "Victor Navarro",
       "identityType": "Employee",
@@ -4745,7 +4522,7 @@
       ]
     },
     {
-      "rank": 62,
+      "rank": 59,
       "identityId": "ycollet",
       "displayName": "Yanis Collet",
       "identityType": "Employee",
@@ -4814,7 +4591,7 @@
       ]
     },
     {
-      "rank": 63,
+      "rank": 60,
       "identityId": "zpetit",
       "displayName": "Zoe Petit",
       "identityType": "Employee",
@@ -4892,7 +4669,7 @@
       ]
     },
     {
-      "rank": 64,
+      "rank": 61,
       "identityId": "eloiseau",
       "displayName": "Elodie Loiseau",
       "identityType": "Employee",
@@ -4959,7 +4736,7 @@
       ]
     },
     {
-      "rank": 65,
+      "rank": 62,
       "identityId": "old-user02",
       "displayName": "Ancien Utilisateur02",
       "identityType": "Unknown",
@@ -5019,7 +4796,7 @@
       ]
     },
     {
-      "rank": 66,
+      "rank": 63,
       "identityId": "agarcia",
       "displayName": "agarcia",
       "identityType": "Employee",
@@ -5076,7 +4853,7 @@
       ]
     },
     {
-      "rank": 67,
+      "rank": 64,
       "identityId": "ajacob",
       "displayName": "Ambre Jacob",
       "identityType": "Employee",
@@ -5124,7 +4901,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 65,
       "identityId": "droy",
       "displayName": "Damien Roy",
       "identityType": "Employee",
@@ -5181,7 +4958,7 @@
       ]
     },
     {
-      "rank": 69,
+      "rank": 66,
       "identityId": "fandre",
       "displayName": "fandre",
       "identityType": "Employee",
@@ -5229,7 +5006,7 @@
       ]
     },
     {
-      "rank": 70,
+      "rank": 67,
       "identityId": "grenaud",
       "displayName": "Guillaume Renaud",
       "identityType": "Employee",
@@ -5277,7 +5054,7 @@
       ]
     },
     {
-      "rank": 71,
+      "rank": 68,
       "identityId": "hcherif",
       "displayName": "Hamza Cherif",
       "identityType": "Employee",
@@ -5325,7 +5102,7 @@
       ]
     },
     {
-      "rank": 72,
+      "rank": 69,
       "identityId": "hlemoine",
       "displayName": "hlemoine",
       "identityType": "Employee",
@@ -5403,7 +5180,7 @@
       ]
     },
     {
-      "rank": 73,
+      "rank": 70,
       "identityId": "imercier",
       "displayName": "Ines Mercier",
       "identityType": "Employee",
@@ -5451,7 +5228,7 @@
       ]
     },
     {
-      "rank": 74,
+      "rank": 71,
       "identityId": "jroche",
       "displayName": "Julien Roche",
       "identityType": "Employee",
@@ -5499,7 +5276,7 @@
       ]
     },
     {
-      "rank": 75,
+      "rank": 72,
       "identityId": "lfaure",
       "displayName": "Lena Faure",
       "identityType": "Employee",
@@ -5547,7 +5324,7 @@
       ]
     },
     {
-      "rank": 76,
+      "rank": 73,
       "identityId": "mleroy",
       "displayName": "Mathis Leroy",
       "identityType": "Employee",
@@ -5604,7 +5381,7 @@
       ]
     },
     {
-      "rank": 77,
+      "rank": 74,
       "identityId": "mmartin",
       "displayName": "mmartin",
       "identityType": "Employee",
@@ -5661,7 +5438,7 @@
       ]
     },
     {
-      "rank": 78,
+      "rank": 75,
       "identityId": "nfaure",
       "displayName": "Nadia Faure",
       "identityType": "Employee",
@@ -5709,7 +5486,7 @@
       ]
     },
     {
-      "rank": 79,
+      "rank": 76,
       "identityId": "pbernard",
       "displayName": "pbernard",
       "identityType": "Employee",
@@ -5766,7 +5543,7 @@
       ]
     },
     {
-      "rank": 80,
+      "rank": 77,
       "identityId": "prenard",
       "displayName": "Pauline Renard",
       "identityType": "Employee",
@@ -5823,7 +5600,7 @@
       ]
     },
     {
-      "rank": 81,
+      "rank": 78,
       "identityId": "slopes",
       "displayName": "Sabrina Lopes",
       "identityType": "Employee",
@@ -5899,7 +5676,7 @@
       ]
     },
     {
-      "rank": 82,
+      "rank": 79,
       "identityId": "vlefevre",
       "displayName": "vlefevre",
       "identityType": "Employee",
@@ -5947,7 +5724,7 @@
       ]
     },
     {
-      "rank": 83,
+      "rank": 80,
       "identityId": "wroux",
       "displayName": "wroux",
       "identityType": "Employee",
@@ -5995,7 +5772,7 @@
       ]
     },
     {
-      "rank": 84,
+      "rank": 81,
       "identityId": "compte-perso",
       "displayName": "compte-perso",
       "identityType": "Employee",
@@ -6035,7 +5812,7 @@
       "accesses": []
     },
     {
-      "rank": 85,
+      "rank": 82,
       "identityId": "nleroy",
       "displayName": "nleroy",
       "identityType": "Employee",
@@ -6083,7 +5860,7 @@
       ]
     },
     {
-      "rank": 86,
+      "rank": 83,
       "identityId": "opetit",
       "displayName": "opetit",
       "identityType": "Employee",
@@ -6131,7 +5908,7 @@
       ]
     },
     {
-      "rank": 87,
+      "rank": 84,
       "identityId": "tgirard",
       "displayName": "tgirard",
       "identityType": "Employee",
@@ -6179,7 +5956,7 @@
       ]
     },
     {
-      "rank": 88,
+      "rank": 85,
       "identityId": "ymichel",
       "displayName": "ymichel",
       "identityType": "Employee",
@@ -6227,7 +6004,74 @@
       ]
     },
     {
-      "rank": 89,
+      "rank": 86,
+      "identityId": "former-employee",
+      "displayName": "Ancien Collaborateur (former-employee)",
+      "identityType": "Employee",
+      "status": "Left",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "former-employee"
+      ],
+      "inherentScore": 6,
+      "inherentLevel": "MEDIUM",
+      "residualScore": 0,
+      "level": "LOW",
+      "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
+      "summary": "Aucun facteur de risque relevé",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 0,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "Monetique, Paiements-SEPA"
+        },
+        {
+          "type": "ACCOUNT_RISK",
+          "label": "Compte à risque",
+          "points": 3,
+          "residualPoints": 0,
+          "sources": [
+            "Dormant_Accounts.csv"
+          ],
+          "detail": "Leaver encore actif"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [],
+      "accesses": [
+        {
+          "application": "Monetique",
+          "role": "Monetique-Legacy-Operateur",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Hector Bertin"
+        },
+        {
+          "application": "Paiements-SEPA",
+          "role": "Paiements-Validateur",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Marion Riviere"
+        }
+      ]
+    },
+    {
+      "rank": 87,
       "identityId": "kbenatia",
       "displayName": "Karim Benatia",
       "identityType": "Employee",
@@ -6254,7 +6098,7 @@
       "accesses": []
     },
     {
-      "rank": 90,
+      "rank": 88,
       "identityId": "legacy-admin",
       "displayName": "Legacy Admin",
       "identityType": "Unknown",
@@ -6323,7 +6167,7 @@
       ]
     },
     {
-      "rank": 91,
+      "rank": 89,
       "identityId": "llemaire",
       "displayName": "Lea Lemaire",
       "identityType": "Employee",
@@ -6350,7 +6194,65 @@
       "accesses": []
     },
     {
-      "rank": 92,
+      "rank": 90,
+      "identityId": "old-user01",
+      "displayName": "Ancien Utilisateur01",
+      "identityType": "Unknown",
+      "status": "Unknown",
+      "department": "",
+      "matching": "a_revoir",
+      "accounts": [
+        "old-user01"
+      ],
+      "inherentScore": 6,
+      "inherentLevel": "MEDIUM",
+      "residualScore": 0,
+      "level": "LOW",
+      "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
+      "summary": "Aucun facteur de risque relevé",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 0,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "Credit"
+        },
+        {
+          "type": "ACCOUNT_RISK",
+          "label": "Compte à risque",
+          "points": 3,
+          "residualPoints": 0,
+          "sources": [
+            "Dormant_Accounts.csv"
+          ],
+          "detail": "Désactivé avec accès, Orphelin"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [],
+      "accesses": [
+        {
+          "application": "Credit",
+          "role": "Credit-Consultation",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Maxime Chevalier"
+        }
+      ]
+    },
+    {
+      "rank": 91,
       "identityId": "ozimmer",
       "displayName": "Oceane Zimmer",
       "identityType": "Employee",
@@ -6375,6 +6277,64 @@
       "exceptions": [],
       "recommendations": [],
       "accesses": []
+    },
+    {
+      "rank": 92,
+      "identityId": "stagiaire-2023",
+      "displayName": "Stagiaire Conformite2023 (stagiaire-2023)",
+      "identityType": "Employee",
+      "status": "Left",
+      "department": "",
+      "matching": "referentiel",
+      "accounts": [
+        "stagiaire-2023"
+      ],
+      "inherentScore": 6,
+      "inherentLevel": "MEDIUM",
+      "residualScore": 0,
+      "level": "LOW",
+      "override": "",
+      "levelSince": "2026-12-16",
+      "levelDueDate": "",
+      "dueDate": "",
+      "delayOverdue": false,
+      "decider": "Responsable hiérarchique",
+      "summary": "Aucun facteur de risque relevé",
+      "factors": [
+        {
+          "type": "APP_CRITICALITY",
+          "label": "Application critique",
+          "points": 3,
+          "residualPoints": 0,
+          "sources": [
+            "CertificationCampaign.csv"
+          ],
+          "detail": "KYC-LCBFT"
+        },
+        {
+          "type": "ACCOUNT_RISK",
+          "label": "Compte à risque",
+          "points": 3,
+          "residualPoints": 0,
+          "sources": [
+            "Dormant_Accounts.csv"
+          ],
+          "detail": "Leaver encore actif"
+        }
+      ],
+      "exceptions": [],
+      "recommendations": [],
+      "accesses": [
+        {
+          "application": "KYC-LCBFT",
+          "role": "KYC-Consultation",
+          "criticality": "Très élevé",
+          "removed": true,
+          "revocationVerified": false,
+          "revocationOverdue": false,
+          "reviewer": "Sofia Brunet"
+        }
+      ]
     }
   ]
 }

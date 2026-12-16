@@ -56,23 +56,25 @@ flowchart LR
 
 ### Avant / après : l'effet des corrections
 
-Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en trois temps, avec un nouveau relevé
+Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en quatre temps, avec un nouveau relevé
 de l'annuaire après chacun. Personnes fictives du lab.
 
-| Sur 92 identités | Au départ | Après les 9 révocations | Après `legacy-admin` | Après Jules Barre et Sabrina Lopes |
-|---|---|---|---|---|
-| Critiques | 4 | 1 | 0 | **0** |
-| Élevées | 5 | 1 | 1 | **0** |
-| Modérées | 19 | 18 | 18 | 17 |
-| Faibles | 64 | 72 | 73 | 75 |
-| Révocations hors délai | 9 | 0 | 0 | **0** |
-| Accès dans l'annuaire | 171 | 162 | 161 | 159 |
+| Sur 92 identités | Au départ | Après les 9 révocations | Après `legacy-admin` | Après Jules Barre et Sabrina Lopes | Après 3 comptes partis |
+|---|---|---|---|---|---|
+| Critiques | 4 | 1 | 0 | 0 | **0** |
+| Élevées | 5 | 1 | 1 | 0 | **0** |
+| Modérées | 19 | 18 | 18 | 17 | 14 |
+| Faibles | 64 | 72 | 73 | 75 | 78 |
+| Révocations hors délai | 9 | 0 | 0 | 0 | **0** |
+| Accès dans l'annuaire | 171 | 162 | 161 | 159 | 156 |
 
 1. Les 9 révocations hors délai, avec [`Invoke-Revocation.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Invoke-Revocation.ps1).
 2. Le compte orphelin `legacy-admin`, retiré de son rôle d'administration puis désactivé, avec
    [`Disable-OrphanAccount.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Disable-OrphanAccount.ps1).
 3. Les deux cumuls SoD dont le délai de traitement était dépassé, levés en appliquant sans attendre le retrait déjà
    décidé (`Invoke-Revocation.ps1 -Person`).
+4. Trois comptes de personnes parties qui gardaient un accès sur une application très sensible (`former-employee`,
+   `stagiaire-2023`, `old-user01`) : rôle retiré et compte désactivé.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -239,7 +241,7 @@ révocation décidée l'emporte quand elle est plus courte, même pour un risque
 
 **Limites :** ces délais sont une règle de gouvernance proposée pour le lab. Le dépassement n'est constaté qu'à un
 nouveau relevé, avec une date au jour près (48 heures comptent pour deux jours), et AccessRisk ne relance personne.
-Quatre relevés le même jour démontrent la boucle, pas un suivi dans la durée.
+Cinq relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 
 ## 📊 Indicateurs (KPIs)
 

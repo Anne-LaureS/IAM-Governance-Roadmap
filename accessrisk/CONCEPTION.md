@@ -223,6 +223,7 @@ Les 9 révocations hors délai ont été appliquées dans l'AD le 16/12, puis l'
 | Après les révocations | 1 | 1 | 18 | 72 | 0 |
 | Après `legacy-admin` | 0 | 1 | 18 | 73 | 0 |
 | Après Jules Barre et Sabrina Lopes | 0 | 0 | 17 | 75 | 0 |
+| Après 3 comptes partis | 0 | 0 | 14 | 78 | 0 |
 
 `legacy-admin`, orphelin, a été retiré de son rôle puis désactivé (`releves/2026-12-16-3`, avec l'inventaire des
 comptes désactivés).
@@ -230,6 +231,9 @@ comptes désactivés).
 Les délais suivis par le moteur ont alors signalé Jules Barre et Sabrina Lopes : un cumul SoD validé, à traiter les 29/11
 et 03/12, toujours présent. Le retrait de `Comptabilite-Approbateur`, déjà décidé par la campagne, a été appliqué aux deux
 (`releves/2026-12-16-4`) : 15 révocations vérifiées, aucune en attente, aucun délai dépassé.
+
+Enfin, `former-employee`, `stagiaire-2023` et `old-user01` ont perdu leur dernier rôle et sont désactivés
+(`releves/2026-12-16-5`) : leur risque tombe à zéro.
 
 ## Échéances de traitement
 
