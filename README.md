@@ -240,7 +240,7 @@ n'exige qu'un facteur, un écart volontaire pour vérifier que le contrôle le d
 Répartition de la campagne de l'instantané « Archétypes complets » (177 lignes) :
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"pie1":"#2da44e","pie2":"#e5534b","pie3":"#adb5bd","pieTitleTextColor":"#6e7781","pieSectionTextColor":"#1f2328","pieLegendTextColor":"#6e7781","pieStrokeColor":"#ffffff","pieOuterStrokeColor":"#ffffff","pieStrokeWidth":"2px","pieOpacity":"1"}}}%%
+%%{init: {"theme":"base","themeVariables":{"pie1":"#17bfa0","pie2":"#f85c6f","pie3":"#f89c18","pieTitleTextColor":"#6e7781","pieSectionTextColor":"#1f2328","pieLegendTextColor":"#6e7781","pieStrokeColor":"#ffffff","pieOuterStrokeColor":"#ffffff","pieStrokeWidth":"2px","pieOpacity":"1"}}}%%
 pie title Décisions de la campagne de recertification
     "Approuvé (14)" : 14
     "Révoqué (15)" : 15
