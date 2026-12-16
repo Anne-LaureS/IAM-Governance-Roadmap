@@ -283,5 +283,5 @@ L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveu
 |---|---|---|
 | Calcul A, B ou C | **C**, chaque facteur compté une fois | 16/12 |
 | `legacy-admin` (orphelin, rôle d'administration) | **Critique** d'office | 16/12 |
-| Révocation hors délai | **+2**, une fois par personne | 16/12 |
+| Révocation hors délai | **+2**, une fois par personne | — (appliqué, à confirmer) |
 | Points et seuils de la section 5 | appliqués par le moteur, à confirmer | — |
