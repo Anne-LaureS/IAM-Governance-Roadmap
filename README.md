@@ -174,14 +174,60 @@ de l'audit d'accès.
 | Équipe IAM | Pilotage du planning, animation du comité, reporting KPIs, exécution technique (audit, campagnes, JML, debug auth) |
 | Audit / Conformité | Contrôle indépendant, exploitation des KPIs pour les constats d'audit |
 
-**Comité de pilotage** — cadence mensuelle recommandée. Ordre du jour type : avancement de
-phase, KPIs du mois, campagnes de recertification en cours et à venir, incidents
-d'authentification notables, décisions à arbitrer (ex: nouvelle règle SoD proposée).
+**Comité de pilotage** — cadence mensuelle recommandée. L'ordre du jour commence par le risque :
+
+1. Identités critiques et élevées ([AccessRisk](https://anne-laures.github.io/IAM-Governance-Roadmap/)) : qui, pourquoi,
+   quelle action, quel responsable.
+2. Délais dépassés et révocations hors délai.
+3. Dérogations actives et expirées : les risques acceptés.
+4. Avancement de phase et KPI du programme, campagnes de recertification en cours et à venir.
+5. Incidents d'authentification notables et décisions à arbitrer (ex : nouvelle règle SoD proposée).
+
+## 🎯 Pilotage par le risque
+
+Le programme ne se pilote pas au nombre de tâches faites mais au risque qui reste. AccessRisk donne à chaque identité un
+niveau ; chaque niveau impose un délai et un décideur.
+
+| Niveau (score) | Délai de traitement | Qui décide | Traitement attendu |
+|---|---|---|---|
+| Critique (12 et plus, ou compte orphelin avec rôle d'administration) | **48 heures** | RSSI | retirer l'accès ou désactiver le compte |
+| Élevé (9 à 11) | **15 jours** | propriétaire de l'application | retirer, ou déroger avec contrôle compensatoire |
+| Modéré (6 à 8) | **30 jours** | propriétaire de l'application | corriger ou justifier |
+| Faible (5 et moins) | campagne suivante | responsable hiérarchique | revue normale |
+
+- **Objectif :** aucune identité critique à chaque comité.
+- **Délais :** ils courent à partir du relevé qui établit le niveau. Ils s'ajoutent à ceux de chaque constat (cumul SoD,
+  révocation décidée : [modèle de rôles](MODELE-DE-ROLES.md)) ; le plus court l'emporte.
+- **Accepter un risque :** seulement par une dérogation écrite, datée, avec un contrôle compensatoire. Une règle SoD
+  Critique n'est pas dérogeable. Une dérogation expirée ne compte plus.
+- **Escalade :** un délai dépassé remonte au RSSI et s'inscrit au comité.
+- **Preuve :** une action n'est close que lorsqu'un nouveau relevé de l'annuaire la constate.
+
+```mermaid
+%%{init: {"flowchart":{"wrappingWidth":200}}}%%
+flowchart LR
+  M["📏 Mesurer<br/>relevé de l'annuaire,<br/>score par identité"]:::gov
+  D["⚖️ Décider<br/>délai et décideur<br/>selon le niveau"]:::gov
+  C["🔧 Corriger<br/>retrait, désactivation<br/>ou dérogation"]:::gov
+  V["✅ Vérifier<br/>nouveau relevé,<br/>risque recalculé"]:::value
+  M --> D --> C --> V --> M
+  classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
+  classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
+```
+
+**Première boucle sur le lab (16/12/2026) :** les identités critiques sont passées de 4 à 0 après les révocations et la
+neutralisation d'un compte orphelin ([avant / après](#avant--après--leffet-des-corrections)). Reste une identité élevée,
+dont la révocation est due le 28/12.
+
+**Limites :** ces délais sont une règle de gouvernance proposée pour le lab. AccessRisk ne les calcule pas et ne relance
+personne ; il faut les suivre au comité. Trois relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 
 ## 📊 Indicateurs (KPIs)
 
 | Indicateur | Source |
 |---|---|
+| Identités par niveau de risque, et évolution d'un relevé à l'autre | `docs/accessrisk/identity-risk.json` et `history.json` (AccessRisk) |
+| Identités critiques et élevées, avec leurs facteurs et l'action recommandée | `docs/accessrisk/identity-risk.json` (AccessRisk) |
 | Nombre de violations SoD détectées / résolues | `SoD_Violations.csv` (IAM-Access-Recertification), suivi d'une campagne à l'autre |
 | Violations SoD par niveau (Critique, Élevé, Modéré) et par criticité de l'application ; violations hors délai ; règles « À valider » | `SoD_Violations.csv` : colonnes `Level`, `AppCriticality`, `DueDate`, `Status` |
 | Dérogations SoD actives et expirées | `SoD_Violations.csv` : colonne `Exception` (dérogations de `sod-exceptions.json`) |
