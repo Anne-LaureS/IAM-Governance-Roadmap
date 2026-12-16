@@ -1,0 +1,346 @@
+﻿#requires -Version 5.1
+<#
+.SYNOPSIS
+    AccessRisk : évalue, explique et classe le risque de chaque identité.
+
+.DESCRIPTION
+    Rapproche d'abord les identités (Normalize-Identities.ps1), puis applique le modèle de CONCEPTION.md :
+    chaque famille de facteurs compte une fois par personne, avec les points de la campagne de
+    recertification. Deux scores :
+      - inhérent : avant dérogations et remédiations ;
+      - résiduel : une dérogation active ramène le cumul SoD à 1 point, et les accès retirés (révocation
+        vérifiée, ou absents du dernier relevé de l'annuaire) ne comptent plus.
+    Une révocation décidée et hors délai ajoute 2 points : le risque est connu et n'est pas traité.
+    Un compte orphelin qui détient un rôle d'administration est Critique d'office.
+    Le score est un indicateur relatif d'aide à la décision, pas une probabilité de compromission.
+
+.PARAMETER SourcePath
+    Dossier d'IAM-Access-Recertification.
+
+.PARAMETER PamPath
+    Dossier d'IAM-JIT-PAM.
+
+.PARAMETER OutputPath
+    Jeu de données produit pour le dashboard.
+
+.PARAMETER IdentitiesPath
+    Fichier des identités rapprochées.
+
+.PARAMETER RelevePath
+    Relevé daté de l'annuaire (releves\AAAA-MM-JJ). Le plus récent d'IAM-Access-Recertification par défaut ;
+    sans relevé, les accès de la campagne sont pris tels quels.
+
+.PARAMETER AsOf
+    Date du relevé des sources.
+#>
+[CmdletBinding()]
+param(
+    [string]$SourcePath,
+    [string]$PamPath,
+    [string]$OutputPath,
+    [string]$IdentitiesPath,
+    [string]$RelevePath,
+    [string]$AsOf
+)
+
+$ErrorActionPreference = 'Stop'
+if (-not $SourcePath)     { $SourcePath = Join-Path $PSScriptRoot '..\..\IAM-Access-Recertification' }
+if (-not $PamPath)        { $PamPath = Join-Path $PSScriptRoot '..\..\IAM-JIT-PAM' }
+if (-not $OutputPath)     { $OutputPath = Join-Path $PSScriptRoot '..\docs\accessrisk\identity-risk.json' }
+if (-not $IdentitiesPath) { $IdentitiesPath = Join-Path $PSScriptRoot 'data\identities.json' }
+if (-not $RelevePath) {
+    $releves = Join-Path $SourcePath 'releves'
+    if (Test-Path -LiteralPath $releves) {
+        # Dossiers nommés AAAA-MM-JJ : le plus récent est le dernier dans l'ordre alphabétique.
+        $last = @(Get-ChildItem -LiteralPath $releves -Directory | Where-Object Name -match '^\d{4}-\d{2}-\d{2}$' | ForEach-Object Name | Sort-Object) | Select-Object -Last 1
+        if ($last) { $RelevePath = Join-Path $releves $last }
+    }
+}
+if (-not $AsOf) { $AsOf = if ($RelevePath) { Split-Path $RelevePath -Leaf } else { '2026-11-28' } }
+
+& (Join-Path $PSScriptRoot 'Normalize-Identities.ps1') -SourcePath $SourcePath -PamPath $PamPath -OutputPath $IdentitiesPath -RelevePath $RelevePath -AsOf $AsOf 6> $null
+$identities = @((Get-Content -LiteralPath $IdentitiesPath -Raw -Encoding UTF8 | ConvertFrom-Json).identities)
+
+# --- Modèle : points et seuils (CONCEPTION.md, sections 2 et 5) ---
+$criticalityPoints = @{ 'Très élevé' = 3; 'Élevé' = 2; 'Non sensible' = 1 }
+$sodPoints         = @{ 'Critique' = 5; 'Élevé' = 4; 'Modéré' = 3 }
+$accountPoints     = @{ 'Élevée' = 4; 'Moyenne' = 3; 'Faible' = 1 }
+$thresholds        = [ordered]@{ CRITICAL = 12; HIGH = 9; MEDIUM = 6 }
+$levelRank         = @{ CRITICAL = 4; HIGH = 3; MEDIUM = 2; LOW = 1 }
+
+function Get-Level([int]$Score) {
+    foreach ($level in $thresholds.Keys) { if ($Score -ge $thresholds[$level]) { return $level } }
+    'LOW'
+}
+
+function Get-OrdinalSort([string[]]$Values) {
+    $copy = @($Values)
+    [Array]::Sort($copy, [StringComparer]::OrdinalIgnoreCase)
+    $copy
+}
+
+# --- Rattachement des lignes des sources aux identités ---
+$idOf = @{}
+foreach ($identity in $identities) {
+    foreach ($account in $identity.accounts) { $idOf[$account] = $identity.identityId }
+}
+foreach ($identity in $identities) {
+    foreach ($alias in $identity.aliases) { $idOf[$alias] = $identity.identityId }
+}
+
+function Get-ByIdentity([string]$Path, [string]$Column) {
+    # Lignes d'un CSV regroupées par identité ; les comptes non humains ne sont rattachés à personne.
+    $byId = @{}
+    if (-not (Test-Path -LiteralPath $Path)) { Write-Warning "Source absente, ignorée : $Path"; return $byId }
+    foreach ($row in (Import-Csv -LiteralPath $Path -Encoding UTF8)) {
+        $name = "$($row.$Column)".Trim()
+        if (-not $name -or -not $idOf.ContainsKey($name)) { continue }
+        $id = $idOf[$name]
+        if (-not $byId.ContainsKey($id)) { $byId[$id] = New-Object System.Collections.ArrayList }
+        [void]$byId[$id].Add($row)
+    }
+    $byId
+}
+
+$campaign  = Get-ByIdentity (Join-Path $SourcePath 'CertificationCampaign.csv') 'Person'
+$sodRows   = Get-ByIdentity (Join-Path $SourcePath 'SoD_Violations.csv') 'Person'
+$untreated = Get-ByIdentity (Join-Path $SourcePath 'Untreated_Actions.csv') 'Person'
+$verificationFolder = if ($RelevePath) { $RelevePath } else { $SourcePath }
+$verified  = Get-ByIdentity (Join-Path $verificationFolder 'Remediation_Verification.csv') 'Person'
+
+# Accès constatés dans le dernier relevé de l'annuaire : identité -> « Application:Rôle »
+$membership = $null
+$auditAccess = @{}
+$appCriticality = @{}
+if ($RelevePath) {
+    $criticalityFile = Join-Path $SourcePath 'app-criticality.json'
+    if (Test-Path -LiteralPath $criticalityFile) {
+        foreach ($app in (Get-Content -LiteralPath $criticalityFile -Raw -Encoding UTF8 | ConvertFrom-Json).Applications) { $appCriticality[$app.Application] = $app.Criticality }
+    }
+    $membership = @{}
+    foreach ($row in (Import-Csv -LiteralPath (Join-Path $RelevePath 'Audit_ResolveNested.csv') -Encoding UTF8)) {
+        foreach ($member in @($row.Members -split ';')) {
+            $name = "$member".Trim()
+            if (-not $name -or -not $idOf.ContainsKey($name)) { continue }
+            $id = $idOf[$name]
+            $key = "$($row.Application):$($row.Role)"
+            if (-not $membership.ContainsKey($id)) { $membership[$id] = @{} }
+            $membership[$id][$key] = $true
+            $auditAccess[$key] = $row
+        }
+    }
+}
+$dormant   = Get-ByIdentity (Join-Path $SourcePath 'Dormant_Accounts.csv') 'SamAccountName'
+$privReview = Get-ByIdentity (Join-Path $PamPath 'Privileged_Account_Review.csv') 'SamAccountName'
+
+$mobility = @{}
+$mobilityFolder = Join-Path $SourcePath 'micro-certifications'
+if (Test-Path -LiteralPath $mobilityFolder) {
+    foreach ($file in (Get-OrdinalSort @(Get-ChildItem -LiteralPath $mobilityFolder -Filter 'MoverMicroCertification*.csv' | ForEach-Object FullName))) {
+        $part = Get-ByIdentity $file 'Person'
+        foreach ($key in $part.Keys) { if (-not $mobility.ContainsKey($key)) { $mobility[$key] = @() }; $mobility[$key] += @($part[$key]) }
+    }
+}
+
+$controls = @{}   # identité|règle -> contrôle compensatoire de la dérogation
+$exceptionsFile = Join-Path $SourcePath 'sod-exceptions.json'
+if (Test-Path -LiteralPath $exceptionsFile) {
+    foreach ($item in (Get-Content -LiteralPath $exceptionsFile -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })) {
+        if ($idOf.ContainsKey($item.Person)) { $controls["$($idOf[$item.Person])|$($item.RuleName)"] = $item.CompensatingControl }
+    }
+}
+
+function ConvertTo-Factor([string]$Type, [string]$Label, [int]$Points, [int]$Residual, [string[]]$Sources, [string]$Detail) {
+    [ordered]@{ type = $Type; label = $Label; points = $Points; residualPoints = $Residual; sources = @($Sources); detail = $Detail }
+}
+
+$results = foreach ($identity in $identities) {
+    $id = $identity.identityId
+    $factors = New-Object System.Collections.ArrayList
+    $recommendations = New-Object System.Collections.ArrayList
+    $exceptions = New-Object System.Collections.ArrayList
+
+    # Accès : ceux de la campagne et ceux du relevé ; « retiré » = révocation vérifiée ou absent du relevé
+    $lines = @($campaign[$id] | Where-Object { $_ })
+    $revoked = @{}
+    foreach ($row in @($verified[$id] | Where-Object { $_ -and $_.Status -eq 'Vérifiée' })) { $revoked["$($row.Application):$($row.Role)"] = $true }
+    $overdue = @{}
+    foreach ($row in @($verified[$id] | Where-Object { $_ -and $_.Status -eq 'Hors délai' })) { $overdue["$($row.Application):$($row.Role)"] = $row }
+    $present = if ($membership) { $membership[$id] } else { $null }
+    $keys = @($lines | ForEach-Object { "$($_.Application):$($_.Role)" })
+    if ($present) { $keys += @($present.Keys) }
+    $gone = @{}
+    $accesses = @(foreach ($key in (Get-OrdinalSort @($keys | Select-Object -Unique))) {
+        $line = @($lines | Where-Object { "$($_.Application):$($_.Role)" -eq $key }) | Select-Object -First 1
+        $application = if ($line) { $line.Application } else { $auditAccess[$key].Application }
+        $role = if ($line) { $line.Role } else { $auditAccess[$key].Role }
+        $level = if ($line) { $line.AppCriticality } elseif ($appCriticality.ContainsKey($application)) { $appCriticality[$application] } else { 'Non classée' }
+        $removed = [bool]($revoked[$key] -or ($membership -and -not ($present -and $present[$key])))
+        if ($removed) { $gone[$key] = $true }
+        [ordered]@{ application = $application; role = $role; criticality = $level; removed = $removed; revocationVerified = [bool]$revoked[$key]; revocationOverdue = [bool]($overdue[$key] -and -not $removed) }
+    })
+    $current = @($accesses | Where-Object { -not $_.removed })
+
+    # 1. Criticité des applications
+    $points = [int](@($accesses | ForEach-Object { if ($criticalityPoints.ContainsKey($_.criticality)) { $criticalityPoints[$_.criticality] } else { 2 } }) | Measure-Object -Maximum).Maximum
+    $residual = [int](@($current | ForEach-Object { if ($criticalityPoints.ContainsKey($_.criticality)) { $criticalityPoints[$_.criticality] } else { 2 } }) | Measure-Object -Maximum).Maximum
+    if ($points) {
+        $top = @($accesses | Where-Object { $criticalityPoints[$_.criticality] -eq $points } | ForEach-Object { $_.application } | Select-Object -Unique)
+        [void]$factors.Add((ConvertTo-Factor 'APP_CRITICALITY' 'Application critique' $points $residual 'CertificationCampaign.csv' ((Get-OrdinalSort $top) -join ', ')))
+    }
+
+    # 2. Séparation des tâches : une fois par règle
+    $rules = @{}
+    foreach ($row in @($sodRows[$id] | Where-Object { $_ })) { $rules[$row.RuleName] = $row }
+    $all = New-Object System.Collections.ArrayList
+    $remaining = New-Object System.Collections.ArrayList
+    foreach ($name in (Get-OrdinalSort @($rules.Keys))) {
+        $row = $rules[$name]
+        $validated = (-not $row.Status) -or ($row.Status -eq 'Validée')
+        $value = if ($validated) { $sodPoints[$row.Level] } else { 2 }
+        $active = $row.Exception -like 'Active*'
+        [void]$all.Add([pscustomobject]@{ Name = $name; Points = $value })
+        if ($row.Exception -and $row.Exception -ne 'Aucune') {
+            [void]$exceptions.Add([ordered]@{ rule = $name; state = $row.Exception; effect = $(if ($active) { 'cumul ramené à 1 point' } else { 'aucun' }); compensatingControl = "$($controls["$id|$name"])" })
+        }
+        if ($gone[$row.Access1] -or $gone[$row.Access2]) { continue }   # cumul levé : l'un des deux accès est retiré
+        [void]$remaining.Add([pscustomobject]@{ Name = $name; Points = $(if ($active) { 1 } else { $value }); Active = $active })
+        if ($active) { [void]$recommendations.Add("Maintenir sous dérogation et appliquer le contrôle compensatoire : $name") }
+        elseif (-not $validated) { [void]$recommendations.Add("Faire valider la règle puis justifier ou retirer le cumul : $name") }
+        else { [void]$recommendations.Add("Retirer l'un des deux rôles : $($row.Access1) ou $($row.Access2)") }
+    }
+    if ($all.Count) {
+        $best = [int](@($all | ForEach-Object Points) | Measure-Object -Maximum).Maximum
+        $bestResidual = [int](@($remaining | ForEach-Object Points) | Measure-Object -Maximum).Maximum
+        [void]$factors.Add((ConvertTo-Factor 'SOD' 'Séparation des tâches' $best $bestResidual 'SoD_Violations.csv' (($all | ForEach-Object Name) -join ' | ')))
+        $extra = [Math]::Min(2, [Math]::Max(0, $all.Count - 1))
+        $extraResidual = [Math]::Min(2, [Math]::Max(0, @($remaining | Where-Object { -not $_.Active }).Count - 1))
+        if ($extra) { [void]$factors.Add((ConvertTo-Factor 'SOD_EXTRA' 'Cumuls supplémentaires' $extra $extraResidual 'SoD_Violations.csv' "$($all.Count) règles distinctes")) }
+    }
+
+    # 3. Compte à risque : le signal le plus grave
+    $signals = @($dormant[$id] | Where-Object { $_ })
+    if ($signals.Count) {
+        $value = [int](@($signals | ForEach-Object { $accountPoints[$_.Severity] }) | Measure-Object -Maximum).Maximum
+        $names = @(Get-OrdinalSort @($signals | ForEach-Object Signal | Select-Object -Unique))
+        [void]$factors.Add((ConvertTo-Factor 'ACCOUNT_RISK' 'Compte à risque' $value $value 'Dormant_Accounts.csv' ($names -join ', ')))
+        if ($names -contains 'Orphelin')             { [void]$recommendations.Add('Désigner un propriétaire ou désactiver le compte') }
+        if ($names -contains 'Leaver encore actif')  { [void]$recommendations.Add('Désactiver le compte et retirer ses accès (départ)') }
+        if ($names -contains 'Désactivé avec accès') { [void]$recommendations.Add('Retirer les accès du compte désactivé') }
+        if ($names -contains 'Dormant')              { [void]$recommendations.Add("Vérifier l'usage du compte, sinon le désactiver") }
+    }
+
+    # 4. Droit privilégié : compté une fois, même vu par deux sources
+    $adminPattern = 'Admin'
+    $adminLines = @($accesses | Where-Object { $_.role -match $adminPattern })
+    $review = @($privReview[$id] | Where-Object { $_ -and $_.PrivilegedRoles })
+    # La revue des privilèges peut précéder une révocation : un rôle retiré et vérifié ne compte plus.
+    $reviewRoles = @($review | ForEach-Object { $_.PrivilegedRoles -split ';' } | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+    $revokedRoles = @($accesses | Where-Object { $_.removed } | ForEach-Object { $_.role })
+    $reviewLeft = @($reviewRoles | Where-Object { $_ -notin $revokedRoles })
+    if ($adminLines.Count -or $review.Count) {
+        $sources = @(); $detail = @()
+        if ($adminLines.Count) { $sources += 'CertificationCampaign.csv'; $detail += @($adminLines | ForEach-Object { $_.role }) }
+        if ($review.Count)     { $sources += 'Privileged_Account_Review.csv'; $detail += $reviewRoles }
+        $still = @($adminLines | Where-Object { -not $_.removed }).Count -or $reviewLeft.Count
+        [void]$factors.Add((ConvertTo-Factor 'PRIVILEGED_ACCESS' 'Droit privilégié' 2 $(if ($still) { 2 } else { 0 }) $sources ((Get-OrdinalSort @($detail | Select-Object -Unique)) -join ', ')))
+        if ($still) {
+            [void]$recommendations.Add("Justifier le rôle d'administration ou passer en accès juste-à-temps")
+            foreach ($finding in @($review | Where-Object { $_.Compliant -eq 'Non' } | ForEach-Object Findings | Select-Object -Unique)) { [void]$recommendations.Add($finding) }
+        }
+    }
+
+    # 5. Recertification non faite sur une application Très élevé
+    $late = @($untreated[$id] | Where-Object { $_ -and $_.AppCriticality -eq 'Très élevé' -and -not $gone["$($_.Application):$($_.Role)"] })
+    if ($late.Count) {
+        [void]$factors.Add((ConvertTo-Factor 'RECERTIFICATION_PENDING' 'Recertification non faite' 1 1 'Untreated_Actions.csv' "$($late.Count) accès Très élevé non revus"))
+        [void]$recommendations.Add('Faire revoir les accès par leur propriétaire')
+    }
+
+    # 6. Accès resté après une mobilité, sans décision
+    $pending = @($mobility[$id] | Where-Object { $_ -and -not $_.Decision })
+    if ($pending.Count) {
+        $labels = Get-OrdinalSort @($pending | ForEach-Object AccessLabel | Select-Object -Unique)
+        [void]$factors.Add((ConvertTo-Factor 'MOBILITY_LEFTOVER' 'Accès non justifié après mobilité' 1 1 'MoverMicroCertification' ($labels -join ', ')))
+        [void]$recommendations.Add('Décider des accès restés après la mobilité')
+    }
+
+    # 7. Révocation décidée, non appliquée à l'échéance
+    $lateRevocations = @($accesses | Where-Object { $_.revocationOverdue })
+    if ($lateRevocations.Count) {
+        $roles = (Get-OrdinalSort @($lateRevocations | ForEach-Object { $_.role })) -join ', '
+        $due = @(Get-OrdinalSort @($overdue.Values | ForEach-Object DueDate))[0]
+        [void]$factors.Add((ConvertTo-Factor 'REVOCATION_OVERDUE' 'Révocation hors délai' 2 2 'Remediation_Verification.csv' "$roles (échéance du $due)"))
+        [void]$recommendations.Insert(0, "Appliquer la révocation décidée, en retard depuis le $($due) : $roles")
+    }
+
+    $inherent = [int](@($factors | ForEach-Object { $_.points }) | Measure-Object -Sum).Sum
+    $final = [int](@($factors | ForEach-Object { $_.residualPoints }) | Measure-Object -Sum).Sum
+    $level = Get-Level $final
+    $inherentLevel = Get-Level $inherent
+    $override = ''
+    $orphan = @($signals | Where-Object Signal -eq 'Orphelin').Count -gt 0
+    if ($orphan -and @($factors | Where-Object { $_.type -eq 'PRIVILEGED_ACCESS' -and $_.residualPoints }).Count) {
+        $level = 'CRITICAL'; $inherentLevel = 'CRITICAL'
+        $override = "Compte orphelin détenant un rôle d'administration : personne n'en répond."
+    }
+    $why = @($factors | Where-Object { $_.residualPoints } | Sort-Object @{ Expression = { $_.residualPoints }; Descending = $true }, @{ Expression = { $_.type } } |
+        ForEach-Object { "$($_.label) (+$($_.residualPoints))" })
+
+    [ordered]@{
+        identityId      = $id
+        displayName     = $identity.displayName
+        identityType    = $identity.identityType
+        status          = $identity.status
+        department      = $identity.department
+        matching        = $identity.matching
+        accounts        = @($identity.accounts)
+        inherentScore   = $inherent
+        inherentLevel   = $inherentLevel
+        residualScore   = $final
+        level           = $level
+        override        = $override
+        summary         = $(if ($why.Count) { $why -join ', ' } else { 'Aucun facteur de risque relevé' })
+        factors         = @($factors)
+        exceptions      = @($exceptions)
+        recommendations = @($recommendations | Select-Object -Unique)
+        accesses        = @($accesses)
+    }
+}
+
+# --- Classement : niveau, puis score résiduel, puis nombre de facteurs, puis identifiant ---
+$byId = @{}
+foreach ($r in $results) { $byId[$r.identityId] = $r }
+$keys = Get-OrdinalSort @($results | ForEach-Object {
+    '{0}|{1:D3}|{2:D2}|{3}' -f (9 - $levelRank[$_.level]), (999 - $_.residualScore), (99 - @($_.factors | Where-Object { $_.residualPoints }).Count), $_.identityId
+})
+$rank = 0
+$ranked = @(foreach ($key in $keys) {
+    $item = $byId[$key.Split('|', 4)[3]]
+    $rank++
+    $item.Insert(0, 'rank', $rank)
+    $item
+})
+
+$byLevel = [ordered]@{}
+foreach ($level in 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW') { $byLevel[$level] = @($ranked | Where-Object { $_.level -eq $level }).Count }
+$output = [ordered]@{
+    asOf       = $AsOf
+    model      = [ordered]@{ version = 1; thresholds = $thresholds; override = 'compte orphelin avec rôle d''administration : CRITICAL' }
+    summary    = [ordered]@{
+        identities        = $ranked.Count
+        byLevel           = $byLevel
+        sodViolations     = @($sodRows.Values | ForEach-Object { $_ } | ForEach-Object { "$($_.Person)|$($_.RuleName)" } | Select-Object -Unique).Count
+        privilegedAtRisk  = @($ranked | Where-Object { $_.level -in 'CRITICAL', 'HIGH' -and @($_.factors | Where-Object { $_.type -eq 'PRIVILEGED_ACCESS' -and $_.residualPoints }).Count }).Count
+        toReview          = @($ranked | Where-Object { $_.matching -eq 'a_revoir' }).Count
+        revocationsOverdue = @($ranked | ForEach-Object { $_.accesses } | Where-Object { $_.revocationOverdue }).Count
+    }
+    identities = $ranked
+}
+
+$folder = Split-Path $OutputPath -Parent
+if ($folder -and -not (Test-Path -LiteralPath $folder)) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
+[IO.File]::WriteAllText($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath),
+    (($output | ConvertTo-Json -Depth 8) + "`n"), (New-Object Text.UTF8Encoding $false))
+Write-Host ("{0} identités : {1} critiques, {2} élevées, {3} modérées, {4} faibles -> {5}" -f `
+    $ranked.Count, $byLevel.CRITICAL, $byLevel.HIGH, $byLevel.MEDIUM, $byLevel.LOW, $OutputPath)

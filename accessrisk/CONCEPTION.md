@@ -1,0 +1,283 @@
+# AccessRisk — cahier de conception
+
+**Identity Risk Intelligence** : consolider les signaux IAM du lab pour évaluer, expliquer et prioriser le
+risque de chaque personne. Version 1, à valider avant tout développement.
+
+> Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé au **16/12/2026**. Aucune donnée d'entreprise.
+> Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
+
+## 1. Ce qui change
+
+| Aujourd'hui | Avec AccessRisk |
+|---|---|
+| Un indicateur par contrôle | Un profil par personne |
+| Un score par couple personne et accès (campagne) | Un score par personne, construit sur les mêmes points |
+| Détection d'anomalies | Ordre de traitement, avec ses raisons |
+
+```mermaid
+flowchart LR
+  S["Sources existantes<br/>campagne, SoD, comptes,<br/>privilèges, mobilités"]:::src --> N["Rapprochement<br/>des identités"]:::eng --> E["Moteur<br/>facteurs, score,<br/>explication"]:::eng --> J[("identity-risk.json")]:::data --> D["Dashboard<br/>AccessRisk"]:::ui
+  classDef src fill:#dbeafe,stroke:#1262dc,color:#0f172a
+  classDef eng fill:#0a1838,stroke:#0a1838,color:#ffffff
+  classDef data fill:#ffffff,stroke:#475569,color:#0f172a
+  classDef ui fill:#ddf6f0,stroke:#17bfa0,color:#0f172a
+```
+
+**Hors périmètre de la V1** : les identités non humaines (elles gardent leur propre revue), la détection en
+temps réel (rôle de Wazuh), toute action automatique sur l'annuaire.
+
+## 2. Facteurs de risque
+
+Les points reprennent ceux de `New-CertificationCampaign.ps1`, pour que le score d'une personne reste
+cohérent avec celui de ses lignes de campagne. Les deux derniers facteurs sont nouveaux.
+
+| Facteur | Source | Règle de détection | Points | Limite de la donnée |
+|---|---|---|---|---|
+| Application critique | `app-criticality.json` | criticité la plus haute des accès de la personne | 1 à 3 | criticité déclarée et déduite, pas mesurée |
+| Cumul SoD | `SoD_Violations.csv` | cumul le plus grave ; règle « à valider » = 2 | 2 à 5 | 7 des 21 cumuls reposent sur une règle non validée |
+| Cumuls SoD supplémentaires (nouveau) | idem | +1 par cumul distinct au-delà du premier, 2 au plus | 0 à 2 | — |
+| Compte à risque | `Dormant_Accounts.csv` | orphelin, départ, désactivé avec accès, dormant : le plus grave | 1 à 4 | dernière connexion approximative dans l'annuaire |
+| Droit privilégié | campagne (rôle « Admin ») et `Privileged_Account_Review.csv` | au moins un rôle d'administration | 2 | repose sur le nom des rôles |
+| Recertification non faite | `Untreated_Actions.csv` | ligne non traitée sur une application Très élevé | 1 | la campagne d'exemple n'a pas de vrais reviewers |
+| Accès non justifié après mobilité (nouveau) | `MoverMicroCertification_*.csv` | ligne sans décision | 1 | 2 personnes concernées |
+
+| Révocation hors délai (nouveau) | `releves/AAAA-MM-JJ/Remediation_Verification.csv` | révocation décidée, toujours présente après l'échéance : une fois par personne | 2 | exécution constatée par audit, pas en temps réel |
+
+**Accès pris en compte** : ceux de la campagne, mis à jour par le dernier relevé de l'annuaire. Un accès retiré
+(révocation vérifiée, ou absent du relevé) ne compte plus dans le risque résiduel ; un accès apparu depuis est
+évalué.
+
+**Dérogations** (`sod-exceptions.json`) : une dérogation **active** ramène les points du cumul à 1. Une
+dérogation **expirée** ou **non recevable** ne change rien. Elle n'ajoute pas de points en plus : ce serait
+compter deux fois le même fait.
+
+**Critique d'office** : un compte **orphelin** qui détient un rôle d'administration est classé Critique quel que
+soit son score, parce que personne n'en répond. La fiche affiche cette raison. Un seul cas aujourd'hui :
+`legacy-admin`.
+
+**Pas de double comptage** : chaque famille de facteurs compte une fois par personne. Un rôle d'administration
+vu à la fois par la campagne et par la revue des privilèges vaut 2 points, pas 4.
+
+## 3. Rapprochement des identités
+
+Réalisé par [`Normalize-Identities.ps1`](Normalize-Identities.ps1), résultat dans
+[`data/identities.json`](data/identities.json). Règles, dans l'ordre :
+
+1. **Login** du référentiel RH, qui sert de clé (sans tenir compte de la casse).
+2. **Compte d'administration** (`adm-…`) : rattaché à la personne désignée comme propriétaire. Si elle n'a pas
+   de compte nominatif, elle reste une personne identifiée, sous le login de son compte d'administration.
+3. **Forme « Nom (login) »** : un login connu entre parenthèses prime sur le nom. La micro-certification écrit
+   « Julie Masson (jmasson) », la campagne « Julie Masson » : une seule personne.
+4. **Nom seul** : accepté seulement s'il désigne un seul compte du référentiel. Deux homonymes ne sont pas
+   départagés au hasard.
+5. **Tout le reste** : identité à part, marquée **à revoir**, jamais fusionnée sur la ressemblance des noms.
+
+**Résultat sur le lab** : 92 identités, dont 88 avec au moins un accès.
+
+| | Nombre |
+|---|---|
+| Rattachées au référentiel RH | 88, dont 7 administrateurs sans compte nominatif |
+| À revoir (absentes du référentiel) | 4 : `legacy-admin`, `old-user01`, `old-user02`, `test-user` |
+| Comptes non humains écartés | 9 : service, test et comptes intégrés |
+
+## 4. Modèle de données (`docs/accessrisk/identity-risk.json`)
+
+Produit par [`Get-IdentityRisk.ps1`](Get-IdentityRisk.ps1). Extrait réel, abrégé (chaque identité porte aussi
+ses accès, ses dérogations et le détail de chaque facteur) :
+
+```json
+{
+  "rank": 1,
+  "identityId": "bhenry",
+  "displayName": "Bastien Henry",
+  "matching": "referentiel",
+  "accounts": [
+    "bhenry"
+  ],
+  "inherentScore": 14,
+  "residualScore": 14,
+  "level": "CRITICAL",
+  "override": "",
+  "summary": "Séparation des tâches (+5), Application critique (+3), Droit privilégié (+2), Révocation hors délai (+2), Recertification non faite (+1), Cumuls supplémentaires (+1)",
+  "factors": [
+    {
+      "type": "APP_CRITICALITY",
+      "points": 3,
+      "residualPoints": 3,
+      "sources": [
+        "CertificationCampaign.csv"
+      ]
+    },
+    {
+      "type": "SOD",
+      "points": 5,
+      "residualPoints": 5,
+      "sources": [
+        "SoD_Violations.csv"
+      ]
+    },
+    {
+      "type": "SOD_EXTRA",
+      "points": 1,
+      "residualPoints": 1,
+      "sources": [
+        "SoD_Violations.csv"
+      ]
+    },
+    {
+      "type": "PRIVILEGED_ACCESS",
+      "points": 2,
+      "residualPoints": 2,
+      "sources": [
+        "CertificationCampaign.csv",
+        "Privileged_Account_Review.csv"
+      ]
+    },
+    {
+      "type": "RECERTIFICATION_PENDING",
+      "points": 1,
+      "residualPoints": 1,
+      "sources": [
+        "Untreated_Actions.csv"
+      ]
+    },
+    {
+      "type": "REVOCATION_OVERDUE",
+      "points": 2,
+      "residualPoints": 2,
+      "sources": [
+        "Remediation_Verification.csv"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Appliquer la révocation décidée, en retard depuis le 2026-12-13 : CoreBanking-Admin, Paiements-Validateur",
+    "Retirer l'un des deux rôles : CoreBanking:CoreBanking-Admin ou Paiements-SEPA:Paiements-Validateur"
+  ]
+}
+```
+
+- **Risque inhérent** : avant dérogations et remédiations.
+- **Risque résiduel** : une dérogation active ramène le cumul à 1 point ; un accès **retiré** de
+  l'annuaire ne compte plus, et le cumul qu'il créait est levé.
+
+## 5. Calcul du score : trois options mesurées sur le lab
+
+Comparaison faite avant le moteur, sans les remédiations.
+
+88 personnes avec au moins un accès (les 4 comptes de service de la campagne sont écartés).
+
+| | A. Ligne la plus haute | B. Somme des lignes | C. Une fois par facteur |
+|---|---|---|---|
+| Principe | le score maximal de ses lignes | tous ses scores additionnés | chaque facteur compté une fois |
+| Valeurs différentes | 9 | 20 | 11 |
+| Trois premiers | B. Henry 10, C. Durand 10, E. Riou 9 | B. Henry 29, C. Durand 23, J. Masson 21 | B. Henry 12, C. Durand 11, J. Masson 10 |
+| Avantage | déjà en place, simple | départage bien | chaque point s'explique par un fait |
+| Défaut | ignore le cumul de facteurs, ex æquo | récompense le **nombre** d'accès : Gaspard Fleury monte avec 6 lignes pour 1 cumul | poids à justifier |
+
+**Option retenue : C.** C'est la seule qui répond aux trois démonstrations visées : corréler des signaux,
+expliquer le résultat, ordonner les actions. C'est la contribution
+analytique du mémoire.
+
+Niveaux proposés, et leur effet sur le lab :
+
+| Niveau | Score | Personnes |
+|---|---|---|
+| Critique | 12 et plus, ou critique d'office | 4 |
+| Élevé | 9 à 11 | 5 |
+| Modéré | 6 à 8 | 19 |
+| Faible | 5 et moins | 64 |
+
+**Résultat du moteur** au 16/12 (effectifs ci-dessus, sur 92 identités). 9 révocations hors délai concernent
+8 personnes. Risque résiduel inférieur au risque inhérent :
+
+| Personne | Inhérent | Résiduel |
+|---|---|---|
+| Nicolas Aubert | 10 | 7 |
+| Cecile Durand | 11 | 4 |
+| David Fabre | 9 | 4 |
+| Elodie Loiseau | 8 | 3 |
+| Ancien Utilisateur02 | 6 | 3 |
+
+Les causes : révocations vérifiées, retraits constatés par le relevé, et dérogation active de Nicolas Aubert.
+
+**Limites à écrire dans le mémoire** : les poids sont des choix, repris de la campagne, et non des mesures ;
+les seuils le sont aussi ; il n'existe pas encore d'historique par personne.
+
+## 6. Scénarios de test (Pester)
+
+| | Situation | Attendu |
+|---|---|---|
+| A | accès validés, application non sensible | Faible |
+| B | rôle d'administration sur application Très élevé, sans autre signal | score 5, Faible |
+| C | cumul SoD critique sur application Très élevé | au moins Élevé avec un second facteur |
+| D | compte dormant avec rôle d'administration | facteurs « compte » et « privilège » présents |
+| E | plusieurs facteurs cumulés | score supérieur à chacun pris seul |
+| F | dérogation active avec contrôle compensatoire | résiduel inférieur à l'inhérent |
+| G | même fait vu par deux sources | compté une fois |
+| H | `adm-x` et `x` | une seule personne |
+| I | révocation vérifiée | résiduel en baisse, inhérent inchangé |
+
+## 7. Couleurs et interface
+
+Couleurs relevées sur la maquette de référence. Un niveau de risque a toujours la même couleur **et son
+libellé** : la couleur ne porte jamais l'information seule.
+
+| Élément | Couleur | Code |
+|---|---|---|
+| Menu latéral, carte des alertes critiques | ![](https://img.shields.io/badge/_-0A1838?style=flat-square) bleu nuit | `#0A1838` |
+| Élément de menu actif, actions, courbe | ![](https://img.shields.io/badge/_-1262DC?style=flat-square) bleu électrique | `#1262DC` |
+| Indicateur « identités analysées » | ![](https://img.shields.io/badge/_-0A66EE?style=flat-square) bleu vif | `#0A66EE` |
+| Indicateur de conformité | ![](https://img.shields.io/badge/_-18C2B0?style=flat-square) turquoise | `#18C2B0` |
+| Indicateur des violations SoD | ![](https://img.shields.io/badge/_-F89C18?style=flat-square) ambre | `#F89C18` |
+| Fond de page | ![](https://img.shields.io/badge/_-F0F4F8?style=flat-square) gris bleuté très clair | `#F0F4F8` |
+| Cartes | ![](https://img.shields.io/badge/_-FFFFFF?style=flat-square) blanc | `#FFFFFF` |
+| Texte, texte secondaire | ![](https://img.shields.io/badge/_-0F172A?style=flat-square) ![](https://img.shields.io/badge/_-475569?style=flat-square) | `#0F172A`, `#475569` |
+
+**Niveaux de risque.** La couleur vive sert aux graphiques (anneau, courbes, puces). Les étiquettes reprennent la
+maquette : fond pâle et texte foncé de la même teinte, pour rester lisibles (du blanc sur le turquoise ou l'ambre
+ne le serait pas).
+
+| Niveau | Graphiques | Code | Étiquette : fond / texte |
+|---|---|---|---|
+| Faible | ![](https://img.shields.io/badge/_-17BFA0?style=flat-square) turquoise | `#17BFA0` | `#DDF6F0` / `#0F6B5A` |
+| Modéré | ![](https://img.shields.io/badge/_-F89C18?style=flat-square) ambre | `#F89C18` | `#FEF0D6` / `#8A5300` |
+| Élevé | ![](https://img.shields.io/badge/_-F85C38?style=flat-square) orange | `#F85C38` | `#FEE4DC` / `#B23A16` |
+| Critique | ![](https://img.shields.io/badge/_-E53048?style=flat-square) rouge | `#E53048` | `#FDE0E4` / `#B3172E` |
+
+**Autres références d'interface** : des indicateurs en grandes tuiles colorées en dégradé (chiffre principal,
+tendance, détail en dessous) pour la vue globale ; un thème sombre avec tuiles par niveau, matrice et répartition
+des risques pour le mode sombre et l'écran d'analyse. Une matrice « probabilité × impact » ne sera pas
+reprise telle quelle : le lab ne mesure aucune probabilité. La matrice croisera la criticité des applications et
+la gravité des facteurs.
+
+**Cinq écrans** : Vue globale, Classement des identités, Fiche identité, Analyse, Remédiation.
+
+- L'utilisatrice connectée est « Anne-Laure Simonnet ». Les profils à risque sont les personnes **fictives** du lab.
+- Tous les chiffres sont calculés. La courbe d'évolution commence au premier calcul et n'est pas reconstituée.
+- Style professionnel inspiré des outils du marché, sans reprendre la marque ni les écrans d'un éditeur.
+
+## 8. Emplacement et étapes
+
+Le dashboard actuel (`docs/`) reste tel quel ; AccessRisk s'ajoute à côté, sur la branche `accessrisk-v1`.
+
+```
+accessrisk/            moteur (PowerShell 5.1 et 7) et ce cahier
+tests/AccessRisk.*     scénarios Pester
+docs/accessrisk/       interface et identity-risk.json
+```
+
+1. ~~Choisir le calcul~~ : option C retenue.
+2. ~~Rapprochement des identités~~ : fait, avec ses tests (`tests/AccessRisk.Identities.Tests.ps1`).
+3. ~~Moteur, scénarios A à I, explications, `identity-risk.json`~~ : fait (`tests/AccessRisk.Engine.Tests.ps1`).
+4. Interface : vue globale, classement, fiche.
+5. Analyse, remédiation, effet des corrections (test I).
+
+## Décisions
+
+| Question | Décision | Date |
+|---|---|---|
+| Calcul A, B ou C | **C**, chaque facteur compté une fois | 16/12 |
+| `legacy-admin` (orphelin, rôle d'administration) | **Critique** d'office | 16/12 |
+| Révocation hors délai | **+2**, une fois par personne | 16/12 |
+| Points et seuils de la section 5 | appliqués par le moteur, à confirmer | — |

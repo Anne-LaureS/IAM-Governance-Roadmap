@@ -1,0 +1,216 @@
+﻿# AccessRisk, moteur de risque (accessrisk/Get-IdentityRisk.ps1) :
+#  1. les scénarios A à I du cahier de conception, sur un jeu fictif ;
+#  2. le jeu de données publié docs/accessrisk/identity-risk.json est reproduit depuis les dépôts voisins.
+
+BeforeDiscovery {
+    $parent = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+    $missing = @('IAM-Access-Recertification', 'IAM-JIT-PAM' | Where-Object { -not (Test-Path (Join-Path $parent $_)) })
+}
+
+BeforeAll {
+    $Root = Split-Path $PSScriptRoot -Parent
+    $Engine = Join-Path $Root 'accessrisk\Get-IdentityRisk.ps1'
+
+    function Set-Source([string]$Path, [string[]]$Lines) { Set-Content -LiteralPath $Path -Value $Lines -Encoding UTF8 }
+
+    function Invoke-Engine([string]$Source, [string]$Name) {
+        $out = Join-Path $TestDrive "$Name.json"
+        & $Engine -SourcePath $Source -PamPath "$Source\pam" -OutputPath $out -IdentitiesPath (Join-Path $TestDrive "$Name-id.json") 3> $null 6> $null
+        Get-Content $out -Raw -Encoding UTF8
+    }
+}
+
+Describe 'Scénarios (jeu fictif)' {
+    BeforeAll {
+        $src = Join-Path $TestDrive 'src'
+        New-Item -ItemType Directory -Path "$src\sample-data", "$src\pam" -Force | Out-Null
+        Set-Source "$src\sample-data\HR_Referential.csv" @(
+            'SamAccountName,Name,Status,Type,Owner,Department'
+            foreach ($p in 'standard', 'priv', 'sod', 'dormant', 'cumul', 'derog', 'double', 'adminx', 'revoque') { "$p,P $p,Active,Employee,,IT" }
+            'adm-adminx,P adminx (adm-adminx),Active,Admin,P adminx,'
+            'ancien,P ancien,Left,Employee,,IT')
+        Set-Source "$src\sample-data\Accounts_Inventory.csv" @('SamAccountName,Name', 'orphadmin,Orphan Admin', 'orphuser,Orphan User')
+        Set-Source "$src\CertificationCampaign.csv" @(
+            'Person,Application,Role,AppCriticality'
+            'P standard,Intranet,Intranet-Lecture,Non sensible'
+            'P priv,Coeur,Coeur-Admin,Très élevé'
+            'P sod,Paie,Paie-Saisie,Très élevé'
+            'P dormant,Coeur,Coeur-Admin,Très élevé'
+            'P cumul,Coeur,Coeur-Admin,Très élevé'
+            'P derog,Paie,Paie-Saisie,Très élevé'
+            'P double,Coeur,Coeur-Admin,Très élevé'
+            'P adminx,Intranet,Intranet-Lecture,Non sensible'
+            'P adminx (adm-adminx),Coeur,Coeur-Admin,Très élevé'
+            'P revoque,Paie,Paie-Saisie,Très élevé'
+            'P revoque,Paie,Paie-Admin,Très élevé'
+            'Orphan Admin (orphadmin),Coeur,Coeur-Admin,Très élevé'
+            'Orphan User (orphuser),Intranet,Intranet-Lecture,Non sensible')
+        Set-Source "$src\SoD_Violations.csv" @(
+            'Person,RuleName,Access1,Access2,Level,Status,Exception'
+            'P sod,Saisie et validation,Paie:Paie-Saisie,Paie:Paie-Valid,Critique,Validée,Aucune'
+            'P cumul,Saisie et validation,Paie:Paie-Saisie,Paie:Paie-Valid,Critique,Validée,Aucune'
+            'P cumul,Saisie et validation,Paie:Paie-Saisie,Paie:Paie-Valid,Critique,Validée,Aucune'
+            "P derog,Saisie et validation,Paie:Paie-Saisie,Paie:Paie-Valid,Critique,Validée,Active jusqu'au 2027-01-31"
+            'P revoque,Admin et saisie,Paie:Paie-Admin,Paie:Paie-Saisie,Élevé,Validée,Aucune')
+        Set-Source "$src\Untreated_Actions.csv" @('Person,Application,Role,AppCriticality', 'P sod,Paie,Paie-Saisie,Très élevé', 'P cumul,Coeur,Coeur-Admin,Très élevé')
+        Set-Source "$src\Remediation_Actions.csv" @('Person')
+        Set-Source "$src\Remediation_Verification.csv" @('Person,Application,Role,Status', 'P revoque,Paie,Paie-Admin,Vérifiée', 'P sod,Paie,Paie-Saisie,En attente')
+        Set-Source "$src\Dormant_Accounts.csv" @(
+            'SamAccountName,Signal,Severity'
+            'dormant,Dormant,Faible'
+            'cumul,Dormant,Faible'
+            'orphadmin,Orphelin,Élevée'
+            'orphuser,Orphelin,Moyenne')
+        Set-Source "$src\pam\Privileged_Account_Review.csv" @(
+            'SamAccountName,PrivilegedRoles,Compliant,Findings'
+            'double,Coeur-Admin,Non,Créer un compte dédié'
+            'revoque,Paie-Admin,Non,Créer un compte dédié')
+        Set-Source "$src\sod-exceptions.json" '[ { "Person": "P derog", "RuleName": "Saisie et validation", "CompensatingControl": "Revue mensuelle des journaux" } ]'
+
+        $json = Invoke-Engine $src 'fixture'
+        $result = $json | ConvertFrom-Json
+        $p = @{}
+        foreach ($i in $result.identities) { $p[$i.identityId] = $i }
+        function Get-Points($Identity, [string]$Type) { @($Identity.factors | Where-Object type -eq $Type | ForEach-Object residualPoints) }
+    }
+
+    It 'A : accès courants sur une application non sensible, risque faible' {
+        $p['standard'].level | Should -Be 'LOW'
+        $p['standard'].residualScore | Should -Be 1
+    }
+
+    It 'B : rôle d''administration sur application Très élevé sans autre signal, 5 points' {
+        $p['priv'].residualScore | Should -Be 5
+        Get-Points $p['priv'] 'PRIVILEGED_ACCESS' | Should -Be 2
+    }
+
+    It 'C : cumul SoD critique sur application Très élevé, au moins Élevé avec un second facteur' {
+        $p['sod'].level | Should -Be 'HIGH'
+        $p['sod'].residualScore | Should -Be 9
+    }
+
+    It 'D : compte dormant avec rôle d''administration, les deux facteurs apparaissent' {
+        Get-Points $p['dormant'] 'ACCOUNT_RISK' | Should -Be 1
+        Get-Points $p['dormant'] 'PRIVILEGED_ACCESS' | Should -Be 2
+    }
+
+    It 'E : plusieurs facteurs cumulés priment sur chacun pris seul' {
+        $p['cumul'].level | Should -Be 'CRITICAL'
+        $p['cumul'].rank | Should -BeLessThan $p['sod'].rank
+    }
+
+    It 'F : une dérogation active abaisse le risque résiduel, pas le risque inhérent' {
+        $p['derog'].inherentScore | Should -Be 8
+        $p['derog'].residualScore | Should -Be 4
+        $p['derog'].exceptions[0].compensatingControl | Should -Be 'Revue mensuelle des journaux'
+    }
+
+    It 'G : un même fait vu par deux sources compte une fois' {
+        Get-Points $p['double'] 'PRIVILEGED_ACCESS' | Should -Be 2
+        @($p['double'].factors | Where-Object type -eq 'PRIVILEGED_ACCESS').sources.Count | Should -Be 2
+        @($p['cumul'].factors | Where-Object type -eq 'SOD_EXTRA') | Should -BeNullOrEmpty
+    }
+
+    It 'H : un compte d''administration et le compte nominatif font une seule personne' {
+        $p.ContainsKey('adm-adminx') | Should -BeFalse
+        @($p['adminx'].accesses).Count | Should -Be 2
+        $p['adminx'].residualScore | Should -Be 5
+    }
+
+    It 'I : une révocation vérifiée abaisse le risque résiduel, pas le risque inhérent' {
+        $p['revoque'].inherentScore | Should -Be 9
+        $p['revoque'].residualScore | Should -Be 3
+    }
+
+    It 'une révocation encore en attente ne change rien' {
+        $p['sod'].residualScore | Should -Be $p['sod'].inherentScore
+    }
+
+    It 'classe Critique un compte orphelin avec rôle d''administration, et dit pourquoi' {
+        $p['orphadmin'].residualScore | Should -BeLessThan 12
+        $p['orphadmin'].level | Should -Be 'CRITICAL'
+        $p['orphadmin'].override | Should -Match 'orphelin'
+    }
+
+    It 'ne force pas le niveau d''un compte orphelin sans rôle d''administration' {
+        $p['orphuser'].level | Should -Be 'LOW'
+        $p['orphuser'].override | Should -BeNullOrEmpty
+    }
+
+    It 'explique chaque score : la somme des facteurs est le score' {
+        foreach ($i in $result.identities) {
+            [int](@($i.factors | ForEach-Object residualPoints) | Measure-Object -Sum).Sum | Should -Be $i.residualScore -Because $i.identityId
+            [int](@($i.factors | ForEach-Object points) | Measure-Object -Sum).Sum | Should -Be $i.inherentScore -Because $i.identityId
+            $i.summary | Should -Not -BeNullOrEmpty
+        }
+    }
+
+    It 'donne le même résultat à chaque exécution' {
+        Invoke-Engine (Join-Path $TestDrive 'src') 'fixture2' | Should -BeExactly $json
+    }
+}
+
+Describe 'Relevé daté de l''annuaire (jeu fictif)' {
+    BeforeAll {
+        $src = Join-Path $TestDrive 'releve'
+        New-Item -ItemType Directory -Path "$src\sample-data", "$src\pam", "$src\releves\2026-12-16", "$src\releves\2026-12-01" -Force | Out-Null
+        Set-Source "$src\sample-data\HR_Referential.csv" @('SamAccountName,Name,Status,Type,Owner,Department', 'retard,P retard,Active,Employee,,IT', 'retire,P retire,Active,Employee,,IT', 'ajout,P ajout,Active,Employee,,IT')
+        Set-Source "$src\app-criticality.json" '{ "Applications": [ { "Application": "Paie", "Criticality": "Très élevé" } ] }'
+        Set-Source "$src\CertificationCampaign.csv" @(
+            'Person,Application,Role,AppCriticality'
+            'P retard,Paie,Paie-Saisie,Très élevé'
+            'P retard,Paie,Paie-Valid,Très élevé'
+            'P retire,Paie,Paie-Saisie,Très élevé'
+            'P retire,Paie,Paie-Valid,Très élevé')
+        Set-Source "$src\SoD_Violations.csv" @(
+            'Person,RuleName,Access1,Access2,Level,Status,Exception'
+            'P retard,Saisie et validation,Paie:Paie-Saisie,Paie:Paie-Valid,Critique,Validée,Aucune'
+            'P retire,Saisie et validation,Paie:Paie-Saisie,Paie:Paie-Valid,Critique,Validée,Aucune')
+        Set-Source "$src\releves\2026-12-16\Audit_ResolveNested.csv" @(
+            'Application,Role,Members'
+            'Paie,Paie-Saisie,P retard; P retire'
+            'Paie,Paie-Valid,P retard'
+            'Paie,Paie-Admin,P ajout')
+        Set-Source "$src\releves\2026-12-16\Remediation_Verification.csv" @(
+            'Person,Application,Role,Status,DueDate'
+            'P retard,Paie,Paie-Saisie,Hors délai,2026-12-13'
+            'P retard,Paie,Paie-Valid,Hors délai,2026-12-13')
+        $result = Invoke-Engine $src 'releve' | ConvertFrom-Json
+        $p = @{}
+        foreach ($i in $result.identities) { $p[$i.identityId] = $i }
+    }
+
+    It 'prend le relevé le plus récent et sa date' { $result.asOf | Should -Be '2026-12-16' }
+
+    It 'ajoute 2 points une seule fois pour les révocations hors délai, et les recommande en premier' {
+        $late = @($p['retard'].factors | Where-Object type -eq 'REVOCATION_OVERDUE')
+        $late.Count | Should -Be 1
+        $late[0].residualPoints | Should -Be 2
+        $p['retard'].residualScore | Should -Be 10
+        $p['retard'].recommendations[0] | Should -Match 'en retard depuis le 2026-12-13'
+        $result.summary.revocationsOverdue | Should -Be 2
+    }
+
+    It 'un accès retiré de l''annuaire ne compte plus dans le risque résiduel, même hors campagne' {
+        $p['retire'].inherentScore | Should -Be 8
+        $p['retire'].residualScore | Should -Be 3
+        @($p['retire'].accesses | Where-Object removed).role | Should -Be 'Paie-Valid'
+    }
+
+    It 'un accès apparu depuis la campagne est évalué' {
+        $p['ajout'].residualScore | Should -Be 5
+    }
+}
+
+Describe 'Risque des identités du lab' -Skip:($missing.Count -gt 0) {
+    BeforeAll {
+        $out = Join-Path $TestDrive 'lab-risk.json'
+        & $Engine -OutputPath $out -IdentitiesPath (Join-Path $TestDrive 'lab-id.json') 6> $null
+        $produced = Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json
+        $published = Get-Content (Join-Path $Root 'docs\accessrisk\identity-risk.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    }
+
+    It 'reproduit docs/accessrisk/identity-risk.json' {
+        ($produced | ConvertTo-Json -Depth 8 -Compress) | Should -BeExactly ($published | ConvertTo-Json -Depth 8 -Compress)
+    }
+}
