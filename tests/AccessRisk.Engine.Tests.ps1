@@ -248,6 +248,18 @@ Describe 'Délais de traitement (jeu fictif)' {
         (Invoke-At '2026-02-01').sod.delayOverdue | Should -BeFalse
     }
 
+    It 'applique une dérogation décidée après la campagne, puis la compte en retard une fois expirée' {
+        New-Item -ItemType Directory "$src\releves" -Force | Out-Null
+        Set-Source "$src\SoD_Violations.csv" @('Person,RuleName,Access1,Access2,Level,Status,Exception,DueDate', 'P sod,Saisie et validation,Coeur:Coeur-Saisie,Coeur:Coeur-Valid,Élevé,À valider,Aucune,')
+        Set-Source "$src\releves\sod-decisions.json" '[ { "Person": "P sod", "RuleName": "Saisie et validation", "DecidedOn": "2026-01-01", "EndDate": "2026-03-31", "CompensatingControl": "Revue mensuelle" } ]'
+        $running = Invoke-At '2026-03-31'
+        $running.sod.exceptions[0].compensatingControl | Should -Be 'Revue mensuelle'
+        $running.sod.inherentScore | Should -BeGreaterThan $running.sod.residualScore
+        $expired = Invoke-At '2026-04-01'
+        $expired.sod.exceptions[0].state | Should -BeLike 'Expirée*'
+        $expired.sod.delayOverdue | Should -BeTrue
+    }
+
     It 'ne donne pas d''échéance à une identité au risque faible' {
         $first.simple.level | Should -Be 'LOW'
         $first.simple.dueDate | Should -BeNullOrEmpty

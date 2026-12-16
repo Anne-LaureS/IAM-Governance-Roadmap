@@ -241,6 +241,10 @@ ouvre le délai du nouveau niveau.
 `levelDueDate` garde cette échéance liée au niveau. `dueDate` retient la plus courte entre elle et celles des constats
 encore ouverts (cumul SoD validé sans dérogation active, révocation décidée).
 
+Les décisions prises après la campagne (`releves/sod-decisions.json` d'IAM-Access-Recertification) sont appliquées à la
+date du relevé : la règle devient validée, la dérogation ramène le cumul à 1 point, et passé sa date de fin il redevient
+entier et en retard.
+
 ## 6. Scénarios de test (Pester)
 
 | | Situation | Attendu |
