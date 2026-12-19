@@ -1,21 +1,21 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-12-16 12:10",
+  "generatedAt": "2026-12-19 21:41",
   "scope": {
     "applications": 21,
     "roles": 67,
     "people": 92,
     "privilegedPeople": 23
   },
-  "asOf": "2026-11-28",
+  "asOf": "2026-12-19",
   "kpis": {
     "sodViolations": 21,
     "sodPeople": 20,
     "sodCritical": 10,
-    "sodOverdue": 0,
-    "sodPending": 7,
+    "sodOverdue": 18,
+    "sodPending": 2,
     "exceptionsActive": 1,
     "exceptionsExpired": 1,
-    "revocationsOverdue": 0,
+    "revocationsOverdue": 12,
     "namingRate": 88.1,
     "privilegedNominative": 15,
     "leaversSlaRate": 50.0,
@@ -56,12 +56,12 @@ window.RISK_METRICS = {
       "byPriority": [
         {
           "priority": "Haute",
-          "count": 34,
+          "count": 44,
           "decided": 25
         },
         {
           "priority": "Moyenne",
-          "count": 28,
+          "count": 18,
           "decided": 2
         },
         {
@@ -72,8 +72,8 @@ window.RISK_METRICS = {
       ],
       "qualityFindings": 0,
       "qualityByType": [],
-      "defaultRevocations": 88,
-      "escalations": 60,
+      "defaultRevocations": 94,
+      "escalations": 54,
       "microCertPending": 2,
       "microCertLines": 2
     }
@@ -89,137 +89,709 @@ window.RISK_METRICS = {
         "count": 3
       }
     ],
-    "overdue": 0,
+    "overdue": 12,
     "verification": {
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-19",
       "byStatus": [
         {
-          "status": "Vérifiée",
-          "count": 15
+          "status": "Vérifiée, non tracée",
+          "count": 86
+        },
+        {
+          "status": "En attente",
+          "count": 11
         }
       ],
-      "verified": 15,
+      "verified": 86,
       "failed": 0,
       "items": [
         {
+          "person": "Alexis Maillard",
+          "role": "Tresorerie-FrontOffice",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Alice Fontaine",
+          "role": "ERP-Utilisateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Alix Leclerc",
+          "role": "Paiements-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Alix Leclerc",
+          "role": "KYC-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Alix Leclerc",
+          "role": "Credit-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Alix Leclerc",
+          "role": "Monetique-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Alix Leclerc",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Amelie Delmas",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Amelie Delmas",
+          "role": "Credit-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Ancien Collaborateur (former-employee)",
+          "role": "Paiements-Validateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Ancien Collaborateur (former-employee)",
+          "role": "Monetique-Legacy-Operateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Ancien Utilisateur01 (old-user01)",
+          "role": "Credit-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Ancien Utilisateur02 (old-user02)",
+          "role": "Paiements-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Baptiste Vasseur",
+          "role": "Paiements-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Baptiste Vasseur",
+          "role": "KYC-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Baptiste Vasseur",
+          "role": "Credit-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Baptiste Vasseur",
+          "role": "Monetique-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Baptiste Vasseur",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
           "person": "Bastien Henry",
           "role": "CoreBanking-Admin",
-          "ticket": "REM-2026-006",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "Bastien Henry",
           "role": "Paiements-Validateur",
-          "ticket": "REM-2026-007",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Bastien Henry",
+          "role": "Paiements-Initiateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Bastien Henry",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Camille Roussel",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "Cecile Durand",
-          "role": "CoreBanking-Admin",
-          "ticket": "REM-2026-005",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Chloe Marchand",
+          "role": "Credit-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Chloe Marchand",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Christophe Bonnin (adm-cbonnin)",
+          "role": "CoreBanking-Admin",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Clara Picard",
+          "role": "Tresorerie-BackOffice",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Clara Picard",
+          "role": "CoreBanking-Operateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Compte Test (test-user)",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "David Fabre",
-          "role": "Paiements-Validateur",
-          "ticket": "REM-2026-001",
+          "role": "Paiements-Initiateur",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
-          "person": "Elodie Loiseau",
-          "role": "Tresorerie-BackOffice",
-          "ticket": "REM-2026-002",
+          "person": "David Fabre",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Emma Bonnet",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "Enzo Riou",
           "role": "CoreBanking-Admin",
-          "ticket": "REM-2026-008",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Gaspard Fleury",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Gaspard Fleury",
+          "role": "ERP-ModificationTiers",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Gaspard Fleury",
+          "role": "Credit-Decisionnaire",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Gaspard Fleury",
+          "role": "ERP-Approbateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Hector Bertin",
+          "role": "Monetique-Operateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "hlemoine",
           "role": "ERP-Admin",
-          "ticket": "REM-2026-009",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Hugo Guerin",
+          "role": "KYC-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Ines Vidal",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Ines Vidal",
+          "role": "Credit-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Jade Moulin",
+          "role": "Monetique-Operateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "jdupont",
           "role": "ERP-Utilisateur",
-          "ticket": "REM-2026-010",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
-        },
-        {
-          "person": "Julie Masson",
-          "role": "KYC-Validateur",
-          "ticket": "REM-2026-011",
-          "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
-        },
-        {
-          "person": "lrousseau",
-          "role": "SIRH-Admin",
-          "ticket": "REM-2026-012",
-          "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
-        },
-        {
-          "person": "Maxime Chevalier",
-          "role": "Credit-Decisionnaire",
-          "ticket": "REM-2026-013",
-          "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
-        },
-        {
-          "person": "Nicolas Aubert",
-          "role": "Security-Admin",
-          "ticket": "REM-2026-014",
-          "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
-        },
-        {
-          "person": "Hugo Guerin",
-          "role": "CRM-Lecture",
-          "ticket": "REM-2026-003",
-          "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "Jules Barre",
           "role": "Comptabilite-Approbateur",
-          "ticket": "REM-2026-016",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Jules Barre",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Julie Masson",
+          "role": "CoreBanking-Operateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Julie Masson",
+          "role": "KYC-Validateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Julie Masson",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Karl Meyer",
+          "role": "KYC-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "kdiallo",
+          "role": "ERP-Utilisateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Laura Carpentier",
+          "role": "KYC-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Legacy Admin (legacy-admin)",
+          "role": "CoreBanking-Admin",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "lrousseau",
+          "role": "SIRH-Admin",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Manon Marechal",
+          "role": "Credit-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Marion Riviere",
+          "role": "Paiements-Initiateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Marion Riviere",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Maxime Chevalier",
+          "role": "Credit-Decisionnaire",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Maxime Chevalier",
+          "role": "Credit-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Maxime Chevalier",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Nadir Hamon",
+          "role": "KYC-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Nicolas Aubert",
+          "role": "Security-Admin",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Nicolas Perrin",
+          "role": "Credit-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Nicolas Perrin",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Olivier Bourgeois",
+          "role": "CoreBanking-Operateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Olivier Bourgeois",
+          "role": "Tresorerie-BackOffice",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Paul Dumont",
+          "role": "Credit-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Paul Dumont",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "rmoreau",
+          "role": "ERP-Utilisateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Romain Poirier",
+          "role": "Credit-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Romain Poirier",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         },
         {
           "person": "Sabrina Lopes",
           "role": "Comptabilite-Approbateur",
-          "ticket": "REM-2026-017",
+          "ticket": "",
           "path": "—",
-          "status": "Vérifiée",
-          "detail": ""
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Sarah Colin",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "sfontaine",
+          "role": "ERP-Utilisateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Sofia Brunet",
+          "role": "KYC-Analyste",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Sofia Brunet",
+          "role": "KYC-Validateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Stagiaire Conformite2023 (stagiaire-2023)",
+          "role": "KYC-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Stella Laporte",
+          "role": "Credit-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Theo Tessier",
+          "role": "Monetique-Operateur",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Thomas Lambert",
+          "role": "CoreBanking-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "tnoel",
+          "role": "ERP-Support",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Victor Navarro",
+          "role": "Tresorerie-FrontOffice",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Yanis Collet",
+          "role": "Credit-Consultation",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Lucie Gaillard",
+          "role": "IAM-ApprobateurAcces",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
+        },
+        {
+          "person": "Zoe Petit",
+          "role": "IAM-CreationComptes",
+          "ticket": "",
+          "path": "—",
+          "status": "Vérifiée, non tracée",
+          "detail": "Accès retiré, sans exécution déclarée : rattacher le retrait à un ticket."
         }
       ]
     }
@@ -796,7 +1368,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Bastien Henry",
@@ -808,7 +1380,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Non recevable (règle Critique)",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Cecile Durand",
@@ -820,7 +1392,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "David Fabre",
@@ -832,7 +1404,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Elodie Loiseau",
@@ -844,7 +1416,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Jules Barre",
@@ -856,7 +1428,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Julie Masson",
@@ -868,7 +1440,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Maxime Chevalier",
@@ -880,7 +1452,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-11-29",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Sofia Brunet",
@@ -888,11 +1460,11 @@ window.RISK_METRICS = {
         "access1": "KYC-LCBFT:KYC-Analyste",
         "access2": "KYC-LCBFT:KYC-Validateur",
         "level": "Critique",
-        "status": "À valider",
+        "status": "Validée",
         "criticality": "Très élevé",
         "exception": "Aucune",
-        "dueDate": "",
-        "overdue": false
+        "dueDate": "2026-11-29",
+        "overdue": true
       },
       {
         "person": "Lucie Gaillard",
@@ -900,11 +1472,11 @@ window.RISK_METRICS = {
         "access1": "IAM-Portail:IAM-Provisioning",
         "access2": "IAM-Portail:IAM-ApprobateurAcces",
         "level": "Critique",
-        "status": "À valider",
+        "status": "Validée",
         "criticality": "Élevé",
         "exception": "Aucune",
-        "dueDate": "",
-        "overdue": false
+        "dueDate": "2026-11-29",
+        "overdue": true
       },
       {
         "person": "Enzo Riou",
@@ -916,7 +1488,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Expirée le 2026-10-31",
         "dueDate": "2026-12-03",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Gaspard Fleury",
@@ -924,11 +1496,11 @@ window.RISK_METRICS = {
         "access1": "ERP:ERP-ModificationTiers",
         "access2": "ERP:ERP-Approbateur",
         "level": "Élevé",
-        "status": "À valider",
+        "status": "Validée",
         "criticality": "Très élevé",
         "exception": "Aucune",
-        "dueDate": "",
-        "overdue": false
+        "dueDate": "2026-12-03",
+        "overdue": true
       },
       {
         "person": "hlemoine",
@@ -940,7 +1512,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-12-03",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "jdupont",
@@ -952,7 +1524,7 @@ window.RISK_METRICS = {
         "criticality": "Très élevé",
         "exception": "Aucune",
         "dueDate": "2026-12-03",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Fabien Guillot",
@@ -976,7 +1548,7 @@ window.RISK_METRICS = {
         "criticality": "Élevé",
         "exception": "Aucune",
         "dueDate": "2026-12-03",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Lucas Baron",
@@ -996,11 +1568,11 @@ window.RISK_METRICS = {
         "access1": "ITSM:ITSM-Deploiement",
         "access2": "ITSM:ITSM-ApprobateurChangement",
         "level": "Élevé",
-        "status": "À valider",
+        "status": "Validée",
         "criticality": "Élevé",
         "exception": "Aucune",
-        "dueDate": "",
-        "overdue": false
+        "dueDate": "2026-12-03",
+        "overdue": true
       },
       {
         "person": "Nicolas Aubert",
@@ -1024,7 +1596,7 @@ window.RISK_METRICS = {
         "criticality": "Élevé",
         "exception": "Aucune",
         "dueDate": "2026-12-03",
-        "overdue": false
+        "overdue": true
       },
       {
         "person": "Zoe Petit",
@@ -1032,11 +1604,11 @@ window.RISK_METRICS = {
         "access1": "IAM-Portail:IAM-CreationComptes",
         "access2": "IAM-Portail:IAM-ApprobateurAcces",
         "level": "Élevé",
-        "status": "À valider",
+        "status": "Validée",
         "criticality": "Élevé",
         "exception": "Aucune",
-        "dueDate": "",
-        "overdue": false
+        "dueDate": "2026-12-03",
+        "overdue": true
       }
     ]
   },
@@ -1376,6 +1948,24 @@ window.RISK_METRICS = {
       "sodViolations": 21,
       "sodCritical": 10,
       "sodOverdue": 0,
+      "namingRate": 88.1,
+      "privilegedNominative": 15,
+      "leaversSlaRate": 50.0,
+      "mfaRate": 80.0,
+      "alibiRoles": 26,
+      "campaignLines": 177,
+      "revocations": 15,
+      "riskAccounts": 7
+    },
+    {
+      "label": "Campagne 2",
+      "date": "2026-12-19",
+      "source": "calculé par Get-RiskMetrics.ps1",
+      "applications": 21,
+      "people": 92,
+      "sodViolations": 21,
+      "sodCritical": 10,
+      "sodOverdue": 18,
       "namingRate": 88.1,
       "privilegedNominative": 15,
       "leaversSlaRate": 50.0,
