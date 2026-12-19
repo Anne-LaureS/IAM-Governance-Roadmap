@@ -409,6 +409,32 @@ des comptes à risque vont de la plus haute à la plus basse. Ni l'ordre de
 `Group-Object` ni celui de `Sort-Object` à égalité ne sont les mêmes sous Windows PowerShell 5.1 et
 sous PowerShell 7 : sans cette règle, le dashboard changerait d'ordre selon la machine qui le calcule.
 
+## 🗂️ Structure du repo
+
+```text
+IAM-Governance-Roadmap/
+├── .github/                             # CI GitHub Actions (tests 5.1 et 7) (1 fichier)
+├── accessrisk/                          # moteur AccessRisk (risque par identité)
+│   ├── data/                            # table d'identités normalisée (1 fichier)
+│   ├── CONCEPTION.md                    # conception du moteur et de ses facteurs
+│   ├── Get-IdentityRisk.ps1             # calcule le risque de chaque identité et son historique
+│   └── Normalize-Identities.ps1         # réunit les sources en une table d'identités
+├── docs/                                # site publié (GitHub Pages) : KPI et AccessRisk (14 fichiers)
+├── screenshots/                         # captures du README (9 fichiers)
+├── scripts/                             # scripts des KPI du programme
+│   ├── Get-HistoricalReplay.ps1         # rejoue l'historique git pour les premiers instantanés
+│   └── Get-RiskMetrics.ps1              # calcule les indicateurs et l'historique des instantanés
+├── tests/                               # tests Pester
+│   ├── AccessRisk.Engine.Tests.ps1      # moteur de risque : facteurs, niveaux, résultats publiés
+│   ├── AccessRisk.Identities.Tests.ps1  # table d'identités et relevés
+│   ├── Metrics.Tests.ps1                # indicateurs recalculés depuis les dépôts
+│   └── Quality.Tests.ps1                # analyse statique de tous les scripts (PSScriptAnalyzer)
+├── LICENSE                              # Licence MIT
+├── MODELE-DE-ROLES.md                   # modèle de rôles métier et techniques
+├── PSScriptAnalyzerSettings.psd1        # réglages de l'analyse statique
+└── README.md                            # ce document : roadmap, gouvernance, KPI
+```
+
 ## ✅ Tests
 
 Chaque push et chaque pull request lancent les tests ([`tests/`](tests/), Pester) sous **Windows
