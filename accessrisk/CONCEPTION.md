@@ -4,7 +4,7 @@
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
 les choix de calcul sont dans [Décisions](#-décisions).
 
-> Données : lab `society.local`, entièrement fictif, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les corrections. Aucune donnée d'entreprise.
+> Données : lab expérimental `society.local`, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les corrections. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
 
 ## 🔄 1. Ce qui change
@@ -300,7 +300,7 @@ Charte « néon » commune à AccessRisk, aux [KPI du programme](../docs/kpi.htm
 
 **Cinq écrans** : Vue globale, Classement des identités, Fiche identité, Analyse, Remédiation.
 
-- L'utilisatrice connectée est « Anne-Laure Simonnet ». Les profils à risque sont les personnes **fictives** du lab.
+- L'utilisatrice connectée est « Anne-Laure Simonnet ». Les profils à risque sont les personnes du lab **expérimental**.
 - Tous les chiffres sont calculés. La courbe d'évolution garde le premier calcul puis le dernier relevé de chaque mois ; elle n'est pas reconstituée.
 - Style professionnel inspiré des outils du marché, sans reprendre la marque ni les écrans d'un éditeur.
 ## 🛣️ 8. Emplacement et étapes

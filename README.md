@@ -59,7 +59,7 @@ flowchart LR
 ### 📉 Avant / après : l'effet des corrections
 
 Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en sept temps, avec un nouveau relevé
-de l'annuaire après chacun. Personnes fictives du lab.
+de l'annuaire après chacun. Personnes du lab expérimental.
 
 | Sur 92 identités, après chaque étape | Critiques | Élevées | Modérées | Faibles | Révocations hors délai | Accès dans l'annuaire |
 |---|---|---|---|---|---|---|
