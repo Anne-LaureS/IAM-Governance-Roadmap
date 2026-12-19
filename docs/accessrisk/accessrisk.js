@@ -298,12 +298,12 @@
   }
 
   var root = document.documentElement;
-  function stored() { try { return localStorage.getItem("accessrisk-theme"); } catch (e) { return null; } }
-  root.setAttribute("data-theme", stored() || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  function stored() { try { return localStorage.getItem("accessrisk-theme-v2"); } catch (e) { return null; } }
+  root.setAttribute("data-theme", stored() || "dark");
   document.getElementById("theme").addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    try { localStorage.setItem("accessrisk-theme", next); } catch (e) { /* stockage indisponible */ }
+    try { localStorage.setItem("accessrisk-theme-v2", next); } catch (e) { /* stockage indisponible */ }
   });
   document.getElementById("search").addEventListener("submit", function (e) { e.preventDefault(); });
   document.getElementById("q").addEventListener("input", function () {

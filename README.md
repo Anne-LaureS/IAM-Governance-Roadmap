@@ -12,6 +12,8 @@ technique réellement construit et testé pour la livrer (pas une maquette théo
 
 🧩 **[Modèle de rôles](MODELE-DE-ROLES.md)** — familles de rôles, criticité des applications, combinaisons interdites, cycles de vie et RACI : le modèle commun à tous les outils, avec le fichier ou le script qui applique chaque élément.
 
+🧑‍💼 **PilotIAM** (dépôt séparé, `PilotIAM`) — le cockpit qui relie ce programme à ses deux publics : le **responsable d'application**, qui décide (file de décisions classée par **gain de risque**, mesuré par le moteur AccessRisk rejoué sans l'accès concerné), et l'**équipe IAM**, qui pilote (où retirer du risque, qui relancer) et qui dispose d'une page « Preuve » comparant les ordres de traitement (par gain, par priorité de campagne, au hasard). Il ne refait pas AccessRisk ni les KPI : il y renvoie et réutilise leurs exports et ceux des autres dépôts, sans rien recalculer à la main.
+
 ## 🛡️ AccessRisk — Identity Risk Intelligence
 
 **[Ouvrir la démo en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/)**
@@ -175,7 +177,7 @@ mindmap
 | **3. Automatisation** | Ne plus dépendre d'une action manuelle pour créer, modifier ou couper un accès | [IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle) | Cycle Joiner/Mover/Leaver exécuté sans intervention manuelle sur le périmètre pilote |
 | **4. PAM** | Maîtriser les accès à privilège dans la durée (accès temporaire), les secrets partagés (stockage, rotation) et les sessions d'administration (bastion) | [IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM), bastion Apache Guacamole | Accès juste-à-temps opérationnel + au moins un secret de compte de service géré (stocké, retiré, tourné) + administration du contrôleur de domaine uniquement par le bastion, sessions enregistrées |
 | **5. Authentification** | Fiabiliser et documenter le diagnostic de la porte d'entrée, moderne et legacy | [Okta-SSO-Debug-Lab](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab), [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab) | Runbooks de debug adoptés par le support N2, temps de résolution d'incident d'auth réduit |
-| **6. Pilotage continu** | Maintenir la gouvernance dans la durée, pas juste au lancement | Comité de pilotage + KPIs (voir plus bas) | Cycle de recertification récurrent, KPIs suivis en continu |
+| **6. Pilotage continu** | Maintenir la gouvernance dans la durée, pas juste au lancement | Comité de pilotage + KPIs (voir plus bas), [AccessRisk](#️-accessrisk--identity-risk-intelligence) et le cockpit **PilotIAM** (dépôt séparé) | Cycle de recertification récurrent, KPIs suivis en continu |
 
 Les phases 1 à 3 sont séquentielles (chacune dépend des données produites par la précédente) ;
 les phases 4 et 5 sont mobilisables en parallèle dès le cadrage, puisqu'elles ne dépendent pas
