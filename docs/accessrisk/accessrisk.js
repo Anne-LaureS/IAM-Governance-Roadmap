@@ -90,13 +90,14 @@
   function trend() {
     var series = [["critical", "Critiques", "var(--critical)"], ["high", "Élevées", "var(--high)"], ["medium", "Modérées", "var(--medium)"], ["revocationsOverdue", "Révocations en retard", "var(--blue-bright)"]];
     if (!points.length) return el("p", { "class": "empty", text: "Aucun relevé." });
-    var months = periods(), first = points[0];
+    var months = periods(), first = points[0], now = points[points.length - 1];
+    // Le tableau « Au départ / Aujourd'hui » reste toujours affiché ; la courbe s'y ajoute dès qu'il y a deux mois de relevés.
+    var rows = [["critical", "Critique"], ["high", "Élevé"], ["medium", "Modéré"], ["low", "Faible"], ["revocationsOverdue", "Révocations en retard"]];
+    var two = points.length > 1;
+    var summary = table(["", "Au départ"].concat(two ? ["Aujourd'hui"] : []), rows.map(function (r) { return [r[1], num(first[r[0]])].concat(two ? [num(now[r[0]])] : []); }));
+    var caption = two ? "Au départ : relevé du " + date(first.asOf) + ". Aujourd'hui : relevé du " + date(now.asOf) + "." : "Point de départ, relevé du " + date(first.asOf) + ".";
     if (months.length < 2) {
-      var now = points[points.length - 1];
-      var rows = [["critical", "Critique"], ["high", "Élevé"], ["medium", "Modéré"], ["low", "Faible"], ["revocationsOverdue", "Révocations en retard"]];
-      return el("div", {}, [
-        table(["", "Au départ"].concat(points.length > 1 ? ["Aujourd'hui"] : []), rows.map(function (r) { return [r[1], num(first[r[0]])].concat(points.length > 1 ? [num(now[r[0]])] : []); })),
-        el("p", { "class": "empty", text: (points.length > 1 ? "Du premier au dernier relevé (" + points.length + ")." : "Point de départ, relevé du " + date(first.asOf) + ".") + " La courbe apparaîtra avec un relevé d'un autre mois." })]);
+      return el("div", {}, [summary, el("p", { "class": "empty", text: caption + " La courbe apparaîtra avec un relevé d'un autre mois." })]);
     }
     var shown = [first].concat(months);
     var W = 420, H = 170, max = 1;
@@ -113,7 +114,7 @@
         svg.appendChild(el("text", { x: x(i) + 9, y: y(p[s[0]]) + 4, "class": "axis", text: String(p[s[0]]) }));
       });
     });
-    return el("div", { "class": "trend" }, [svg,
+    return el("div", { "class": "trend" }, [summary, el("p", { "class": "empty", text: caption }), svg,
       el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
       el("p", { "class": "empty", text: "Le départ, puis le dernier relevé de chaque mois." })]);
   }

@@ -4,7 +4,7 @@
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
 les choix de calcul sont dans [Décisions](#-décisions).
 
-> Données : lab expérimental `society.local`, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les corrections. Aucune donnée d'entreprise.
+> Données : lab expérimental `society.local`, campagne close au **28/11/2026**, annuaire relevé le **16/12/2026**, avant puis après les corrections, puis le **19/12/2026** après la clôture de la campagne 2. Aucune donnée d'entreprise.
 > Le score est un **indicateur relatif d'aide à la décision**, pas une probabilité de compromission.
 
 ## 🔄 1. Ce qui change
@@ -242,6 +242,10 @@ permanent d'`adm-cbonnin` est enfin remplacé par un accès juste-à-temps (`rel
 défaut de la clôture a ensuite été appliquée à 61 accès jamais revus (`releves/2026-12-16-8`, 61 vérifiées), hors rôles
 d'administration, comptes de service et dérogation. `old-user02`, dernier compte orphelin, déjà sans
 rôle, est ensuite désactivé (`releves/2026-12-16-9`) : son risque résiduel tombe à zéro.
+
+Le 19/12, la campagne 2 a été close : six retraits décidés par les responsables, approuvés par l'équipe IAM, puis appliqués
+(`releves/2026-12-19-2`, tickets `REM-2026-084` à `089`). Le relevé compte 87 accès (93 avant) : 0 critique, 0 élevée,
+8 modérées (9 avant), 84 faibles, aucune révocation hors délai. C'est le point « Campagne 2 » de l'historique.
 
 ## ⏰ Échéances de traitement
 
