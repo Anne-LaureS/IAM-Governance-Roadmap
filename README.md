@@ -320,33 +320,33 @@ Neuf relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 SoD qualifiées, puis avec les rôles qui donnent un exemple réel à chaque archétype SoD. Chaque écart
 s'explique par un changement de périmètre ou de règles : ce n'est pas encore une tendance dans le temps.
 
-![SoD Violations](https://img.shields.io/badge/Violations%20SoD-21-orange?style=for-the-badge)
-![SoD Critique](https://img.shields.io/badge/dont%20Critique-10-b4302a?style=for-the-badge)
+![SoD Violations](https://img.shields.io/badge/Violations%20SoD-3-orange?style=for-the-badge)
+![SoD Critique](https://img.shields.io/badge/dont%20Critique-0-b4302a?style=for-the-badge)
 ![Rôles alibi](https://img.shields.io/badge/R%C3%B4les%20alibi-26-0d1117?style=for-the-badge)
-![Accès révoqués](https://img.shields.io/badge/Acc%C3%A8s%20r%C3%A9voqu%C3%A9s-15-0d1117?style=for-the-badge)
+![Accès révoqués](https://img.shields.io/badge/Acc%C3%A8s%20r%C3%A9voqu%C3%A9s-97-0d1117?style=for-the-badge)
 ![JML succès](https://img.shields.io/badge/JML%20lab%20initial-100%25-2ea44f?style=for-the-badge)
 ![MFA](https://img.shields.io/badge/MFA%20par%20criticit%C3%A9-4%2F5%20conformes-007DC1?style=for-the-badge&logo=okta&logoColor=white)
 ![Bastion](https://img.shields.io/badge/Sessions%20bastion-4%2F4%20conformes-2ea44f?style=for-the-badge)
 ![Identités non humaines](https://img.shields.io/badge/Identit%C3%A9s%20non%20humaines-7%2F13%20conformes-orange?style=for-the-badge)
 
-Les 4 premiers badges portent sur l'instantané « Archétypes complets » ; le badge JML porte sur
+Les 4 premiers badges portent sur l'instantané « Campagne 2 » (19/12/2026, SoD, décisions et révocations de cette campagne) ; le badge JML porte sur
 l'échantillon du lab initial (6 lignes traitées, 6 succès).
 
-| Indicateur | Lab initial | Lab enrichi | SoD qualifiée | Archétypes complets |
-|---|---|---|---|---|
-| Applications auditées | 8 | 20 | 20 | 21 |
-| Personnes distinctes | 21 | 92 | 92 | 92 |
-| Violations SoD | 3 | 14 | 17 | 21 |
-| dont Critique | — ¹ | — ¹ | 9 | 10 |
-| SoD hors délai (au 28/11/2026) | — ¹ | — ¹ | 0 | 0 |
-| Rôles conformes à la convention de nommage | 100 % (20 sur 20) * | 86,9 % (53 sur 61) * | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) |
-| Rôle Admin sur un compte nominatif | — ² | 15 * | 15 (sur 23) | 15 (sur 23) |
-| Départs désactivés sous 24 h | — ³ | — ³ | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) |
-| Applications Okta avec le MFA exigé par leur criticité | — ⁴ | — ⁴ | — ⁴ | 4 sur 5 (80 %) |
-| Candidats rôles alibi | 12 | 24 | 24 | 26 |
-| Lignes de la campagne | 32 | 166 | 166 | 177 |
-| Révocations produites | 3 | 15 | 15 | 15 |
-| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | — ² | 7 | 7 | 7 |
+| Indicateur | Lab initial | Lab enrichi | SoD qualifiée | Archétypes complets | Campagne 2 |
+|---|---|---|---|---|---|
+| Applications auditées | 8 | 20 | 20 | 21 | 21 |
+| Personnes distinctes | 21 | 92 | 92 | 92 | 92 |
+| Violations SoD (en cours) | 3 | 14 | 17 | 21 | 3 (sur 21 relevées, 18 levées) |
+| dont Critique | — ¹ | — ¹ | 9 | 10 | 0 |
+| SoD hors délai (au 28/11/2026) | — ¹ | — ¹ | 0 | 0 | 1 (au 19/12/2026) |
+| Rôles conformes à la convention de nommage | 100 % (20 sur 20) * | 86,9 % (53 sur 61) * | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) | 88,1 % (59 sur 67) |
+| Rôle Admin sur un compte nominatif | — ² | 15 * | 15 (sur 23) | 15 (sur 23) | 15 (sur 23) |
+| Départs désactivés sous 24 h | — ³ | — ³ | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) | 1 sur 2 |
+| Applications Okta avec le MFA exigé par leur criticité | — ⁴ | — ⁴ | — ⁴ | 4 sur 5 (80 %) | 4 sur 5 (80 %) |
+| Candidats rôles alibi | 12 | 24 | 24 | 26 | 26 |
+| Lignes de la campagne | 32 | 166 | 166 | 177 | 173 |
+| Révocations produites | 3 | 15 | 15 | 15 | 97 (6 décidées, 91 par défaut) |
+| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | — ² | 7 | 7 | 7 | 7 |
 
 \* Recalculé a posteriori : les outils actuels rejoués sur les données de l'époque, extraites de l'historique git ([`scripts/Get-HistoricalReplay.ps1`](scripts/Get-HistoricalReplay.ps1), qui vérifie d'abord que le périmètre reconstitué redonne celui publié).
 
@@ -363,14 +363,14 @@ Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur
 déclarées dans Okta, dont la connexion à midPoint et au bastion d'administration (Très élevé, deux facteurs), CRM (Élevé)
 n'exige qu'un facteur, un écart volontaire pour vérifier que le contrôle le détecte.
 
-Répartition de la campagne de l'instantané « Archétypes complets » (177 lignes) :
+Répartition de la campagne de l'instantané « Campagne 2 » (173 lignes, 19/12/2026) :
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#17bfa0","pie2":"#f85c6f","pie3":"#f89c18","pieTitleTextColor":"#6e7781","pieSectionTextColor":"#1f2328","pieLegendTextColor":"#6e7781","pieStrokeColor":"#ffffff","pieOuterStrokeColor":"#ffffff","pieStrokeWidth":"2px","pieOpacity":"1"}}}%%
 pie title Décisions de la campagne de recertification
-    "Approuvé (14)" : 14
-    "Révoqué (15)" : 15
-    "Non traité (148)" : 148
+    "Approuvé (37)" : 37
+    "Révoqué (6)" : 6
+    "Non traité (130)" : 130
 ```
 
 Seules les lignes liées aux violations SoD (et un mover mal traité) ont été décidées, à titre

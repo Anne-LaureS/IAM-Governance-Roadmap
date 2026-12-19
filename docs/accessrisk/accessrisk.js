@@ -140,7 +140,7 @@
         el("div", { "class": "grid kpis" }, [
           tile("t-blue", s.identities, "Identités analysées", s.toReview + " absentes du référentiel RH, à revoir"),
           tile("t-red", s.byLevel.CRITICAL + s.byLevel.HIGH, "Identités à risque élevé ou critique", s.privilegedAtRisk + " avec un rôle d'administration"),
-          tile("t-amber", s.sodViolations, "Violations SoD relevées", withSod + " identités encore concernées"),
+          tile("t-amber", s.sodOpen === undefined ? s.sodViolations : s.sodOpen, "Cumuls SoD encore présents", s.sodOpen === undefined ? withSod + " identités encore concernées" : withSod + " identités concernées · " + (s.sodViolations - s.sodOpen) + " levés sur " + s.sodViolations + " relevés"),
           tile("t-teal", s.revocationsOverdue, "Révocations hors délai", "décidées, toujours présentes dans l'annuaire")]),
         el("p", { "class": "note", style: "margin:16px 0", text: s.delaysOverdue
           ? s.delaysOverdue + (s.delaysOverdue > 1 ? " identités au-delà de leur" : " identité au-delà de son") + " délai de traitement : à remonter au RSSI."

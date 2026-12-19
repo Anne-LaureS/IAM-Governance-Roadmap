@@ -64,6 +64,7 @@
 [CmdletBinding()]
 param(
     [string]$SourcePath,
+    [string]$CampaignFolder,
     [string]$SnapshotLabel = "Lab enrichi",
     [string]$SnapshotDate = (Get-Date -Format "yyyy-MM-dd"),
     [string]$OutputFolder,
@@ -78,6 +79,14 @@ param(
 if (-not $SourcePath)   { $SourcePath   = Join-Path $PSScriptRoot "..\..\IAM-Access-Recertification" }
 if (-not $OutputFolder) { $OutputFolder = Join-Path $PSScriptRoot "..\docs\data" }
 $SourcePath = (Resolve-Path $SourcePath).Path
+# Campagne mesurée : le dossier campagne-N le plus récent (SoD, décisions, révocations, qualité de revue de cette campagne) ;
+# à défaut, les fichiers à la racine du dépôt.
+if (-not $CampaignFolder) {
+    $latestCampaign = @(Get-ChildItem $SourcePath -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^campagne-\d+$' -and (Test-Path (Join-Path $_.FullName "CertificationCampaign.csv")) } |
+        Sort-Object { [int]($_.Name -replace '\D', '') }) | Select-Object -Last 1
+    if ($latestCampaign) { $CampaignFolder = $latestCampaign.FullName }
+}
+if ($CampaignFolder) { $CampaignFolder = (Resolve-Path $CampaignFolder).Path }
 # Sources complémentaires, facultatives (dépôts voisins) : calculées ici, $PSScriptRoot pouvant
 # être vide dans le bloc param sous Windows PowerShell 5.1.
 if (-not $RoleAuditPath) { $RoleAuditPath = Join-Path $PSScriptRoot "..\..\LDAP-App-Role-Audit" }
@@ -92,6 +101,11 @@ $files = @{
     Campaign   = "CertificationCampaign.csv"
     Remediation = "Remediation_Actions.csv"
     Audit      = "sample-data\LDAP_Applications_Roles_Audit.csv"
+}
+if ($CampaignFolder) {
+    # Fichiers de la campagne : à la racine du dossier (SoD, décisions) et dans cloture\ (révocations, qualité, non traitées).
+    foreach ($k in 'Sod', 'Campaign') { $f = Join-Path $CampaignFolder $files[$k]; if (Test-Path $f) { $files[$k] = $f.Substring($SourcePath.Length + 1) } }
+    $cl = Join-Path $CampaignFolder "cloture\Remediation_Actions.csv"; if (Test-Path $cl) { $files["Remediation"] = $cl.Substring($SourcePath.Length + 1) }
 }
 foreach ($k in $files.Keys) {
     $path = Join-Path $SourcePath $files[$k]
@@ -123,6 +137,30 @@ function ConvertTo-CountOrder {
 }
 
 $sod = Read-Source Sod
+# Cumuls SoD encore présents au dernier relevé : la liste suivie (SoD_Violations.csv) garde toutes les violations relevées, y compris celles
+# que les révocations ont levées ; l'indicateur compte ce qui reste, rejoué sur l'audit du dernier relevé (dates de première détection conservées).
+$sodRoot = @(Import-Csv (Join-Path $SourcePath "SoD_Violations.csv"))
+$sodTracked = $sodRoot.Count
+$sodRelDir = $null
+if (Test-Path (Join-Path $SourcePath "releves")) {
+    $lastRel = @(Get-ChildItem (Join-Path $SourcePath "releves") -Directory | Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}(-\d+)?$' -and (Test-Path (Join-Path $_.FullName "Audit_Direct.csv")) } | Sort-Object Name) | Select-Object -Last 1
+    if ($lastRel) { $sodRelDir = $lastRel.FullName }
+}
+$sodFinder = Join-Path $SourcePath "Find-SoDViolations.ps1"
+if ($sodRelDir -and (Test-Path $sodFinder) -and (Test-Path (Join-Path $SourcePath "sod-rules.json"))) {
+    $sodTmp = Join-Path ([IO.Path]::GetTempPath()) ("sod-open-" + [guid]::NewGuid().ToString("N") + ".csv")
+    $sodArgs = @{ AuditCsv = (Join-Path $sodRelDir "Audit_Direct.csv"); SoDRulesJson = (Join-Path $SourcePath "sod-rules.json"); OutputCsv = $sodTmp; AsOf = $SnapshotDate }
+    foreach ($pair in @(@('ExceptionsJson', 'sod-exceptions.json'), @('AppCriticalityJson', 'app-criticality.json'))) { $f = Join-Path $SourcePath $pair[1]; if (Test-Path $f) { $sodArgs[$pair[0]] = $f } }
+    & $sodFinder @sodArgs 6> $null | Out-Null
+    if (Test-Path $sodTmp) {
+        $known = @{}; foreach ($r in $sodRoot) { $known["$($r.Person)|$($r.RuleName)"] = $r }
+        $sod = @(Import-Csv $sodTmp | ForEach-Object {
+            $k = $known["$($_.Person)|$($_.RuleName)"]
+            if ($k) { $_.DetectedOn = $k.DetectedOn; $_.DueDate = $k.DueDate; $_.LastSeen = $SnapshotDate; if ($k.Exception -and $_.Exception -eq 'Aucune') { } }
+            $_ })
+        Remove-Item $sodTmp -Force -ErrorAction SilentlyContinue
+    }
+}
 $alibi = Read-Source Alibi
 $dormant = Read-Source Dormant
 $campaign = Read-Source Campaign
@@ -355,16 +393,18 @@ $byPriority = @(foreach ($p in 'Haute', 'Moyenne', 'Basse') {
     $g = @($campaign | Where-Object Priority -eq $p)
     if ($g.Count) { [PSCustomObject]@{ priority = $p; count = $g.Count; decided = @($g | Where-Object { $_.Decision.Trim() }).Count } }
 })
-$qualityRows = Read-Optional (Join-Path $SourcePath "Review_Quality.csv")
+$qualityPath = Join-Path $SourcePath "Review_Quality.csv"; $untreatedPath = Join-Path $SourcePath "Untreated_Actions.csv"
+if ($CampaignFolder) { foreach ($n in 'Review_Quality.csv', 'Untreated_Actions.csv') { $f = Join-Path $CampaignFolder "cloture\$n"; if (Test-Path $f) { if ($n -eq 'Review_Quality.csv') { $qualityPath = $f } else { $untreatedPath = $f } } } }
+$qualityRows = Read-Optional $qualityPath
 $microRows = @(Get-ChildItem (Join-Path $SourcePath "micro-certifications") -Filter *.csv -ErrorAction SilentlyContinue | ForEach-Object { Import-Csv $_.FullName })
 $microLines = if ($microRows.Count) { $microRows.Count } else { $null }
 $microPending = if ($microRows.Count) { @($microRows | Where-Object { -not "$($_.Decision)".Trim() }).Count } else { $null }
-$untreatedRows = Read-Optional (Join-Path $SourcePath "Untreated_Actions.csv")
+$untreatedRows = Read-Optional $untreatedPath
 $review = [ordered]@{
     reviewers         = @($campaign | Where-Object Reviewer | Select-Object -ExpandProperty Reviewer -Unique).Count
     selfReviewAvoided = @($campaign | Where-Object { $_.ReviewerRole -like '*auto-revue*' }).Count
     byPriority        = $byPriority
-    qualityFindings   = if (Test-Path (Join-Path $SourcePath "Review_Quality.csv")) { @($qualityRows | Where-Object { $_ }).Count } else { $null }   # fichier vide = 0 constat
+    qualityFindings   = if (Test-Path $qualityPath) { @($qualityRows | Where-Object { $_ }).Count } else { $null }   # fichier vide = 0 constat
     qualityByType     = @(ConvertTo-CountOrder ($qualityRows | Where-Object { $_ } | Group-Object Finding) | ForEach-Object { [PSCustomObject]@{ finding = $_.Name; count = $_.Count } })
     defaultRevocations = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Révocation par défaut').Count } else { $null }
     escalations        = if ($untreatedRows) { @($untreatedRows | Where-Object Action -eq 'Escalade').Count } else { $null }
@@ -380,6 +420,7 @@ $metrics = [ordered]@{
     asOf        = $SnapshotDate
     kpis        = [ordered]@{
         sodViolations = $sod.Count
+        sodTracked    = $sodTracked
         sodPeople     = @($sod | Select-Object -ExpandProperty Person -Unique).Count
         sodCritical   = ($sodByLevel | Where-Object level -eq 'Critique').count
         sodOverdue    = $sodOverdue

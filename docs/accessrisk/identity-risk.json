@@ -17,6 +17,7 @@
       "MEDIUM": 8,
       "LOW": 84
     },
+    "sodOpen": 3,
     "sodViolations": 21,
     "privilegedAtRisk": 0,
     "toReview": 4,
