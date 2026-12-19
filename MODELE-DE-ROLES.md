@@ -6,7 +6,7 @@ quoi. Chaque élément renvoie au fichier ou au script qui l'applique : le modè
 intention, il est exécuté.
 
 Les exemples et les chiffres viennent du lab Active Directory du portfolio (21 applications,
-67 rôles, 92 personnes). Toutes les données sont fictives.
+67 rôles, 92 personnes). Toutes les données sont celles d'un lab expérimental.
 
 ## 🧱 1. Trois niveaux
 

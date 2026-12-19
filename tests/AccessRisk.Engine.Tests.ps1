@@ -1,5 +1,5 @@
 ﻿# AccessRisk, moteur de risque (accessrisk/Get-IdentityRisk.ps1) :
-#  1. les scénarios A à I du cahier de conception, sur un jeu fictif ;
+#  1. les scénarios A à I du cahier de conception, sur un jeu expérimental ;
 #  2. le jeu de données publié docs/accessrisk/identity-risk.json est reproduit depuis les dépôts voisins.
 
 BeforeDiscovery {
@@ -20,7 +20,7 @@ BeforeAll {
     }
 }
 
-Describe 'Scénarios (jeu fictif)' {
+Describe 'Scénarios (jeu expérimental)' {
     BeforeAll {
         $src = Join-Path $TestDrive 'src'
         New-Item -ItemType Directory -Path "$src\sample-data", "$src\pam" -Force | Out-Null
@@ -150,7 +150,7 @@ Describe 'Scénarios (jeu fictif)' {
     }
 }
 
-Describe 'Relevé daté de l''annuaire (jeu fictif)' {
+Describe 'Relevé daté de l''annuaire (jeu expérimental)' {
     BeforeAll {
         $src = Join-Path $TestDrive 'releve'
         New-Item -ItemType Directory -Path "$src\sample-data", "$src\pam", "$src\releves\2026-12-16", "$src\releves\2026-12-01" -Force | Out-Null
@@ -202,7 +202,7 @@ Describe 'Relevé daté de l''annuaire (jeu fictif)' {
     }
 }
 
-Describe 'Délais de traitement (jeu fictif)' {
+Describe 'Délais de traitement (jeu expérimental)' {
     BeforeAll {
         $src = Join-Path $TestDrive 'delai'
         New-Item -ItemType Directory -Path "$src\sample-data", "$src\pam" -Force | Out-Null

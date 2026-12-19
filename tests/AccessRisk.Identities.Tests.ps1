@@ -1,5 +1,5 @@
 ﻿# AccessRisk, rapprochement des identités (accessrisk/Normalize-Identities.ps1) :
-#  1. chaque règle, sur un jeu fictif qui réunit les cas difficiles (homonymes, comptes d'administration,
+#  1. chaque règle, sur un jeu expérimental qui réunit les cas difficiles (homonymes, comptes d'administration,
 #     « Nom (login) », compte inconnu, comptes non humains) ;
 #  2. le fichier versionné accessrisk/data/identities.json est reproduit à partir des dépôts voisins.
 
@@ -45,7 +45,7 @@ Service App (svc-app)
     }
 }
 
-Describe 'Règles de rapprochement (jeu fictif)' {
+Describe 'Règles de rapprochement (jeu expérimental)' {
     BeforeAll {
         $fixture = Join-Path $TestDrive 'src'
         New-Fixture $fixture
