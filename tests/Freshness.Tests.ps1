@@ -18,8 +18,8 @@ BeforeAll {
         Sort-Object { [int]($_.Name -replace '\D', '') }) | Select-Object -Last 1
     $metrics = Get-Content (Join-Path $Root 'docs\data\risk-metrics.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $risk = Get-Content (Join-Path $Root 'docs\accessrisk\identity-risk.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-    $arHistory = @(Get-Content (Join-Path $Root 'docs\accessrisk\history.json') -Raw -Encoding UTF8 | ConvertFrom-Json)
-    $kpiHistory = @(Get-Content (Join-Path $Root 'docs\data\history.json') -Raw -Encoding UTF8 | ConvertFrom-Json)
+    $arHistory = @(Get-Content (Join-Path $Root 'docs\accessrisk\history.json') -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
+    $kpiHistory = @(Get-Content (Join-Path $Root 'docs\data\history.json') -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
 }
 
 Describe 'Tableaux de bord à jour du dernier relevé et de la dernière campagne' -Skip:$missing {
