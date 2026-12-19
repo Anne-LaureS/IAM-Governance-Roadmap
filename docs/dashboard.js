@@ -43,8 +43,8 @@
 
   /* ---------- KPI ---------- */
   var kpiDefs = [
-    { tone: "amber", label: "Violations SoD", value: n(k.sodViolations),
-      sub: n(k.sodPeople) + " personnes concernées" + (qualified ? ", dont " + n(k.sodCritical) + " Critique" : "") },
+    { tone: "amber", label: "Violations SoD en cours", value: n(k.sodViolations),
+      sub: n(k.sodPeople) + " personnes concernées" + (qualified ? ", dont " + n(k.sodCritical) + " Critique" : "") + (k.sodTracked > k.sodViolations ? " · " + n(k.sodTracked - k.sodViolations) + " levées sur " + n(k.sodTracked) + " relevées" : "") },
     qualified ? { tone: "amber", label: "SoD hors délai", value: n(k.sodOverdue),
       sub: "au " + asOf + " ; " + n(k.sodPending) + " à valider, " + n(k.exceptionsActive) + " dérogation active, " + n(k.exceptionsExpired) + " expirée" } : null,
     { tone: "red", label: "Comptes à risque", value: n(k.riskAccounts), sub: n(k.riskFindings) + " constats (dormants, orphelins, leavers actifs)" },

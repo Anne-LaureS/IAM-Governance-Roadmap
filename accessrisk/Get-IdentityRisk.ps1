@@ -141,6 +141,7 @@ function Get-ByIdentity([string]$Path, [string]$Column) {
 
 $campaign  = Get-ByIdentity (Join-Path $SourcePath 'CertificationCampaign.csv') 'Person'
 $sodRows   = Get-ByIdentity (Join-Path $SourcePath 'SoD_Violations.csv') 'Person'
+$sodOpenKeys = [System.Collections.Generic.HashSet[string]]::new()   # cumuls encore présents au relevé (ni retirés, ni levés)
 $untreated = Get-ByIdentity (Join-Path $SourcePath 'Untreated_Actions.csv') 'Person'
 $verificationFolder = if ($RelevePath) { $RelevePath } else { $SourcePath }
 $verified  = Get-ByIdentity (Join-Path $verificationFolder 'Remediation_Verification.csv') 'Person'
@@ -273,6 +274,7 @@ $results = foreach ($identity in $identities) {
         if ($gone[$row.Access1] -or $gone[$row.Access2]) { continue }   # cumul levé : l'un des deux accès est retiré
         if (-not $active -and $validated -and $row.DueDate) { [void]$findingDates.Add($row.DueDate) }
         [void]$remaining.Add([pscustomobject]@{ Name = $name; Points = $(if ($active) { 1 } else { $value }); Active = $active })
+        [void]$sodOpenKeys.Add("$id|$name")
         if ($active) { [void]$recommendations.Add("Maintenir sous dérogation et appliquer le contrôle compensatoire : $name") }
         elseif (-not $validated) { [void]$recommendations.Add("Faire valider la règle puis justifier ou retirer le cumul : $name") }
         else { [void]$recommendations.Add("Retirer l'un des deux rôles : $($row.Access1) ou $($row.Access2)") }
@@ -410,6 +412,7 @@ $output = [ordered]@{
     summary    = [ordered]@{
         identities        = $ranked.Count
         byLevel           = $byLevel
+        sodOpen           = $sodOpenKeys.Count
         sodViolations     = @($sodRows.Values | ForEach-Object { $_ } | ForEach-Object { "$($_.Person)|$($_.RuleName)" } | Select-Object -Unique).Count
         privilegedAtRisk  = @($ranked | Where-Object { $_.level -in 'CRITICAL', 'HIGH' -and @($_.factors | Where-Object { $_.type -eq 'PRIVILEGED_ACCESS' -and $_.residualPoints }).Count }).Count
         toReview          = @($ranked | Where-Object { $_.matching -eq 'a_revoir' }).Count
