@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-19",
   "counts": {
     "identities": 92,
     "toReview": 4,
@@ -321,7 +321,6 @@
         "bhenry"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Privileged_Account_Review.csv",
         "Remediation_Actions.csv",
@@ -478,7 +477,6 @@
         "David Fabre"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "Remediation_Actions.csv",
         "SoD_Violations.csv",
@@ -1084,7 +1082,6 @@
         "Maxime Chevalier (mchevalier)"
       ],
       "sources": [
-        "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
         "MoverMicroCertification_2026-11-28.csv",
         "Remediation_Actions.csv",

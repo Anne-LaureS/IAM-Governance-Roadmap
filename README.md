@@ -59,7 +59,7 @@ flowchart LR
 ### 📉 Avant / après : l'effet des corrections
 
 Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en sept temps, avec un nouveau relevé
-de l'annuaire après chacun. Personnes du lab expérimental.
+de l'annuaire après chacun ; une huitième étape s'y ajoute le 19/12/2026 avec la campagne 2. Personnes du lab expérimental.
 
 | Sur 92 identités, après chaque étape | Critiques | Élevées | Modérées | Faibles | Révocations hors délai | Accès dans l'annuaire |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,8 @@ de l'annuaire après chacun. Personnes du lab expérimental.
 | 4. Trois comptes de personnes parties | 0 | 0 | 14 | 78 | 0 | 156 |
 | 5. Le compte de test | 0 | 0 | 13 | 79 | 0 | 155 |
 | 6. Passage en juste-à-temps | 0 | 0 | 12 | 80 | 0 | 154 |
-| 7. 61 accès jamais revus | **0** | **0** | **9** | **83** | **0** | **93** |
+| 7. 61 accès jamais revus | 0 | 0 | 9 | 83 | 0 | 93 |
+| 8. Campagne 2 : 6 retraits décidés (19/12) | **0** | **0** | **8** | **84** | **0** | **87** |
 
 1. Les 9 révocations hors délai, avec [`Invoke-Revocation.ps1`](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/Invoke-Revocation.ps1).
 2. Le compte orphelin `legacy-admin`, retiré de son rôle d'administration puis désactivé, avec
@@ -87,6 +88,9 @@ de l'annuaire après chacun. Personnes du lab expérimental.
    prévue à la clôture de la campagne, appliquée aux utilisateurs courants puis vérifiée ligne par ligne. Les rôles
    d'administration, les comptes de service et l'accès sous dérogation en sont exclus. Contrepartie : 12 rôles métier
    n'ont plus de titulaire tant qu'un accès n'est pas redemandé.
+8. Les 6 retraits décidés par les responsables pendant la campagne 2 (19/12/2026), approuvés par l'équipe IAM puis
+   appliqués (REM-2026-084 à REM-2026-089), dont 4 cumuls SoD levés. Un modéré de moins, 6 accès de moins, relevé du
+   19/12 (eleves/2026-12-19-2). C'est le deuxième point de la courbe : elle se tracera dès le mois suivant.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -95,7 +99,7 @@ de l'annuaire après chacun. Personnes du lab expérimental.
 ```
 
 **Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils (12, 9, 6) et le poids d'une
-révocation en retard (+2) sont des choix assumés, pas des mesures. Un relevé est pris par campagne ou par mois : tant qu'ils datent tous du même mois, la page compare le départ à aujourd'hui au lieu de tracer une courbe. Le
+révocation en retard (+2) sont des choix assumés, pas des mesures. Un relevé est pris par campagne ou par mois : la page affiche toujours le tableau « Au départ / Aujourd'hui », et la courbe s'y ajoute dès qu'il y a deux mois de relevés. Le
 calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
 
 ## 🗺️ En un coup d'œil
