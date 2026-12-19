@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KPI du programme IAM</title>
 <meta name="description" content="Tableau de bord du risque d'accès IAM : violations SoD, rôles alibi, comptes dormants et orphelins, campagne de recertification.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("accessrisk-theme-v2")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <header class="page-header">
   <div class="wrap">
+    <button class="theme-btn" id="theme" type="button" aria-label="Changer de thème">◐</button>
     <p class="eyebrow">IAM Governance Roadmap</p>
     <h1>KPI du programme</h1>
     <p class="lead" id="scope-line">Chargement des indicateurs…</p>
@@ -171,6 +173,7 @@
 
 <noscript><p class="wrap">Ce tableau de bord nécessite JavaScript pour afficher les indicateurs.</p></noscript>
 <script src="data/risk-metrics.js"></script>
-<script src="dashboard.js"></script>
+<script src="dashboard.js?v=2"></script>
+<script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("accessrisk-theme-v2",n)}catch(e){}});</script>
 </body>
 </html>

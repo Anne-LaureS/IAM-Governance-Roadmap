@@ -1,25 +1,33 @@
-/* AccessRisk : couleurs de la maquette de référence (accessrisk/CONCEPTION.md, section 7). */
+/* AccessRisk : charte « néon » commune aux dashboards et à PilotIAM (fond nuit, cyan, or, vert, violet).
+   Un niveau de risque a toujours une couleur ET un libellé. Le violet est la couleur de marque, jamais un niveau. */
 :root {
-  --nav: #0a1838; --blue: #1262dc; --blue-bright: #0a66ee; --teal: #18c2b0; --amber: #f89c18;
-  --bg: #f0f4f8; --card: #ffffff; --ink: #0f172a; --ink-2: #475569; --line: #e2e8f0;
-  --low: #17bfa0; --low-bg: #ddf6f0; --low-ink: #0f6b5a;
-  --medium: #f89c18; --medium-bg: #fef0d6; --medium-ink: #8a5300;
-  --high: #f85c38; --high-bg: #fee4dc; --high-ink: #b23a16;
-  --critical: #e53048; --critical-bg: #fde0e4; --critical-ink: #b3172e;
-  --shadow: 0 1px 2px rgb(15 23 42 / .06), 0 6px 20px rgb(15 23 42 / .05);
-  color-scheme: light;
+  --nav: #070b18; --blue: #00b8d4; --blue-bright: #00e5ff; --teal: #2dff9a; --amber: #ffc857; --vio: #7a5cff;
+  --bg: #05060b; --card: rgba(18, 24, 44, .62); --ink: #e9f1ff; --ink-2: #9fb0cf; --line: rgba(120, 160, 255, .2);
+  --low: #2dff9a; --low-bg: rgba(45, 255, 154, .13); --low-ink: #8dffc8;
+  --medium: #ffc857; --medium-bg: rgba(255, 200, 87, .14); --medium-ink: #ffdf9c;
+  --high: #ff8a3d; --high-bg: rgba(255, 138, 61, .15); --high-ink: #ffb98a;
+  --critical: #ff3b57; --critical-bg: rgba(255, 59, 87, .16); --critical-ink: #ff9fae;
+  --glow: 0 0 0 1px rgba(0, 229, 255, .08), 0 10px 40px rgba(0, 0, 0, .45);
+  --shadow: var(--glow); --brand: linear-gradient(120deg, #00e5ff, #7a5cff);
+  --mono: "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
 }
-:root[data-theme="dark"] {
-  --nav: #0a0f1a; --bg: #0d1420; --card: #151e2d; --ink: #e8eef6; --ink-2: #a7b4c6; --line: #273349;
-  --low-bg: #0f3a33; --low-ink: #7ee3cd; --medium-bg: #3d2c0b; --medium-ink: #ffcf7a;
-  --high-bg: #45200f; --high-ink: #ffab91; --critical-bg: #46121b; --critical-ink: #ff9aa8;
-  --shadow: none; color-scheme: dark;
+:root[data-theme="light"] {
+  --nav: #0b1330; --blue: #0a7f95; --blue-bright: #0a7f95; --teal: #0c7d4f; --amber: #a86b00; --vio: #5b3fd6;
+  --bg: #f3f6fb; --card: #ffffff; --ink: #0f172a; --ink-2: #475569; --line: #dbe3ec;
+  --low: #12a36a; --low-bg: #dcf7ea; --low-ink: #0b6b45;
+  --medium: #e0960d; --medium-bg: #fff0cf; --medium-ink: #7a4a00;
+  --high: #e8601c; --high-bg: #ffe4d4; --high-ink: #a33c08;
+  --critical: #d8213f; --critical-bg: #fde0e5; --critical-ink: #a3142b;
+  --glow: 0 1px 2px rgb(15 23 42 / .06), 0 6px 20px rgb(15 23 42 / .05); --shadow: var(--glow);
+  --brand: linear-gradient(120deg, #0a7f95, #5b3fd6);
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
 a { color: var(--blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
-:root[data-theme="dark"] a { color: #6fa8ff; }
+:root[data-theme="dark"] a { color: var(--blue-bright); }
 .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
 
 .side { background: var(--nav); color: #cbd5e1; padding: 20px 12px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 0; height: 100vh; }
@@ -135,3 +143,44 @@ ol.reco li { margin-bottom: 6px; }
   #view { padding: 4px 16px 32px; }
 }
 @media (max-width: 520px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Charte néon (même univers que TrustPay ) ===== */
+body { background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; }
+:root:not([data-theme="light"]) body {
+  background:
+    radial-gradient(55% 45% at 12% 0%, rgba(0, 229, 255, .10), transparent 70%),
+    radial-gradient(45% 40% at 95% 100%, rgba(122, 92, 255, .10), transparent 70%), var(--bg);
+  background-attachment: fixed;
+}
+.side { background: var(--nav); border-right: 1px solid var(--line); }
+.brand path { fill: rgba(0, 229, 255, .12); stroke: var(--blue-bright); stroke-width: 1.6; filter: drop-shadow(0 0 8px rgba(0, 229, 255, .6)); }
+:root[data-theme="light"] .brand path { fill: #0a7f95; stroke: none; filter: none; }
+.brand strong { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; letter-spacing: -.01em; }
+:root[data-theme="light"] .brand strong { color: #fff; background: none; }
+#nav a[aria-current="page"] { background: linear-gradient(120deg, rgba(0, 229, 255, .22), rgba(122, 92, 255, .18)); color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 229, 255, .45); }
+.card { background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+:root[data-theme="light"] .card { backdrop-filter: none; }
+h1 { letter-spacing: -.01em; }
+h1, h2 { font-weight: 700; }
+.top { border-bottom: 1px solid var(--line); }
+#q, .filters select, .filter input { background: rgba(255, 255, 255, .05); }
+:root[data-theme="light"] #q, :root[data-theme="light"] .filters select { background: #fff; }
+.avatar { background: var(--brand); color: #031018; font-weight: 700; }
+.tile { color: var(--ink); background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(14px); position: relative; overflow: hidden; }
+.tile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--tone, var(--blue-bright)); box-shadow: 0 0 18px var(--tone, var(--blue-bright)); }
+.tile b { color: var(--tone, var(--blue-bright)); font-family: var(--mono); letter-spacing: -.02em; }
+.t-blue { background: var(--card); --tone: var(--blue-bright); }
+.t-red { background: var(--card); --tone: var(--critical); }
+.t-amber { background: var(--card); --tone: var(--medium); }
+.t-teal { background: var(--card); --tone: var(--low); }
+:root[data-theme="light"] .tile b { color: var(--tone); }
+.tile small { border-top-color: var(--line); color: var(--ink-2); }
+.alerts { background: rgba(255, 59, 87, .08); border-color: rgba(255, 59, 87, .45); color: var(--ink); }
+.alerts a.item, :root[data-theme="dark"] .alerts a.item { background: rgba(255, 255, 255, .06); color: var(--ink); }
+.alerts small { color: var(--ink-2); }
+.bar i { background: var(--brand); box-shadow: 0 0 10px rgba(0, 229, 255, .35); }
+.badge { border: 1px solid currentColor; }
+td.num, .big, .tile b { font-variant-numeric: tabular-nums; }
+.profile-head .avatar { background: var(--brand); }
+.start div { background: rgba(255, 255, 255, .03); }
+:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }

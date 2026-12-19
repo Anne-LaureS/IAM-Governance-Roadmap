@@ -273,43 +273,36 @@ entier et en retard.
 
 ## 🎨 7. Couleurs et interface
 
-Couleurs relevées sur la maquette de référence (les tuiles les assombrissent en dégradé pour le texte blanc). Un niveau de risque a toujours la même couleur **et son
-libellé** : la couleur ne porte jamais l'information seule.
+Charte « néon » commune à AccessRisk, aux [KPI du programme](../docs/kpi.html) et à PilotIAM, reprise de la démo TrustPay : fond nuit, cyan, or, vert et **violet de marque**. Thème **sombre par défaut**, thème clair disponible (bouton en haut à droite). Un niveau de risque a toujours une couleur **et son libellé** : la couleur ne porte jamais l'information seule, et le violet est une couleur de marque, jamais un niveau.
 
-| Élément | Couleur | Code |
-|---|---|---|
-| Menu latéral, carte des alertes critiques | ![](https://img.shields.io/badge/_-0A1838?style=flat-square) bleu nuit | `#0A1838` |
-| Élément de menu actif, actions, courbe | ![](https://img.shields.io/badge/_-1262DC?style=flat-square) bleu électrique | `#1262DC` |
-| Indicateur « identités analysées » | ![](https://img.shields.io/badge/_-0A66EE?style=flat-square) bleu vif | `#0A66EE` |
-| Révocations hors délai, qualité du rapprochement | ![](https://img.shields.io/badge/_-18C2B0?style=flat-square) turquoise | `#18C2B0` |
-| Indicateur des violations SoD | ![](https://img.shields.io/badge/_-F89C18?style=flat-square) ambre | `#F89C18` |
-| Fond de page | ![](https://img.shields.io/badge/_-F0F4F8?style=flat-square) gris bleuté très clair | `#F0F4F8` |
-| Cartes | ![](https://img.shields.io/badge/_-FFFFFF?style=flat-square) blanc | `#FFFFFF` |
-| Texte, texte secondaire | ![](https://img.shields.io/badge/_-0F172A?style=flat-square) ![](https://img.shields.io/badge/_-475569?style=flat-square) | `#0F172A`, `#475569` |
-
-**Niveaux de risque.** La couleur vive sert aux graphiques (anneau, courbes, puces). Les étiquettes reprennent la
-maquette : fond pâle et texte foncé de la même teinte, pour rester lisibles (du blanc sur le turquoise ou l'ambre
-ne le serait pas).
-
-| Niveau | Graphiques | Code | Étiquette : fond / texte |
+| Élément | Sombre | Clair | Variable |
 |---|---|---|---|
-| Faible | ![](https://img.shields.io/badge/_-17BFA0?style=flat-square) turquoise | `#17BFA0` | `#DDF6F0` / `#0F6B5A` |
-| Modéré | ![](https://img.shields.io/badge/_-F89C18?style=flat-square) ambre | `#F89C18` | `#FEF0D6` / `#8A5300` |
-| Élevé | ![](https://img.shields.io/badge/_-F85C38?style=flat-square) orange | `#F85C38` | `#FEE4DC` / `#B23A16` |
-| Critique | ![](https://img.shields.io/badge/_-E53048?style=flat-square) rouge | `#E53048` | `#FDE0E4` / `#B3172E` |
+| Fond de page | ![](https://img.shields.io/badge/_-05060B?style=flat-square) `#05060B` | `#F3F6FB` | `--bg` |
+| Cartes (verre) | `rgba(18, 24, 44, .62)` | `#FFFFFF` | `--card` |
+| Menu latéral | ![](https://img.shields.io/badge/_-070B18?style=flat-square) `#070B18` | `#0B1330` | `--nav` |
+| Cyan (actions, courbes, chiffre principal) | ![](https://img.shields.io/badge/_-00E5FF?style=flat-square) `#00E5FF` | `#0A7F95` | `--blue-bright` |
+| **Violet de marque** (dégradé, filets, boutons) | ![](https://img.shields.io/badge/_-7A5CFF?style=flat-square) `#7A5CFF` | `#5B3FD6` | `--vio` |
+| Vert (indicateur « bon ») | ![](https://img.shields.io/badge/_-2DFF9A?style=flat-square) `#2DFF9A` | `#0C7D4F` | `--teal` |
+| Or (indicateur « à surveiller ») | ![](https://img.shields.io/badge/_-FFC857?style=flat-square) `#FFC857` | `#A86B00` | `--amber` |
+| Texte, texte secondaire | `#E9F1FF`, `#9FB0CF` | `#0F172A`, `#475569` | `--ink`, `--ink-2` |
+| Marque (dégradé) | `#00E5FF` → `#7A5CFF` | `#0A7F95` → `#5B3FD6` | `--brand` |
 
-**Autres références d'interface** : des indicateurs en grandes tuiles colorées en dégradé (chiffre principal,
-tendance, détail en dessous) pour la vue globale ; un thème sombre avec tuiles par niveau, matrice et répartition
-des risques pour le mode sombre et l'écran d'analyse. Une matrice « probabilité × impact » ne sera pas
-reprise telle quelle : le lab ne mesure aucune probabilité. La matrice croise la criticité la plus haute des
-accès et le nombre d'autres facteurs.
+**Niveaux de risque.** La couleur vive sert aux graphiques (anneau, courbes, puces). Les étiquettes ont un fond translucide et un texte clair de la même teinte en thème sombre, un fond pâle et un texte foncé en thème clair, pour rester lisibles.
+
+| Niveau | Sombre : graphiques | Sombre : étiquette (texte) | Clair : graphiques | Clair : étiquette (fond / texte) |
+|---|---|---|---|---|
+| Faible | ![](https://img.shields.io/badge/_-2DFF9A?style=flat-square) `#2DFF9A` | `#8DFFC8` | `#12A36A` | `#DCF7EA` / `#0B6B45` |
+| Modéré | ![](https://img.shields.io/badge/_-FFC857?style=flat-square) `#FFC857` | `#FFDF9C` | `#E0960D` | `#FFF0CF` / `#7A4A00` |
+| Élevé | ![](https://img.shields.io/badge/_-FF8A3D?style=flat-square) `#FF8A3D` | `#FFB98A` | `#E8601C` | `#FFE4D4` / `#A33C08` |
+| Critique | ![](https://img.shields.io/badge/_-FF3B57?style=flat-square) `#FF3B57` | `#FF9FAE` | `#D8213F` | `#FDE0E5` / `#A3142B` |
+
+**Autres références d'interface** : des indicateurs en grandes tuiles de verre à filet coloré (chiffre principal, détail en dessous) pour la vue globale ; une matrice et une répartition des risques pour l'écran d'analyse. Une matrice « probabilité × impact » ne sera pas reprise telle quelle : le lab ne mesure aucune probabilité. La matrice croise la criticité la plus haute des accès et le nombre d'autres facteurs.
 
 **Cinq écrans** : Vue globale, Classement des identités, Fiche identité, Analyse, Remédiation.
 
 - L'utilisatrice connectée est « Anne-Laure Simonnet ». Les profils à risque sont les personnes **fictives** du lab.
 - Tous les chiffres sont calculés. La courbe d'évolution garde le premier calcul puis le dernier relevé de chaque mois ; elle n'est pas reconstituée.
 - Style professionnel inspiré des outils du marché, sans reprendre la marque ni les écrans d'un éditeur.
-
 ## 🛣️ 8. Emplacement et étapes
 
 AccessRisk est la page d'accueil du site (`docs/index.html` y renvoie). Le dashboard de pilotage devient les
