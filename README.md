@@ -115,6 +115,7 @@ flowchart LR
   JML["🔄 JML<br/>départs sous 24 h"]:::jml
   PAM["⏱️ JIT-PAM<br/>privilèges, bastion"]:::pam
   OK["🔑 Okta<br/>MFA par criticité"]:::okta
+  PI["🎛️ PilotIAM<br/>décider par le gain de risque"]:::pilot
   G["Get-RiskMetrics.ps1<br/>aucune saisie manuelle"]:::gov
   D["AccessRisk et KPI<br/>en ligne, historique"]:::gov
   P["Phases, RACI,<br/>comité de pilotage"]:::gov
@@ -122,6 +123,7 @@ flowchart LR
   R --> REC & AUD & JML & PAM & OK
   REC & AUD & JML & PAM & OK --> G
   G --> D --> P --> V
+  D --> PI --> P
   classDef risk fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
   classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
   classDef aud fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#1f2328
@@ -129,6 +131,7 @@ flowchart LR
   classDef jml fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#1f2328
   classDef pam fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#1f2328
   classDef okta fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1f2328
+  classDef pilot fill:#e4dcff,stroke:#7a5cff,stroke-width:2px,color:#1f2328
   classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
 ```
 
@@ -177,7 +180,7 @@ reste s'appuie.
 ## 🗺️ Vue d'ensemble
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dbeafe","primaryTextColor":"#1f2328","primaryBorderColor":"#93c5fd","lineColor":"#8c959f","cScale0":"#e2e8f0","cScale1":"#e2e8f0","cScale2":"#ccfbf1","cScale3":"#dcfce7","cScale4":"#fef9c3","cScale5":"#ffedd5","cScale6":"#dbeafe","cScaleLabel0":"#1f2328","cScaleLabel1":"#1f2328","cScaleLabel2":"#1f2328","cScaleLabel3":"#1f2328","cScaleLabel4":"#1f2328","cScaleLabel5":"#1f2328","cScaleLabel6":"#1f2328"}}}%%
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dbeafe","primaryTextColor":"#1f2328","primaryBorderColor":"#93c5fd","lineColor":"#8c959f","cScale0":"#e2e8f0","cScale1":"#e2e8f0","cScale2":"#ccfbf1","cScale3":"#dcfce7","cScale4":"#fef9c3","cScale5":"#ffedd5","cScale6":"#dbeafe","cScale7":"#e4dcff","cScaleLabel0":"#1f2328","cScaleLabel1":"#1f2328","cScaleLabel2":"#1f2328","cScaleLabel3":"#1f2328","cScaleLabel4":"#1f2328","cScaleLabel5":"#1f2328","cScaleLabel6":"#1f2328","cScaleLabel7":"#1f2328"}}}%%
 mindmap
   root((Programme IAM))
     Cadrage
@@ -197,6 +200,8 @@ mindmap
       Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint
       AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP
       Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s, SIEM Wazuh :<br/>RDP hors bastion, journal Okta
+    Décision
+      PilotIAM, dépôt séparé<br/>cockpit : gain de risque de chaque<br/>décision, demande puis approbation IAM
 ```
 
 ## 🛣️ Roadmap en phases
