@@ -185,7 +185,7 @@ Comparaison faite avant le moteur, sans les remédiations.
 
 **Option retenue : C.** C'est la seule qui répond aux trois démonstrations visées : corréler des signaux,
 expliquer le résultat, ordonner les actions. C'est la contribution
-analytique du mémoire.
+analytique du projet.
 
 Niveaux retenus, et leur effet sur le lab avant les révocations :
 
@@ -209,7 +209,7 @@ Niveaux retenus, et leur effet sur le lab avant les révocations :
 
 Les causes : révocations vérifiées, retraits constatés par le relevé, et dérogation active de Nicolas Aubert.
 
-**Limites à écrire dans le mémoire** : les poids sont des choix, repris de la campagne, et non des mesures ;
+**Limites assumées** : les poids sont des choix, repris de la campagne, et non des mesures ;
 les seuils le sont aussi ; il n'existe pas encore d'historique par personne.
 
 ### 📉 Effet des corrections, mesuré
