@@ -375,10 +375,10 @@ Répartition de la campagne de l'instantané « Campagne 2 » (173 lignes, 19/12
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#17bfa0","pie2":"#f85c6f","pie3":"#f89c18","pieTitleTextColor":"#6e7781","pieSectionTextColor":"#1f2328","pieLegendTextColor":"#6e7781","pieStrokeColor":"#ffffff","pieOuterStrokeColor":"#ffffff","pieStrokeWidth":"2px","pieOpacity":"1"}}}%%
-pie title Décisions de la campagne 2 (close le 19/12/2026)
-    "Approuvé (37)" : 37
-    "Révoqué (6)" : 6
-    "Non traité (130)" : 130
+pie title Décisions de la campagne 2
+    "Approuvé (37)                                                                           " : 37
+    "Révoqué (6)                                                                           " : 6
+    "Non traité (130)                                                                           " : 130
 ```
 
 La campagne 2 est close et scellée (19/12/2026). Les décisions ont été saisies dans le cockpit PilotIAM : 43 lignes sur 173
