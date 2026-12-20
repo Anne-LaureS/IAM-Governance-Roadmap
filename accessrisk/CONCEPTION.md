@@ -305,7 +305,7 @@ Charte « néon » commune à AccessRisk, aux [KPI du programme](../docs/kpi.htm
 **Cinq écrans** : Vue globale, Classement des identités, Fiche identité, Analyse, Remédiation.
 
 - L'utilisatrice connectée est « Anne-Laure Simonnet ». Les profils à risque sont les personnes du lab **expérimental**.
-- Tous les chiffres sont calculés. La courbe d'évolution garde le premier calcul puis le dernier relevé de chaque mois ; elle n'est pas reconstituée.
+- Tous les chiffres sont calculés. La courbe d'évolution garde le premier calcul puis le dernier relevé de chaque date ; elle n'est pas reconstituée.
 - Style professionnel inspiré des outils du marché, sans reprendre la marque ni les écrans d'un éditeur.
 ## 🛣️ 8. Emplacement et étapes
 
@@ -335,7 +335,7 @@ $r = '.\releves\AAAA-MM-JJ'
 ```
 
 3. Ici, lancer `.\accessrisk\Get-IdentityRisk.ps1` : il prend le relevé le plus récent et ajoute un point à
-   `history.json`.
+   `history.json` (ou, plus simple, `.\scripts\Update-Dashboards.ps1`, qui met aussi à jour les KPI).
 
 1. ~~Choisir le calcul~~ : option C retenue.
 2. ~~Rapprochement des identités~~ : fait, avec ses tests (`tests/AccessRisk.Identities.Tests.ps1`).
