@@ -404,6 +404,22 @@ $ranked = @(foreach ($key in $keys) {
     $item
 })
 
+# --- Série des campagnes (IAM-Access-Recertification\mesures\Campaign_Metrics.csv) : un point par campagne, écrit à la clôture ---
+$campaignSeries = @()
+$seriesCsv = Join-Path $SourcePath 'mesures\Campaign_Metrics.csv'
+if (Test-Path -LiteralPath $seriesCsv) {
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $campaignSeries = @(Import-Csv -LiteralPath $seriesCsv -Encoding UTF8 | ForEach-Object {
+        [ordered]@{
+            campaign = $_.Campaign; asOf = $_.AsOf; sealed = [bool]$_.SealManifestSha256
+            lines = [int]$_.Lines; decided = [int]$_.Decided; treatmentRate = [double]::Parse($_.TreatmentRate, $inv)
+            approved = [int]$_.Approved; revoked = [int]$_.Revoked; untreated = [int]$_.Untreated
+            riskScoreTotal = [int]$_.RiskScoreTotal; sodViolations = [int]$_.SoDViolations; sodCritical = [int]$_.SoDCritical
+            event = $_.Event
+        }
+    } | Sort-Object { $_.asOf })
+}
+
 $byLevel = [ordered]@{}
 foreach ($level in 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW') { $byLevel[$level] = @($ranked | Where-Object { $_.level -eq $level }).Count }
 $output = [ordered]@{
@@ -419,6 +435,7 @@ $output = [ordered]@{
         revocationsOverdue = @($ranked | ForEach-Object { $_.accesses } | Where-Object { $_.revocationOverdue }).Count
         delaysOverdue     = @($ranked | Where-Object { $_.delayOverdue }).Count
     }
+    campaigns  = $campaignSeries
     identities = $ranked
 }
 

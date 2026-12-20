@@ -119,6 +119,30 @@
   });
   cmp.appendChild(tbody);
 
+  /* ---------- série des campagnes (un point par campagne close) ---------- */
+  var series = M.campaignSeries || [];
+  if (series.length) {
+    document.getElementById("series-block").hidden = false;
+    var st = document.getElementById("series-table");
+    var sh = el("tr", null, [el("th", { text: "Campagne" })]);
+    series.forEach(function (p) { sh.appendChild(el("th", { class: "num", text: p.campaign.replace("campagne-", "Campagne ") + " (" + p.asOf + ")" })); });
+    st.appendChild(el("thead", null, [sh]));
+    var sb = el("tbody");
+    [["Lignes à revoir", function (p) { return n(p.lines); }],
+     ["Lignes décidées", function (p) { return n(p.decided); }],
+     ["Taux de traitement", function (p) { return n(p.treatmentRate) + " %"; }],
+     ["Révocations décidées", function (p) { return n(p.revoked); }],
+     ["Score de risque (somme)", function (p) { return n(p.riskScoreTotal); }],
+     ["Cumuls SoD (dont Critique)", function (p) { return n(p.sodViolations) + " (" + n(p.sodCritical) + ")"; }],
+     ["Scellée", function (p) { return p.sealed ? "oui" : "non"; }],
+     ["Événement", function (p) { return p.event || "—"; }]].forEach(function (r) {
+      var tr = el("tr", null, [el("td", { text: r[0] })]);
+      series.forEach(function (p) { tr.appendChild(el("td", { class: "num", text: r[1](p) })); });
+      sb.appendChild(tr);
+    });
+    st.appendChild(sb);
+  }
+
   /* ---------- donut de la campagne ---------- */
   var c = M.campaign;
   var total = c.approved + c.revoked + c.untreated;

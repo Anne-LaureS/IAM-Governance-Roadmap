@@ -485,6 +485,22 @@ $metrics = [ordered]@{
     }
 }
 
+# --- Série des campagnes (IAM-Access-Recertification\mesures\Campaign_Metrics.csv) : un point par campagne, écrit à la clôture ---
+$campaignSeries = @()
+$seriesCsv = Join-Path $SourcePath 'mesures\Campaign_Metrics.csv'
+if (Test-Path -LiteralPath $seriesCsv) {
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $campaignSeries = @(Import-Csv -LiteralPath $seriesCsv -Encoding UTF8 | ForEach-Object {
+        [ordered]@{
+            campaign = $_.Campaign; asOf = $_.AsOf; sealed = [bool]$_.SealManifestSha256
+            lines = [int]$_.Lines; decided = [int]$_.Decided; treatmentRate = [double]::Parse($_.TreatmentRate, $inv)
+            approved = [int]$_.Approved; revoked = [int]$_.Revoked; untreated = [int]$_.Untreated
+            riskScoreTotal = [int]$_.RiskScoreTotal; sodViolations = [int]$_.SoDViolations; sodCritical = [int]$_.SoDCritical
+            event = $_.Event
+        }
+    } | Sort-Object { $_.asOf })
+}
+
 # --- Historique : une entrée par libellé ---
 New-Item -ItemType Directory -Path $OutputFolder -Force | Out-Null
 $historyPath = Join-Path $OutputFolder "history.json"
@@ -514,6 +530,7 @@ $history = @($history | Where-Object { $_.label -ne $SnapshotLabel }) + $entry
 $position = @{}; for ($i = 0; $i -lt $history.Count; $i++) { $position[$history[$i].label] = $i }
 $history = @($history | Sort-Object date, @{ Expression = { $position[$_.label] } })
 $metrics["history"] = $history
+$metrics["campaignSeries"] = $campaignSeries
 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $json = $metrics | ConvertTo-Json -Depth 8

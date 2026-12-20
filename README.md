@@ -56,6 +56,8 @@ flowchart LR
 
 ![AccessRisk, analyse des risques](screenshots/accessrisk-analyse.png)
 
+Sous la courbe, la **série des campagnes** : un point par campagne close (lignes décidées, taux de traitement, score de risque, cumuls SoD, scellement), lu dans `mesures/Campaign_Metrics.csv` d'IAM-Access-Recertification. Un point est écrit à la clôture et ne change plus.
+
 ### 📉 Avant / après : l'effet des corrections
 
 Ce que la démo mettait en tête a été corrigé dans l'AD du lab le 16/12/2026, en sept temps, avec un nouveau relevé
@@ -394,6 +396,10 @@ Les KPIs ci-dessus sont calculés automatiquement et affichés dans un tableau d
 sombre et une version tableau de chaque graphique.
 
 ![KPI du programme](screenshots/dashboard-access-risk.png)
+
+La même série figure en bas de la page KPI. Un mois de plus, un point de plus : aucun point ancien ne bouge.
+
+![KPI, série des campagnes](screenshots/kpi-serie-campagnes.png)
 
 **[Voir les KPI en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html)**
 

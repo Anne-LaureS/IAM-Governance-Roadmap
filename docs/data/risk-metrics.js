@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-12-20 02:13",
+  "generatedAt": "2026-12-20 03:15",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -1704,6 +1704,38 @@ window.RISK_METRICS = {
       "campaignLines": 173,
       "revocations": 97,
       "riskAccounts": 7
+    }
+  ],
+  "campaignSeries": [
+    {
+      "campaign": "campagne-1",
+      "asOf": "2026-11-28",
+      "sealed": false,
+      "lines": 177,
+      "decided": 29,
+      "treatmentRate": 16.4,
+      "approved": 14,
+      "revoked": 15,
+      "untreated": 148,
+      "riskScoreTotal": 691,
+      "sodViolations": 21,
+      "sodCritical": 10,
+      "event": "audit d'origine (non scellée)"
+    },
+    {
+      "campaign": "campagne-2",
+      "asOf": "2026-12-19",
+      "sealed": true,
+      "lines": 173,
+      "decided": 43,
+      "treatmentRate": 24.9,
+      "approved": 37,
+      "revoked": 6,
+      "untreated": 130,
+      "riskScoreTotal": 648,
+      "sodViolations": 18,
+      "sodCritical": 7,
+      "event": "close et scellée, 5 règles SoD validées"
     }
   ]
 };
