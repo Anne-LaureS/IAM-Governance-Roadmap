@@ -5,15 +5,15 @@ ce qui rend une application critique, quelles combinaisons de rôles sont interd
 quoi. Chaque élément renvoie au fichier ou au script qui l'applique : le modèle n'est pas une
 intention, il est exécuté.
 
-Les exemples et les chiffres viennent du lab Active Directory du portfolio (21 applications,
-67 rôles, 92 personnes). Toutes les données sont celles d'un lab expérimental.
+Les exemples et les chiffres viennent du lab Active Directory du portfolio (22 applications,
+70 rôles, 92 personnes, état du 20/12/2026). Toutes les données sont celles d'un lab expérimental.
 
 ## 🧱 1. Trois niveaux
 
 | Niveau | Définition | Exemple | Stabilité |
 |---|---|---|---|
 | **Famille de rôles** | Regroupement fonctionnel transverse, indépendant d'une application | Approbation / validation | Stable : 13 familles |
-| **Rôle applicatif** | Le rôle tel qu'il existe dans une application (un groupe de l'annuaire) | `Paiements-Validateur` | Évolue avec les applications : 67 rôles |
+| **Rôle applicatif** | Le rôle tel qu'il existe dans une application (un groupe de l'annuaire) | `Paiements-Validateur` | Évolue avec les applications : 70 rôles |
 | **Attribution** | Une personne détient un rôle | `dfabre` détient `Paiements-Validateur` | Change à chaque mouvement : recertifiée |
 
 Chaque rôle applicatif est rattaché à **exactement une famille**. C'est ce rattachement qui permet
@@ -107,8 +107,8 @@ Un rôle s'appelle `<Préfixe application>-<Fonction>`, la fonction appartenant 
 (`Admin`, `Validateur`, `Consultation`…), et le préfixe pouvant être un code court déclaré dans un
 dictionnaire de correspondance. Un nom lisible est la condition d'une recertification qui ait un sens :
 le valideur doit comprendre ce qu'il approuve. Contrôle : `Test-RoleNamingConvention.ps1`
-([LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)) ; lab : 59 rôles conformes
-sur 67.
+([LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)) ; lab : 61 rôles conformes
+sur 70.
 
 ## 🔑 6. Comptes à privilèges
 
