@@ -1,5 +1,5 @@
 window.RISK_METRICS = {
-  "generatedAt": "2026-12-20 00:19",
+  "generatedAt": "2026-12-20 02:13",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -13,8 +13,8 @@ window.RISK_METRICS = {
     "sodPeople": 3,
     "sodCritical": 0,
     "sodOverdue": 1,
-    "sodPending": 2,
-    "exceptionsActive": 0,
+    "sodPending": 1,
+    "exceptionsActive": 1,
     "exceptionsExpired": 0,
     "revocationsOverdue": 0,
     "namingRate": 88.1,
@@ -1299,7 +1299,7 @@ window.RISK_METRICS = {
       }
     ],
     "exceptions": {
-      "active": 0,
+      "active": 1,
       "expired": 0,
       "refused": 0
     },
@@ -1310,9 +1310,9 @@ window.RISK_METRICS = {
         "access1": "Risques:Risques-Admin",
         "access2": "Risques:Risques-Analyste",
         "level": "Élevé",
-        "status": "À valider",
+        "status": "Validée",
         "criticality": "Élevé",
-        "exception": "Aucune",
+        "exception": "Active jusqu'au 2027-03-31",
         "dueDate": "",
         "overdue": false
       },

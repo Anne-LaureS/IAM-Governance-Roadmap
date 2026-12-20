@@ -365,8 +365,8 @@ Les 3 violations de plus de l'instantané « SoD qualifiée » viennent de 3 rè
 qui n'avaient pas d'exemple (attribuer un accès, créer des comptes, modifier une donnée de référence,
 déployer, chacun contre l'approbation) : une application `IAM-Portail` et 6 rôles ont été créés dans le
 lab, avec un cumul de démonstration par archétype. Toutes ces violations sont remontées sans échéance
-tant que leur règle n'est pas validée. Aucune violation validée n'est hors délai au 28/11/2026 ; relancé
-au 20/12/2026, le même calcul en compte 13 (toutes sauf celle couverte par une dérogation active).
+tant que leur règle n'est pas validée. Aucune violation validée n'est hors délai au 28/11/2026. Au 19/12/2026,
+une l'est (Mehdi Kaci, échéance du 03/12/2026) et une dérogation est active (Fabien Guillot, jusqu'au 31/03/2027).
 Le contrôle MFA par criticité n'existe que depuis le dernier instantané : sur les 5 applications
 déclarées dans Okta, dont la connexion à midPoint et au bastion d'administration (Très élevé, deux facteurs), CRM (Élevé)
 n'exige qu'un facteur, un écart volontaire pour vérifier que le contrôle le détecte.
