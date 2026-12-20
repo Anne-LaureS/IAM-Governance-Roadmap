@@ -36,7 +36,7 @@ flowchart LR
 
 ![AccessRisk, vue globale](screenshots/accessrisk-vue-globale.png)
 
-**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener. Ici après les corrections : 11 points de risque inhérent, 3 de risque résiduel.
+**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener. Ici après la campagne 2 (Bastien Henry, dont le cumul SoD a été levé par une révocation) : 11 points de risque inhérent, 0 de risque résiduel.
 
 ![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
 
@@ -90,7 +90,8 @@ de l'annuaire après chacun ; une huitième étape s'y ajoute le 19/12/2026 avec
    n'ont plus de titulaire tant qu'un accès n'est pas redemandé.
 8. Les 6 retraits décidés par les responsables pendant la campagne 2 (19/12/2026), approuvés par l'équipe IAM puis
    appliqués (REM-2026-084 à REM-2026-089), dont 4 cumuls SoD levés. Un modéré de moins, 6 accès de moins, relevé du
-   19/12 (eleves/2026-12-19-2). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12, et gagnera un point à chaque relevé d'une nouvelle date.
+   19/12 (
+eleves/2026-12-19-2). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12, et gagnera un point à chaque relevé d'une nouvelle date.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -107,7 +108,7 @@ calcul, ses options et les décisions sont dans le [cahier de conception](access
 Le risque traité (en rouge), ce que fait le dépôt, ce qu'il apporte. Une couleur par dépôt, la même dans tout le portfolio.
 
 ```mermaid
-%%{init: {"flowchart":{"wrappingWidth":220}}}%%
+%%{init: {"themeVariables":{"fontSize":"20px"},"flowchart":{"wrappingWidth":220,"rankSpacing":22,"nodeSpacing":22,"padding":8}}}%%
 flowchart LR
   R["❓ Un programme IAM piloté<br/>à l'intuition : avancement<br/>et risques non mesurés"]:::risk
   REC["🔁 Recertification<br/>SoD, campagnes, NHI"]:::rec
@@ -115,6 +116,7 @@ flowchart LR
   JML["🔄 JML<br/>départs sous 24 h"]:::jml
   PAM["⏱️ JIT-PAM<br/>privilèges, bastion"]:::pam
   OK["🔑 Okta<br/>MFA par criticité"]:::okta
+  PI["🎛️ PilotIAM<br/>décider par le gain de risque"]:::pilot
   G["Get-RiskMetrics.ps1<br/>aucune saisie manuelle"]:::gov
   D["AccessRisk et KPI<br/>en ligne, historique"]:::gov
   P["Phases, RACI,<br/>comité de pilotage"]:::gov
@@ -122,6 +124,7 @@ flowchart LR
   R --> REC & AUD & JML & PAM & OK
   REC & AUD & JML & PAM & OK --> G
   G --> D --> P --> V
+  D --> PI --> P
   classDef risk fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
   classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
   classDef aud fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#1f2328
@@ -129,6 +132,7 @@ flowchart LR
   classDef jml fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#1f2328
   classDef pam fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#1f2328
   classDef okta fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1f2328
+  classDef pilot fill:#e4dcff,stroke:#7a5cff,stroke-width:2px,color:#1f2328
   classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
 ```
 
@@ -177,11 +181,11 @@ reste s'appuie.
 ## 🗺️ Vue d'ensemble
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dbeafe","primaryTextColor":"#1f2328","primaryBorderColor":"#93c5fd","lineColor":"#8c959f","cScale0":"#e2e8f0","cScale1":"#e2e8f0","cScale2":"#ccfbf1","cScale3":"#dcfce7","cScale4":"#fef9c3","cScale5":"#ffedd5","cScale6":"#dbeafe","cScaleLabel0":"#1f2328","cScaleLabel1":"#1f2328","cScaleLabel2":"#1f2328","cScaleLabel3":"#1f2328","cScaleLabel4":"#1f2328","cScaleLabel5":"#1f2328","cScaleLabel6":"#1f2328"}}}%%
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#dbeafe","primaryTextColor":"#1f2328","primaryBorderColor":"#93c5fd","lineColor":"#8c959f","cScale0":"#e2e8f0","cScale1":"#e2e8f0","cScale2":"#ccfbf1","cScale3":"#dcfce7","cScale4":"#fef9c3","cScale5":"#ffedd5","cScale6":"#dbeafe","cScale7":"#e4dcff","cScaleLabel0":"#1f2328","cScaleLabel1":"#1f2328","cScaleLabel2":"#1f2328","cScaleLabel3":"#1f2328","cScaleLabel4":"#1f2328","cScaleLabel5":"#1f2328","cScaleLabel6":"#1f2328","cScaleLabel7":"#1f2328"}}}%%
 mindmap
   root((Programme IAM))
     Cadrage
-      IAM-Governance-Roadmap<br/>modèle de rôles, KPI,<br/>AccessRisk par identité,<br/>KPI du programme
+      IAM-Governance-Roadmap<br/>modèle de rôles, phases et RACI,<br/>AccessRisk par identité,<br/>KPI du programme
     Visibilité
       LDAP-App-Role-Audit<br/>audit des rôles, familles,<br/>convention de nommage
     Gouvernance
@@ -197,6 +201,8 @@ mindmap
       Okta-SSO-Debug-Lab<br/>SSO, MFA par criticité,<br/>connexion à midPoint
       AD-LDAP-Bind-Debug-Lab<br/>diagnostic AD / LDAP
       Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s, SIEM Wazuh :<br/>RDP hors bastion, journal Okta
+    Décision
+      PilotIAM, dépôt séparé<br/>cockpit : gain de risque de chaque<br/>décision, demande puis approbation IAM
 ```
 
 ## 🛣️ Roadmap en phases
@@ -274,7 +280,7 @@ dû que le 28/12. Le retrait a été appliqué le 16/12 et vérifié par un nouv
 
 **Accepter un risque, exemple :** Fabien Guillot garde son cumul Admin + Analyste sur `Risques`. La règle a été validée
 et une dérogation accordée jusqu'au 31/03/2027, avec une revue mensuelle par la suppléante. Son risque passe de 10
-(inhérent, Élevé) à 7 (résiduel, Modéré) : il reste à traiter avant le 15/01/2027 pour ses rôles d'administration.
+(inhérent, Élevé) à 7 (résiduel, Modéré) : il reste à traiter avant le 03/01/2027 pour ses rôles d'administration.
 
 ![AccessRisk, identité sous dérogation](screenshots/accessrisk-fiche-derogation.png)
 
@@ -369,14 +375,15 @@ Répartition de la campagne de l'instantané « Campagne 2 » (173 lignes, 19/12
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#17bfa0","pie2":"#f85c6f","pie3":"#f89c18","pieTitleTextColor":"#6e7781","pieSectionTextColor":"#1f2328","pieLegendTextColor":"#6e7781","pieStrokeColor":"#ffffff","pieOuterStrokeColor":"#ffffff","pieStrokeWidth":"2px","pieOpacity":"1"}}}%%
-pie title Décisions de la campagne de recertification
+pie title Décisions de la campagne 2 (close le 19/12/2026)
     "Approuvé (37)" : 37
     "Révoqué (6)" : 6
     "Non traité (130)" : 130
 ```
 
-Seules les lignes liées aux violations SoD (et un mover mal traité) ont été décidées, à titre
-d'exemple : 148 lignes sur 177 restent à revoir par les propriétaires d'accès. Détail des
+La campagne 2 est close et scellée (19/12/2026). Les décisions ont été saisies dans le cockpit PilotIAM : 43 lignes sur 173
+sont décidées (24,9 %), et les 130 non traitées suivent la règle de clôture (91 révocations par défaut, échues à 15 ou 30 jours,
+et 39 escalades). La campagne 1, close le 28/11, comptait 177 lignes dont 148 non traitées. Détail des
 anomalies attendues et de l'outil qui doit chacune les trouver :
 [`Lab_ANOMALIES.md`](https://github.com/Anne-LaureS/IAM-JML-Lifecycle/blob/main/sample-data/Lab_ANOMALIES.md).
 
