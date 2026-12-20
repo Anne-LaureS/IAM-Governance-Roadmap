@@ -34,6 +34,12 @@
     <p class="hint">* Recalculé a posteriori : les outils actuels rejoués sur les données de l'époque, extraites de l'historique git (<code>scripts/Get-HistoricalReplay.ps1</code>, qui vérifie d'abord que le périmètre reconstitué redonne celui publié) ; source en infobulle. Indicateur non mesurable à cette date : <em>règles sans niveau</em>, les règles SoD n'avaient pas encore de niveau (le leur attribuer aujourd'hui serait une reconstruction) ; <em>pas d'inventaire</em>, ni inventaire des comptes ni registre des comptes techniques ; <em>aucun départ horodaté</em> ; <em>contrôle ultérieur</em>, contrôle du MFA introduit après cet instantané (les politiques Okta de l'époque n'ont pas été relevées).</p>
   </section>
 
+  <section class="card" id="series-block" aria-labelledby="h-series" hidden>
+    <h2 id="h-series">Série des campagnes</h2>
+    <p class="hint">Un point par campagne, écrit à sa clôture et jamais recalculé ensuite (<code>mesures/Campaign_Metrics.csv</code> dans IAM-Access-Recertification) : un mois de plus, un point de plus, aucun point ancien ne bouge. Le score est la somme des scores de risque des lignes à revoir.</p>
+    <div class="table-wrap"><table id="series-table"></table></div>
+  </section>
+
   <div class="grid-2">
     <section class="card" aria-labelledby="h-campaign">
       <h2 id="h-campaign">Campagne de recertification</h2>
@@ -173,7 +179,7 @@
 
 <noscript><p class="wrap">Ce tableau de bord nécessite JavaScript pour afficher les indicateurs.</p></noscript>
 <script src="data/risk-metrics.js"></script>
-<script src="dashboard.js?v=3"></script>
+<script src="dashboard.js?v=4"></script>
 <script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("accessrisk-theme-v2",n)}catch(e){}});</script>
 </body>
 </html>

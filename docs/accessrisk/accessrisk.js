@@ -116,7 +116,23 @@
     });
     return el("div", { "class": "trend" }, [summary, el("p", { "class": "empty", text: caption }), svg,
       el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
-      el("p", { "class": "empty", text: "Le départ, puis le dernier relevé de chaque date." })]);
+      el("p", { "class": "empty", text: "Le départ, puis le dernier relevé de chaque date." }), campaigns()]);
+  }
+
+  // Série des campagnes : un point par campagne, écrit à la clôture et jamais recalculé (mesures/Campaign_Metrics.csv).
+  function campaigns() {
+    var list = data.campaigns || [];
+    if (!list.length) return el("span");
+    return el("div", { "class": "trend" }, [
+      el("h4", { text: "Série des campagnes" }),
+      table([""].concat(list.map(function (c) { return c.campaign.replace("campagne-", "Campagne "); })), [
+        ["Date"].concat(list.map(function (c) { return date(c.asOf); })),
+        ["Lignes décidées"].concat(list.map(function (c) { return String(c.decided) + " / " + String(c.lines); })),
+        ["Taux de traitement"].concat(list.map(function (c) { return c.treatmentRate.toLocaleString("fr-FR") + " %"; })),
+        ["Score de risque (somme)"].concat(list.map(function (c) { return String(c.riskScoreTotal); })),
+        ["Cumuls SoD (dont Critique)"].concat(list.map(function (c) { return String(c.sodViolations) + " (" + String(c.sodCritical) + ")"; })),
+        ["Scellée"].concat(list.map(function (c) { return c.sealed ? "oui" : "non"; }))]),
+      el("p", { "class": "empty", text: "Un point par campagne close, jamais recalculé ensuite." })]);
   }
 
   function ranking(list) {

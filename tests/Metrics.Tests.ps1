@@ -52,6 +52,19 @@ Describe 'Indicateurs recalculés à partir des dépôts' -Skip:($missing.Count 
         Get-Normalized "$out\history.json" | Should -BeExactly (Get-Normalized "$Data\history.json")
     }
 
+    It 'publient la série des campagnes telle qu''écrite dans mesures/Campaign_Metrics.csv, point par point' {
+        $csv = @(Import-Csv (Join-Path (Split-Path $Root -Parent) 'IAM-Access-Recertification\mesures\Campaign_Metrics.csv') -Encoding UTF8)
+        $pub = @((Get-Content "$Data\risk-metrics.json" -Raw -Encoding UTF8 | ConvertFrom-Json).campaignSeries | ForEach-Object { $_ })
+        $pub.Count | Should -Be $csv.Count
+        for ($i = 0; $i -lt $csv.Count; $i++) {
+            $pub[$i].campaign | Should -Be $csv[$i].Campaign
+            $pub[$i].decided | Should -Be ([int]$csv[$i].Decided)
+            $pub[$i].sealed | Should -Be ([bool]$csv[$i].SealManifestSha256)
+        }
+        $ar = @((Get-Content (Join-Path $Root 'docs\accessrisk\identity-risk.json') -Raw -Encoding UTF8 | ConvertFrom-Json).campaigns | ForEach-Object { $_ })
+        $ar.campaign | Should -Be $pub.campaign
+    }
+
     It 'publient pour la page le même contenu que le JSON' {
         $js = Get-Content "$Data\risk-metrics.js" -Raw -Encoding UTF8
         $js | Should -Match '^window\.RISK_METRICS = '
