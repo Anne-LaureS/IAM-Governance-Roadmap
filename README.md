@@ -36,7 +36,7 @@ flowchart LR
 
 ![AccessRisk, vue globale](screenshots/accessrisk-vue-globale.png)
 
-**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener. Ici après les corrections : 11 points de risque inhérent, 3 de risque résiduel.
+**Une fiche explique le score** : les facteurs, leurs points, le fichier d'où vient chacun, et les actions à mener. Ici après la campagne 2 (Bastien Henry, dont le cumul SoD a été levé par une révocation) : 11 points de risque inhérent, 0 de risque résiduel.
 
 ![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
 
@@ -90,7 +90,8 @@ de l'annuaire après chacun ; une huitième étape s'y ajoute le 19/12/2026 avec
    n'ont plus de titulaire tant qu'un accès n'est pas redemandé.
 8. Les 6 retraits décidés par les responsables pendant la campagne 2 (19/12/2026), approuvés par l'équipe IAM puis
    appliqués (REM-2026-084 à REM-2026-089), dont 4 cumuls SoD levés. Un modéré de moins, 6 accès de moins, relevé du
-   19/12 (eleves/2026-12-19-2). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12, et gagnera un point à chaque relevé d'une nouvelle date.
+   19/12 (
+eleves/2026-12-19-2). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12, et gagnera un point à chaque relevé d'une nouvelle date.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -184,7 +185,7 @@ reste s'appuie.
 mindmap
   root((Programme IAM))
     Cadrage
-      IAM-Governance-Roadmap<br/>modèle de rôles, KPI,<br/>AccessRisk par identité,<br/>KPI du programme
+      IAM-Governance-Roadmap<br/>modèle de rôles, phases et RACI,<br/>AccessRisk par identité,<br/>KPI du programme
     Visibilité
       LDAP-App-Role-Audit<br/>audit des rôles, familles,<br/>convention de nommage
     Gouvernance
@@ -279,7 +280,7 @@ dû que le 28/12. Le retrait a été appliqué le 16/12 et vérifié par un nouv
 
 **Accepter un risque, exemple :** Fabien Guillot garde son cumul Admin + Analyste sur `Risques`. La règle a été validée
 et une dérogation accordée jusqu'au 31/03/2027, avec une revue mensuelle par la suppléante. Son risque passe de 10
-(inhérent, Élevé) à 7 (résiduel, Modéré) : il reste à traiter avant le 15/01/2027 pour ses rôles d'administration.
+(inhérent, Élevé) à 7 (résiduel, Modéré) : il reste à traiter avant le 03/01/2027 pour ses rôles d'administration.
 
 ![AccessRisk, identité sous dérogation](screenshots/accessrisk-fiche-derogation.png)
 
