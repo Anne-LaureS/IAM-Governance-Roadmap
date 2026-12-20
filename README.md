@@ -108,7 +108,7 @@ calcul, ses options et les décisions sont dans le [cahier de conception](access
 Le risque traité (en rouge), ce que fait le dépôt, ce qu'il apporte. Une couleur par dépôt, la même dans tout le portfolio.
 
 ```mermaid
-%%{init: {"flowchart":{"wrappingWidth":220}}}%%
+%%{init: {"themeVariables":{"fontSize":"20px"},"flowchart":{"wrappingWidth":220,"rankSpacing":22,"nodeSpacing":22,"padding":8}}}%%
 flowchart LR
   R["❓ Un programme IAM piloté<br/>à l'intuition : avancement<br/>et risques non mesurés"]:::risk
   REC["🔁 Recertification<br/>SoD, campagnes, NHI"]:::rec
