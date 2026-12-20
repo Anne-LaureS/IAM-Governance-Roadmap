@@ -90,7 +90,7 @@ de l'annuaire après chacun ; une huitième étape s'y ajoute le 19/12/2026 avec
    n'ont plus de titulaire tant qu'un accès n'est pas redemandé.
 8. Les 6 retraits décidés par les responsables pendant la campagne 2 (19/12/2026), approuvés par l'équipe IAM puis
    appliqués (REM-2026-084 à REM-2026-089), dont 4 cumuls SoD levés. Un modéré de moins, 6 accès de moins, relevé du
-   19/12 (eleves/2026-12-19-2). C'est le deuxième point de la courbe : elle se tracera dès le mois suivant.
+   19/12 (eleves/2026-12-19-2). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12, et gagnera un point à chaque relevé d'une nouvelle date.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -99,7 +99,7 @@ de l'annuaire après chacun ; une huitième étape s'y ajoute le 19/12/2026 avec
 ```
 
 **Limites :** le score aide à décider, ce n'est pas une probabilité de compromission. Les seuils (12, 9, 6) et le poids d'une
-révocation en retard (+2) sont des choix assumés, pas des mesures. Un relevé est pris par campagne ou par mois : la page affiche toujours le tableau « Au départ / Aujourd'hui », et la courbe s'y ajoute dès qu'il y a deux mois de relevés. Le
+révocation en retard (+2) sont des choix assumés, pas des mesures. Un relevé est pris par campagne ou par mois : la page affiche toujours le tableau « Au départ / Aujourd'hui », et la courbe s'y ajoute dès qu'il y a deux dates de relevé (le départ, puis le dernier relevé de chaque date). Le
 calcul, ses options et les décisions sont dans le [cahier de conception](accessrisk/CONCEPTION.md).
 
 ## 🗺️ En un coup d'œil
@@ -146,10 +146,12 @@ IAM-Governance-Roadmap/
 ├── screenshots/                         # captures du README (9 fichiers)
 ├── scripts/                             # scripts des KPI du programme
 │   ├── Get-HistoricalReplay.ps1         # rejoue l'historique git pour les premiers instantanés
-│   └── Get-RiskMetrics.ps1              # calcule les indicateurs et l'historique des instantanés
+│   ├── Get-RiskMetrics.ps1              # calcule les indicateurs et l'historique des instantanés
+│   └── Update-Dashboards.ps1            # met à jour les deux tableaux de bord d'un coup (dernier relevé, dernière campagne)
 ├── tests/                               # tests Pester
 │   ├── AccessRisk.Engine.Tests.ps1      # moteur de risque : facteurs, niveaux, résultats publiés
 │   ├── AccessRisk.Identities.Tests.ps1  # table d'identités et relevés
+│   ├── Freshness.Tests.ps1              # tableaux de bord à jour du dernier relevé et de la dernière campagne
 │   ├── Metrics.Tests.ps1                # indicateurs recalculés depuis les dépôts
 │   └── Quality.Tests.ps1                # analyse statique de tous les scripts (PSScriptAnalyzer)
 ├── LICENSE                              # Licence MIT
@@ -396,7 +398,10 @@ IAM-Access-Recertification (CSV)
     --> scripts/Get-RiskMetrics.ps1 --> docs/data/risk-metrics.js --> docs/kpi.html
 ```
 
+**Après chaque relevé ou clôture de campagne, une seule commande met tout à jour** : `.\scripts\Update-Dashboards.ps1`. Elle retrouve seule le dernier relevé et la dernière campagne d'IAM-Access-Recertification, relance AccessRisk puis les KPI et date l'instantané « Campagne N » du relevé. Les instantanés précédents (l'état « Au départ ») ne sont jamais écrasés. Le test `Freshness.Tests.ps1` fait échouer la CI si les données publiées ne correspondent pas au dernier relevé ou à la dernière campagne : un tableau de bord périmé ne passe plus.
+
 ```powershell
+.\scripts\Update-Dashboards.ps1                        # tout mettre à jour d'un coup (recommandé)
 .\scripts\Get-RiskMetrics.ps1                        # recalcule les indicateurs depuis ..\IAM-Access-Recertification
 .\scripts\Get-RiskMetrics.ps1 -SnapshotLabel "T+1 mois" # ajoute un instantané à l'historique
 ```
@@ -442,6 +447,7 @@ PowerShell 5.1 et sous PowerShell 7**, avec les cinq dépôts sources récupér�
 
 | Fichier | Ce qu'il vérifie |
 |---|---|
+| [`Freshness.Tests.ps1`](tests/Freshness.Tests.ps1) | Les tableaux de bord publiés portent sur le dernier relevé et la dernière campagne d'IAM-Access-Recertification, gardent l'état « Au départ » et concordent entre eux ; correction : `.\scripts\Update-Dashboards.ps1` |
 | [`Metrics.Tests.ps1`](tests/Metrics.Tests.ps1) | Les indicateurs recalculés à partir des dépôts reproduisent exactement `docs/data` (hors heure de génération) et laissent l'historique intact ; la page charge le même contenu que le JSON ; **le README ne contredit pas les données** : badges (violations SoD, dont Critique, rôles alibi, accès révoqués, MFA par criticité, sessions du bastion), camembert de la campagne et dernier instantané de l'historique |
 | [`Quality.Tests.ps1`](tests/Quality.Tests.ps1) | Analyse statique (PSScriptAnalyzer) du script, zéro avertissement avec les réglages de [`PSScriptAnalyzerSettings.psd1`](PSScriptAnalyzerSettings.psd1), et encodage UTF-8 avec BOM |
 | [`AccessRisk.Identities.Tests.ps1`](tests/AccessRisk.Identities.Tests.ps1) | Le rapprochement des comptes en identités : comptes d'administration, références inconnues, comptes non humains |
