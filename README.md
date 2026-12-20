@@ -375,14 +375,15 @@ Répartition de la campagne de l'instantané « Campagne 2 » (173 lignes, 19/12
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#17bfa0","pie2":"#f85c6f","pie3":"#f89c18","pieTitleTextColor":"#6e7781","pieSectionTextColor":"#1f2328","pieLegendTextColor":"#6e7781","pieStrokeColor":"#ffffff","pieOuterStrokeColor":"#ffffff","pieStrokeWidth":"2px","pieOpacity":"1"}}}%%
-pie title Décisions de la campagne de recertification
+pie title Décisions de la campagne 2 (close le 19/12/2026)
     "Approuvé (37)" : 37
     "Révoqué (6)" : 6
     "Non traité (130)" : 130
 ```
 
-Seules les lignes liées aux violations SoD (et un mover mal traité) ont été décidées, à titre
-d'exemple : 148 lignes sur 177 restent à revoir par les propriétaires d'accès. Détail des
+La campagne 2 est close et scellée (19/12/2026). Les décisions ont été saisies dans le cockpit PilotIAM : 43 lignes sur 173
+sont décidées (24,9 %), et les 130 non traitées suivent la règle de clôture (91 révocations par défaut, échues à 15 ou 30 jours,
+et 39 escalades). La campagne 1, close le 28/11, comptait 177 lignes dont 148 non traitées. Détail des
 anomalies attendues et de l'outil qui doit chacune les trouver :
 [`Lab_ANOMALIES.md`](https://github.com/Anne-LaureS/IAM-JML-Lifecycle/blob/main/sample-data/Lab_ANOMALIES.md).
 
