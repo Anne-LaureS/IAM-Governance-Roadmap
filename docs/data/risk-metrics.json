@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20 03:15",
+  "generatedAt": "2026-12-20 22:12",
   "scope": {
     "applications": 21,
     "roles": 67,
@@ -17,7 +17,7 @@
     "exceptionsActive": 1,
     "exceptionsExpired": 0,
     "revocationsOverdue": 0,
-    "namingRate": 88.1,
+    "namingRate": 87.1,
     "privilegedNominative": 15,
     "leaversSlaRate": 50.0,
     "mfaRate": 80.0,
@@ -855,12 +855,12 @@
       {
         "family": "Administration",
         "privilegeLevel": "Élevé",
-        "count": 20
+        "count": 21
       },
       {
         "family": "Consultation",
         "privilegeLevel": "Faible",
-        "count": 11
+        "count": 12
       },
       {
         "family": "Usage courant",
@@ -913,15 +913,20 @@
         "count": 1
       },
       {
+        "family": "Non classé",
+        "privilegeLevel": "À qualifier",
+        "count": 1
+      },
+      {
         "family": "Test / technique",
         "privilegeLevel": "À qualifier",
         "count": 1
       }
     ],
     "naming": {
-      "total": 67,
-      "compliant": 59,
-      "rate": 88.1,
+      "total": 70,
+      "compliant": 61,
+      "rate": 87.1,
       "issues": [
         {
           "application": "Credit",
@@ -940,6 +945,12 @@
           "role": "Dev-Standard",
           "issues": "Préfixe : attendu « DevOps-… »",
           "suggestion": "DevOps-Standard"
+        },
+        {
+          "application": "HealthSide",
+          "role": "HealthSide-Gestionnaire",
+          "issues": "Fonction « Gestionnaire » non reconnue",
+          "suggestion": ""
         },
         {
           "application": "ITSM",
@@ -1696,7 +1707,7 @@
       "sodViolations": 3,
       "sodCritical": 0,
       "sodOverdue": 1,
-      "namingRate": 88.1,
+      "namingRate": 87.1,
       "privilegedNominative": 15,
       "leaversSlaRate": 50.0,
       "mfaRate": 80.0,

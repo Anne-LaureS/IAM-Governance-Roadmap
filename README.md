@@ -349,7 +349,7 @@ l'échantillon du lab initial (6 lignes traitées, 6 succès).
 | Violations SoD (en cours) | 3 | 14 | 17 | 21 | 3 (sur 21 relevées, 18 levées) |
 | dont Critique | — ¹ | — ¹ | 9 | 10 | 0 |
 | SoD hors délai (au 28/11/2026) | — ¹ | — ¹ | 0 | 0 | 1 (au 19/12/2026) |
-| Rôles conformes à la convention de nommage | 100 % (20 sur 20) * | 86,9 % (53 sur 61) * | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) | 88,1 % (59 sur 67) |
+| Rôles conformes à la convention de nommage | 100 % (20 sur 20) * | 86,9 % (53 sur 61) * | 86,9 % (53 sur 61) | 88,1 % (59 sur 67) | 87,1 % (61 sur 70, avec HealthSide) |
 | Rôle Admin sur un compte nominatif | — ² | 15 * | 15 (sur 23) | 15 (sur 23) | 15 (sur 23) |
 | Départs désactivés sous 24 h | — ³ | — ³ | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) | 1 sur 2 |
 | Applications Okta avec le MFA exigé par leur criticité | — ⁴ | — ⁴ | — ⁴ | 4 sur 5 (80 %) | 4 sur 5 (80 %) |
