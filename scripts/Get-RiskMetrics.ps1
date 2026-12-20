@@ -156,8 +156,25 @@ if ($sodRelDir -and (Test-Path $sodFinder) -and (Test-Path (Join-Path $SourcePat
         $known = @{}; foreach ($r in $sodRoot) { $known["$($r.Person)|$($r.RuleName)"] = $r }
         $sod = @(Import-Csv $sodTmp | ForEach-Object {
             $k = $known["$($_.Person)|$($_.RuleName)"]
-            if ($k) { $_.DetectedOn = $k.DetectedOn; $_.DueDate = $k.DueDate; $_.LastSeen = $SnapshotDate; if ($k.Exception -and $_.Exception -eq 'Aucune') { } }
+            if ($k) { $_.DetectedOn = $k.DetectedOn; $_.DueDate = $k.DueDate; $_.LastSeen = $SnapshotDate }
             $_ })
+        # Décisions prises après la campagne (releves\sod-decisions.json) : règle validée et dérogation datée, comme dans AccessRisk
+        # (même règle : une règle Critique n'est pas dérogeable ; la dérogation est évaluée à la date de l'instantané).
+        $decisionsFile = Join-Path $SourcePath 'releves\sod-decisions.json'
+        if (Test-Path -LiteralPath $decisionsFile) {
+            foreach ($d in @(Get-Content -LiteralPath $decisionsFile -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })) {
+                if (('{0:yyyy-MM-dd}' -f [datetime]$d.DecidedOn) -gt $SnapshotDate) { continue }
+                foreach ($row in @($sod | Where-Object { $_.Person -eq $d.Person -and $_.RuleName -eq $d.RuleName })) {
+                    $end = '{0:yyyy-MM-dd}' -f [datetime]$d.EndDate
+                    $row.Status = 'Validée'
+                    if ($row.Level -ne 'Critique') {
+                        $running = $SnapshotDate -le $end
+                        $row.Exception = if ($running) { "Active jusqu'au $end" } else { "Expirée le $end" }
+                        $row.DueDate = if ($running) { '' } else { $end }
+                    }
+                }
+            }
+        }
         Remove-Item $sodTmp -Force -ErrorAction SilentlyContinue
     }
 }
