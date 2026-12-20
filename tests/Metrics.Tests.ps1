@@ -92,7 +92,9 @@ Describe 'Le README et les données publiées concordent' {
         @{ Name = 'Non traité'; Key = 'untreated' }
     ) {
         $n = $published.campaign.$Key
-        $readme | Should -Match ([regex]::Escape("""$Name ($n)"" : $n"))
+        # Le libellé porte des espaces insécables de fin : ils élargissent le schéma, donc le rétrécissent à l'écran.
+        $pattern = '"' + [regex]::Escape("$Name ($n)") + '[\s\u00A0]*" : ' + $n
+        $readme | Should -Match $pattern
     }
 
     It 'le dernier instantané de l''historique est celui des données publiées' {
