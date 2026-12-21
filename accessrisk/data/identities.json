@@ -317,12 +317,10 @@
         "bhenry"
       ],
       "aliases": [
-        "Bastien Henry",
-        "bhenry"
+        "Bastien Henry"
       ],
       "sources": [
         "CertificationCampaign.csv",
-        "Privileged_Account_Review.csv",
         "Remediation_Actions.csv",
         "sod-exceptions.json",
         "SoD_Violations.csv",
@@ -379,13 +377,11 @@
         "cdurand"
       ],
       "aliases": [
-        "cdurand",
         "Cecile Durand"
       ],
       "sources": [
         "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
-        "Privileged_Account_Review.csv",
         "Remediation_Actions.csv",
         "SoD_Violations.csv",
         "Untreated_Actions.csv"
@@ -737,7 +733,6 @@
       "sources": [
         "Audit_ResolveNested.csv",
         "CertificationCampaign.csv",
-        "Privileged_Account_Review.csv",
         "Remediation_Actions.csv",
         "SoD_Violations.csv"
       ]
@@ -988,7 +983,6 @@
       "sources": [
         "CertificationCampaign.csv",
         "Dormant_Accounts.csv",
-        "Privileged_Account_Review.csv",
         "Untreated_Actions.csv"
       ]
     },

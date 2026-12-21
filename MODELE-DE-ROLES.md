@@ -123,8 +123,8 @@ sur 70.
 - Chaque compte d'administration ou de service est **catalogué**, avec un propriétaire.
 
 Contrôles : `Grant-JitAccess.ps1` et `Get-PrivilegedAccountReview.ps1`
-([IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)). Lab : 15 comptes nominatifs détiennent un
-rôle Admin, sur 23 comptes privilégiés.
+([IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM)). Lab, au dernier relevé (19/12/2026) : 12 comptes
+nominatifs détiennent un rôle Admin, sur 18 comptes privilégiés (15 sur 23 dans l'audit d'origine).
 
 ## 🔄 7. Cycles de vie
 
