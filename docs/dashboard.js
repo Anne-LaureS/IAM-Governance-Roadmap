@@ -135,7 +135,7 @@
      ["Score de risque (somme)", function (p) { return n(p.riskScoreTotal); }],
      ["Cumuls SoD (dont Critique)", function (p) { return n(p.sodViolations) + " (" + n(p.sodCritical) + ")"; }],
      ["Scellée", function (p) { return p.sealed ? "oui" : "non"; }],
-     ["Événement", function (p) { return p.event || "—"; }]].forEach(function (r) {
+     ["Événement", function (p) { return p.event || "-"; }]].forEach(function (r) {
       var tr = el("tr", null, [el("td", { text: r[0] })]);
       series.forEach(function (p) { tr.appendChild(el("td", { class: "num", text: r[1](p) })); });
       sb.appendChild(tr);
@@ -204,7 +204,7 @@
   var byCrit = (M.campaign.byCriticality || []);
   if (byCrit.length) {
     bars(document.getElementById("campaign-crit-bars"), byCrit.map(function (c) {
-      return { label: c.criticality + " — revue " + (c.frequency || "").toLowerCase(), count: c.count, cls: critCls[c.criticality] };
+      return { label: c.criticality + " : revue " + (c.frequency || "").toLowerCase(), count: c.count, cls: critCls[c.criticality] };
     }), "label");
     document.getElementById("campaign-crit-block").hidden = false;
   }
@@ -212,7 +212,7 @@
   if (rv && rv.byPriority && rv.byPriority.length) {
     var prioCls = { "Haute": "lvl-high", "Moyenne": "lvl-mid", "Basse": "lvl-low" };
     bars(document.getElementById("review-bars"), rv.byPriority.map(function (p) {
-      return { label: p.priority + " — " + n(p.decided) + " décidée(s)", count: p.count, cls: prioCls[p.priority] };
+      return { label: p.priority + " : " + n(p.decided) + " décidée(s)", count: p.count, cls: prioCls[p.priority] };
     }), "label");
     var txt = n(rv.reviewers) + " reviewers ; " + n(rv.selfReviewAvoided) + " lignes confiées au suppléant pour éviter une auto-revue. ";
     if (rv.qualityFindings != null) {
@@ -244,7 +244,7 @@
         vf.byStatus.map(function (s) { return s.status.toLowerCase() + " : " + n(s.count); }).join(", ") + ".";
       table("verif-table", ["Personne", "Rôle", "Ticket", "Statut", "Constat"], vf.items,
         function (i) {
-          return [i.person, i.role, i.ticket || "—",
+          return [i.person, i.role, i.ticket || "-",
             i.status === "Échec" || i.status === "Hors délai" ? { text: i.status.toLowerCase(), cls: "overdue" } : i.status.toLowerCase(),
             i.detail || "accès disparu de l'annuaire"];
         });
@@ -261,9 +261,9 @@
       n(lv.withinSla) + " départ(s) dans la cible sur " + n(lv.measured) + " mesuré(s).";
     table("leaver-table", ["Compte", "Motif", "Évènement RH", "Désactivé le", "Délai", "Cible"], lv.items,
       function (d) {
-        var delay = d.delayHours == null ? "—" : n(d.delayHours) + " h";
-        return [d.account, d.reason, d.eventDate || "—", d.disabledAt, delay,
-          d.slaRespected === "Non" ? { text: "dépassée", cls: "overdue" } : (d.slaRespected === "Oui" ? "respectée" : "—")];
+        var delay = d.delayHours == null ? "-" : n(d.delayHours) + " h";
+        return [d.account, d.reason, d.eventDate || "-", d.disabledAt, delay,
+          d.slaRespected === "Non" ? { text: "dépassée", cls: "overdue" } : (d.slaRespected === "Oui" ? "respectée" : "-")];
       });
     document.getElementById("leaver-block").hidden = false;
   }
@@ -286,7 +286,7 @@
       (rm.iamTools || []).forEach(function (t) {
         var li = el("li");
         li.appendChild(el("b", { text: t.criticality + ", outil d'administration des accès : " }));
-        li.appendChild(document.createTextNode(t.application + " — " + t.reason));
+        li.appendChild(document.createTextNode(t.application + " : " + t.reason));
         ul.appendChild(li);
       });
     }
@@ -306,7 +306,7 @@
         "Politique d'authentification Okta lue par l'API : " + n(mf.compliant) + " application(s) conforme(s) sur " + n(mf.checked) + ".";
       table("mfa-table", ["Application", "Criticité", "Exigé", "Obtenu", "Statut"], mf.items,
         function (i) {
-          return [i.application, i.criticality, i.required || "—", i.effective,
+          return [i.application, i.criticality, i.required || "-", i.effective,
             i.status === "Non conforme" ? { text: "non conforme", cls: "overdue" } : i.status.toLowerCase()];
         });
       document.getElementById("mfa-block").hidden = false;
@@ -368,7 +368,7 @@
       }
       document.getElementById("priv-count").textContent = n(pv.items.length);
       table("priv-table", ["Compte", "Type", "Rôles Admin", "Constat"], pv.items,
-        function (i) { return [i.account, i.type, i.roles || "—", i.findings]; });
+        function (i) { return [i.account, i.type, i.roles || "-", i.findings]; });
     }
     document.getElementById("catalog").hidden = false;
   }
@@ -426,8 +426,8 @@
   if (qualified) {
     table("sod-table", ["Personne", "Règle", "Niveau", "Criticité app.", "Statut", "Dérogation", "Échéance"], M.sod.violations,
       function (v) {
-        var due = v.dueDate ? v.dueDate.split("-").reverse().join("/") : "—";
-        return [v.person, v.rule, v.level || "—", v.criticality || "—", v.status || "—", v.exception || "—",
+        var due = v.dueDate ? v.dueDate.split("-").reverse().join("/") : "-";
+        return [v.person, v.rule, v.level || "-", v.criticality || "-", v.status || "-", v.exception || "-",
           v.overdue ? { text: due + " (dépassée)", cls: "overdue" } : due];
       }, "sod-filter");
   } else {
@@ -436,7 +436,7 @@
   }
 
   table("risk-table", ["Compte", "Signal", "Gravité", "Accès détenus", "Détail"], M.accounts.items,
-    function (a) { return [a.account, a.signal, (sevIcon[a.severity] || "") + " " + a.severity, a.roles || "—", a.detail]; }, "risk-filter");
+    function (a) { return [a.account, a.signal, (sevIcon[a.severity] || "") + " " + a.severity, a.roles || "-", a.detail]; }, "risk-filter");
 
   document.getElementById("alibi-count").textContent = n(M.alibi.length);
   table("alibi-table", ["Application", "Rôle", "Membres", "Signal"], M.alibi,

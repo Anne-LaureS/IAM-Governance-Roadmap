@@ -1,4 +1,4 @@
-# 🛡️ AccessRisk — cahier de conception
+# 🛡️ AccessRisk : cahier de conception
 
 **Identity Risk Intelligence** : consolider les signaux IAM du lab pour évaluer, expliquer et prioriser le
 risque de chaque personne. Version 1, **développée et [en ligne](https://anne-laures.github.io/IAM-Governance-Roadmap/accessrisk/)** ;
@@ -36,7 +36,7 @@ cohérent avec celui de ses lignes de campagne. Les facteurs marqués (nouveau) 
 |---|---|---|---|---|
 | Application critique | `app-criticality.json` | criticité la plus haute des accès de la personne | 1 à 3 | criticité déclarée et déduite, pas mesurée |
 | Cumul SoD | `SoD_Violations.csv` | cumul le plus grave ; règle « à valider » = 2 | 2 à 5 | 7 des 21 cumuls reposent sur une règle non validée |
-| Cumuls SoD supplémentaires (nouveau) | idem | +1 par cumul distinct au-delà du premier, 2 au plus | 0 à 2 | — |
+| Cumuls SoD supplémentaires (nouveau) | idem | +1 par cumul distinct au-delà du premier, 2 au plus | 0 à 2 | - |
 | Compte à risque | `Dormant_Accounts.csv` | orphelin, départ, désactivé avec accès, dormant : le plus grave | 1 à 4 | dernière connexion approximative dans l'annuaire |
 | Droit privilégié | campagne (rôle « Admin ») et `Privileged_Account_Review.csv` | au moins un rôle d'administration | 2 | repose sur le nom des rôles |
 | Recertification non faite | `Untreated_Actions.csv` | ligne non traitée sur une application Très élevé | 1 | la campagne d'exemple n'a pas de vrais reviewers |
@@ -167,7 +167,7 @@ ses accès, ses dérogations et le détail de chaque facteur) :
 
 - **Risque inhérent** : avant dérogations et remédiations.
 - **Risque résiduel** : une dérogation active ramène le cumul à 1 point ; un accès **retiré** de
-  l'annuaire ne compte plus, et le cumul qu'il créait est levé.
+  l'annuaire ne compte plus et le cumul qu'il créait est levé.
 
 ## 🧮 5. Calcul du score : trois options mesurées sur le lab
 
@@ -187,7 +187,7 @@ Comparaison faite avant le moteur, sans les remédiations.
 expliquer le résultat, ordonner les actions. C'est la contribution
 analytique du projet.
 
-Niveaux retenus, et leur effet sur le lab avant les révocations :
+Niveaux retenus et leur effet sur le lab avant les révocations :
 
 | Niveau | Score | Personnes |
 |---|---|---|
@@ -207,9 +207,9 @@ Niveaux retenus, et leur effet sur le lab avant les révocations :
 | Elodie Loiseau | 8 | 3 |
 | Ancien Utilisateur02 | 6 | 3 |
 
-Les causes : révocations vérifiées, retraits constatés par le relevé, et dérogation active de Nicolas Aubert.
+Les causes : révocations vérifiées, retraits constatés par le relevé et dérogation active de Nicolas Aubert.
 
-**Limites assumées** : les poids sont des choix, repris de la campagne, et non des mesures ;
+**Limites assumées** : les poids sont des choix, repris de la campagne et non des mesures ;
 les seuils le sont aussi ; il n'existe pas encore d'historique par personne.
 
 ### 📉 Effet des corrections, mesuré
@@ -258,7 +258,7 @@ ouvre le délai du nouveau niveau.
 encore ouverts (cumul SoD validé sans dérogation active, révocation décidée).
 
 Les décisions prises après la campagne (`releves/sod-decisions.json` d'IAM-Access-Recertification) sont appliquées à la
-date du relevé : la règle devient validée, la dérogation ramène le cumul à 1 point, et passé sa date de fin il redevient
+date du relevé : la règle devient validée, la dérogation ramène le cumul à 1 point et passé sa date de fin il redevient
 entier et en retard.
 
 ## ✅ 6. Scénarios de test (Pester)
@@ -277,7 +277,7 @@ entier et en retard.
 
 ## 🎨 7. Couleurs et interface
 
-Charte « néon » commune à AccessRisk, aux [KPI du programme](../docs/kpi.html) et à PilotIAM, reprise de la démo TrustPay : fond nuit, cyan, or, vert et **violet de marque**. Thème **sombre par défaut**, thème clair disponible (bouton en haut à droite). Un niveau de risque a toujours une couleur **et son libellé** : la couleur ne porte jamais l'information seule, et le violet est une couleur de marque, jamais un niveau.
+Charte « néon » commune à AccessRisk, aux [KPI du programme](../docs/kpi.html) et à PilotIAM, reprise de la démo TrustPay : fond nuit, cyan, or, vert et **violet de marque**. Thème **sombre par défaut**, thème clair disponible (bouton en haut à droite). Un niveau de risque a toujours une couleur **et son libellé** : la couleur ne porte jamais l'information seule et le violet est une couleur de marque, jamais un niveau.
 
 | Élément | Sombre | Clair | Variable |
 |---|---|---|---|
