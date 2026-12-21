@@ -91,7 +91,7 @@ de l'annuaire après chacun ; une huitième étape s'y ajoute le 19/12/2026 avec
    d'administration, les comptes de service et l'accès sous dérogation en sont exclus. Contrepartie : 12 rôles métier
    n'ont plus de titulaire tant qu'un accès n'est pas redemandé.
 8. Les 6 retraits décidés par les responsables pendant la campagne 2 (19/12/2026), approuvés par l'équipe IAM puis
-   appliqués (REM-2026-084 à REM-2026-089), dont 4 cumuls SoD levés. Un modéré de moins, 6 accès de moins, relevé du
+   appliqués (REM-2026-084 à REM-2026-089), dont 5 cumuls SoD de la campagne levés. Un modéré de moins, 6 accès de moins, relevé du
    19/12 (`releves/2026-12-19-2`). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12 et gagnera un point à chaque relevé d'une nouvelle date.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
