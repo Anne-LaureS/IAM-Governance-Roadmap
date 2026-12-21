@@ -1046,7 +1046,7 @@
           "role": "CoreBanking-Admin",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -1145,7 +1145,7 @@
           "role": "ERP-Utilisateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         }
@@ -1235,7 +1235,7 @@
           "role": "IAM-ApprobateurAcces",
           "criticality": "Élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Lucas Baron"
         },
@@ -1334,7 +1334,7 @@
           "role": "SIRH-Admin",
           "criticality": "Élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "pbernard"
         }
@@ -1440,7 +1440,7 @@
           "role": "Security-Admin",
           "criticality": "Élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Lucas Baron"
         }
@@ -1502,7 +1502,7 @@
           "role": "ERP-Utilisateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "tnoel"
         },
@@ -1581,7 +1581,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -1590,7 +1590,7 @@
           "role": "CoreBanking-Operateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -1608,7 +1608,7 @@
           "role": "KYC-Validateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         }
@@ -1663,8 +1663,7 @@
           "points": 2,
           "residualPoints": 0,
           "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
+            "CertificationCampaign.csv"
           ],
           "detail": "CoreBanking-Admin"
         }
@@ -1686,7 +1685,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -1829,7 +1828,7 @@
           "role": "Comptabilite-Approbateur",
           "criticality": "Élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "mmartin"
         },
@@ -1838,7 +1837,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -2000,7 +1999,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -2009,7 +2008,7 @@
           "role": "Credit-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         },
@@ -2018,7 +2017,7 @@
           "role": "KYC-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         },
@@ -2027,7 +2026,7 @@
           "role": "Monetique-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Hector Bertin"
         },
@@ -2036,7 +2035,7 @@
           "role": "Paiements-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Marion Riviere"
         },
@@ -2093,7 +2092,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -2102,7 +2101,7 @@
           "role": "Credit-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         },
@@ -2111,7 +2110,7 @@
           "role": "KYC-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         },
@@ -2120,7 +2119,7 @@
           "role": "Monetique-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Hector Bertin"
         },
@@ -2129,7 +2128,7 @@
           "role": "Paiements-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Marion Riviere"
         },
@@ -2186,7 +2185,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -2309,7 +2308,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -2424,7 +2423,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -2433,7 +2432,7 @@
           "role": "Credit-Decisionnaire",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         },
@@ -2442,7 +2441,7 @@
           "role": "ERP-Approbateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         },
@@ -2451,7 +2450,7 @@
           "role": "ERP-ModificationTiers",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         },
@@ -2620,8 +2619,7 @@
           "points": 2,
           "residualPoints": 0,
           "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
+            "CertificationCampaign.csv"
           ],
           "detail": "ERP-Admin"
         }
@@ -2643,7 +2641,7 @@
           "role": "ERP-Admin",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         }
@@ -2787,7 +2785,7 @@
           "role": "ERP-Utilisateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         },
@@ -2949,7 +2947,7 @@
           "role": "Credit-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         },
@@ -3225,7 +3223,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -3282,7 +3280,7 @@
           "role": "ERP-Utilisateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         },
@@ -3339,7 +3337,7 @@
           "role": "Credit-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         },
@@ -3424,7 +3422,7 @@
           "role": "Comptabilite-Approbateur",
           "criticality": "Élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Jules Barre"
         }
@@ -3472,7 +3470,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -3538,7 +3536,7 @@
           "role": "ERP-Support",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         }
@@ -3682,7 +3680,7 @@
           "role": "Credit-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         },
@@ -3767,7 +3765,7 @@
           "role": "IAM-CreationComptes",
           "criticality": "Élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Lucas Baron"
         }
@@ -3877,7 +3875,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -3886,7 +3884,7 @@
           "role": "Credit-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Nicolas Perrin"
         },
@@ -3895,7 +3893,7 @@
           "role": "Credit-Decisionnaire",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Nicolas Perrin"
         }
@@ -4135,7 +4133,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -4144,7 +4142,7 @@
           "role": "Credit-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         }
@@ -4189,8 +4187,7 @@
           "points": 2,
           "residualPoints": 0,
           "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
+            "CertificationCampaign.csv"
           ],
           "detail": "CoreBanking-Admin"
         }
@@ -4251,7 +4248,7 @@
           "role": "ERP-Utilisateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "rmoreau"
         }
@@ -4299,7 +4296,7 @@
           "role": "Tresorerie-FrontOffice",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Victor Navarro"
         }
@@ -4364,8 +4361,7 @@
           "points": 2,
           "residualPoints": 0,
           "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
+            "CertificationCampaign.csv"
           ],
           "detail": "CoreBanking-Admin"
         }
@@ -4385,7 +4381,7 @@
           "role": "CoreBanking-Admin",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -4394,7 +4390,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -4403,7 +4399,7 @@
           "role": "Paiements-Initiateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Marion Riviere"
         },
@@ -4412,7 +4408,7 @@
           "role": "Paiements-Validateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Marion Riviere"
         }
@@ -4460,7 +4456,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -4469,7 +4465,7 @@
           "role": "Credit-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         }
@@ -4517,7 +4513,7 @@
           "role": "CoreBanking-Operateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -4526,7 +4522,7 @@
           "role": "Tresorerie-BackOffice",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Victor Navarro"
         }
@@ -4584,7 +4580,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -4593,7 +4589,7 @@
           "role": "Paiements-Initiateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Marion Riviere"
         },
@@ -4660,7 +4656,7 @@
           "role": "Monetique-Legacy-Operateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Hector Bertin"
         },
@@ -4717,7 +4713,7 @@
           "role": "Monetique-Operateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Jade Moulin"
         }
@@ -4774,7 +4770,7 @@
           "role": "KYC-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         }
@@ -4822,7 +4818,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -4831,7 +4827,7 @@
           "role": "Credit-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         }
@@ -4879,7 +4875,7 @@
           "role": "Monetique-Operateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Hector Bertin"
         }
@@ -4954,7 +4950,7 @@
           "role": "KYC-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         }
@@ -5002,7 +4998,7 @@
           "role": "KYC-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         }
@@ -5057,8 +5053,7 @@
           "points": 2,
           "residualPoints": 0,
           "sources": [
-            "CertificationCampaign.csv",
-            "Privileged_Account_Review.csv"
+            "CertificationCampaign.csv"
           ],
           "detail": "CoreBanking-Admin"
         }
@@ -5071,7 +5066,7 @@
           "role": "CoreBanking-Admin",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         }
@@ -5146,7 +5141,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -5155,7 +5150,7 @@
           "role": "Paiements-Initiateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Jules Barre"
         }
@@ -5203,7 +5198,7 @@
           "role": "KYC-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         }
@@ -5251,7 +5246,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -5260,7 +5255,7 @@
           "role": "Credit-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         }
@@ -5308,7 +5303,7 @@
           "role": "CoreBanking-Operateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Clara Picard"
         },
@@ -5317,7 +5312,7 @@
           "role": "Tresorerie-BackOffice",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Victor Navarro"
         }
@@ -5375,7 +5370,7 @@
           "role": "Credit-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         }
@@ -5508,7 +5503,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -5517,7 +5512,7 @@
           "role": "Credit-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         }
@@ -5565,7 +5560,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         },
@@ -5574,7 +5569,7 @@
           "role": "Credit-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Maxime Chevalier"
         }
@@ -5632,7 +5627,7 @@
           "role": "KYC-Analyste",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Laura Carpentier"
         },
@@ -5641,7 +5636,7 @@
           "role": "KYC-Validateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Laura Carpentier"
         }
@@ -5699,7 +5694,7 @@
           "role": "KYC-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Sofia Brunet"
         }
@@ -5757,7 +5752,7 @@
           "role": "CoreBanking-Consultation",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Olivier Bourgeois"
         }
@@ -5805,7 +5800,7 @@
           "role": "Monetique-Operateur",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Hector Bertin"
         }
@@ -5853,7 +5848,7 @@
           "role": "Tresorerie-FrontOffice",
           "criticality": "Très élevé",
           "removed": true,
-          "revocationVerified": false,
+          "revocationVerified": true,
           "revocationOverdue": false,
           "reviewer": "Alexis Maillard"
         }
