@@ -323,19 +323,13 @@ L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveu
 
 ### 🔁 Mettre à jour après un nouveau relevé
 
-1. Dans IAM-Access-Recertification, créer `releves/AAAA-MM-JJ/` (`AAAA-MM-JJ-2` pour un second relevé le même jour) avec `Audit_Direct.csv` et
-   `Audit_ResolveNested.csv`, produits par l'audit de LDAP-App-Role-Audit (lecture seule). Si un compte a été
-   désactivé, ajouter `Accounts_Inventory.csv` (logins désactivés seulement).
-2. Vérifier les révocations contre ce relevé :
+1. Dans IAM-Access-Recertification, lancer `.\New-Releve.ps1` (lecture seule de l'annuaire) : il crée
+   `releves/AAAA-MM-JJ/` (`AAAA-MM-JJ-2` pour un second relevé le même jour) avec l'audit des rôles, l'inventaire
+   des comptes et la vérification des révocations (`Test-RemediationApplied.ps1`).
+2. Ici, lancer `.\scripts\Update-Dashboards.ps1` : il relance AccessRisk sur le relevé le plus récent (un point de plus
+   dans `history.json`), puis les KPI du programme.
 
-```powershell
-$r = '.\releves\AAAA-MM-JJ'
-.\Test-RemediationApplied.ps1 -AuditCsv "$r\Audit_ResolveNested.csv" -DirectAuditCsv "$r\Audit_Direct.csv" `
-    -ExecutionLogCsv .\releves\Remediation_Execution_Log.csv -AsOf AAAA-MM-JJ -OutputCsv "$r\Remediation_Verification.csv"
-```
-
-3. Ici, lancer `.\accessrisk\Get-IdentityRisk.ps1` : il prend le relevé le plus récent et ajoute un point à
-   `history.json` (ou, plus simple, `.\scripts\Update-Dashboards.ps1`, qui met aussi à jour les KPI).
+### ✅ Avancement du chantier
 
 1. ~~Choisir le calcul~~ : option C retenue.
 2. ~~Rapprochement des identités~~ : fait, avec ses tests (`tests/AccessRisk.Identities.Tests.ps1`).

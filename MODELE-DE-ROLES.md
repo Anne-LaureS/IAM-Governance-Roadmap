@@ -26,7 +26,7 @@ Rattachement proposé par `Get-RoleFamilyMapping.ps1`, à confirmer par le propr
 
 | Famille | Niveau de privilège | Exigence de contrôle | Rôles du lab |
 |---|---|---|---|
-| Administration | Élevé | Compte d'administration dédié, revue renforcée | 20 |
+| Administration | Élevé | Compte d'administration dédié, revue renforcée | 21 |
 | Exécution financière | Critique | Jamais cumulée avec l'approbation ou une autre étape du même flux ; aucune dérogation | 3 |
 | Approbation / validation | Élevé | Jamais cumulée avec la création ou l'exécution qu'elle contrôle | 7 |
 | Attribution des accès | Élevé | N'approuve jamais les demandes d'accès qu'elle exécute | 1 |
@@ -36,12 +36,13 @@ Rattachement proposé par `Get-RoleFamilyMapping.ps1`, à confirmer par le propr
 | Création / saisie | Standard | Séparée de l'approbation et de l'exécution | 6 |
 | Contrôle / surveillance | Standard | Indépendante de l'administration du périmètre contrôlé | 2 |
 | Pilotage métier | Standard | Revue par le propriétaire de l'application | 2 |
-| Consultation | Faible | Aucune règle de séparation en lecture seule | 11 |
+| Consultation | Faible | Aucune règle de séparation en lecture seule | 12 |
 | Usage courant | Faible | Recertification à la fréquence de l'application | 11 |
 | Test / technique | À qualifier | Ne doit pas exister en production | 1 |
 
 Un rôle qui n'entre dans aucune famille n'est pas ignoré : il est remonté « Non classé » pour
-qualification et les mots-clés du référentiel sont complétés.
+qualification et les mots-clés du référentiel sont complétés. Sur le lab, un seul : `HealthSide-Gestionnaire`,
+à qualifier à la campagne de janvier 2027.
 
 ## 🎯 3. Criticité des applications
 
@@ -64,6 +65,9 @@ La criticité fixe le rythme du contrôle :
 | Très élevé | semestrielle | 15 jours | 7 applications |
 | Élevé | semestrielle | 30 jours (15 pour un rôle Admin) | 13 applications |
 | Non sensible | annuelle | 30 jours | 1 application |
+
+HealthSide, préparée le 20/12/2026 pour la campagne de janvier 2027, n'est pas encore classée : sa criticité
+(Très élevé attendu, données de santé) sera établie à cette campagne.
 
 **Outils d'administration des accès** (midPoint, bastion, coffre et JIT, Okta, Wazuh) : déclarés dans la CMDB à
 part des applications métier, hors campagnes. Un outil qui attribue ou ouvre des accès hérite de la criticité la
