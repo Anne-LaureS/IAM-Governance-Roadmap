@@ -1,7 +1,7 @@
 # 🧩 Modèle de rôles
 
 Ce document décrit le modèle de rôles commun aux outils du portfolio : comment un rôle est classé,
-ce qui rend une application critique, quelles combinaisons de rôles sont interdites, et qui décide
+ce qui rend une application critique, quelles combinaisons de rôles sont interdites et qui décide
 quoi. Chaque élément renvoie au fichier ou au script qui l'applique : le modèle n'est pas une
 intention, il est exécuté.
 
@@ -41,7 +41,7 @@ Rattachement proposé par `Get-RoleFamilyMapping.ps1`, à confirmer par le propr
 | Test / technique | À qualifier | Ne doit pas exister en production | 1 |
 
 Un rôle qui n'entre dans aucune famille n'est pas ignoré : il est remonté « Non classé » pour
-qualification, et les mots-clés du référentiel sont complétés.
+qualification et les mots-clés du référentiel sont complétés.
 
 ## 🎯 3. Criticité des applications
 
@@ -55,7 +55,7 @@ La criticité n'est pas saisie : elle découle de critères
 | Données sensibles (personnelles, clients, juridiques) | déclaré par le métier | Élevé |
 | Rôles de la famille Administration | détecté dans l'audit | Élevé |
 | Règle de séparation des tâches validée | détecté dans le catalogue SoD | Élevé |
-| Aucun critère | — | Non sensible |
+| Aucun critère | - | Non sensible |
 
 La criticité fixe le rythme du contrôle :
 
@@ -77,15 +77,15 @@ côté. Référentiel : [`sod-archetypes.json`](https://github.com/Anne-LaureS/I
 
 | Archétype | Familles opposées | Niveau proposé |
 |---|---|---|
-| A1 Créer vs Approuver | Création / saisie — Approbation / validation | Critique |
-| A2 Attribuer un accès vs Approuver la demande | Attribution des accès — Approbation / validation | Critique |
-| A3 Modifier une donnée de référence vs Valider | Modification de données de référence — Approbation / validation | Élevé |
-| A4 Administrer vs Contrôler | Administration — Contrôle / surveillance | Élevé |
-| A5 Déployer vs Approuver le changement | Déploiement / mise en production — Approbation / validation | Élevé |
-| A6 Payer vs Approuver | Exécution financière — Approbation / validation | Critique |
-| A7 Créer des comptes vs Approuver les accès | Création de comptes — Approbation / validation | Élevé |
-| N2 Administrer vs Exécuter | Administration — Exécution financière ou Création / saisie | Élevé |
-| N3 Initier vs Clôturer un même flux | Exécution financière — Exécution financière | Élevé |
+| A1 Créer vs Approuver | Création / saisie vs Approbation / validation | Critique |
+| A2 Attribuer un accès vs Approuver la demande | Attribution des accès vs Approbation / validation | Critique |
+| A3 Modifier une donnée de référence vs Valider | Modification de données de référence vs Approbation / validation | Élevé |
+| A4 Administrer vs Contrôler | Administration vs Contrôle / surveillance | Élevé |
+| A5 Déployer vs Approuver le changement | Déploiement / mise en production vs Approbation / validation | Élevé |
+| A6 Payer vs Approuver | Exécution financière vs Approbation / validation | Critique |
+| A7 Créer des comptes vs Approuver les accès | Création de comptes vs Approbation / validation | Élevé |
+| N2 Administrer vs Exécuter | Administration vs Exécution financière ou Création / saisie | Élevé |
+| N3 Initier vs Clôturer un même flux | Exécution financière vs Exécution financière | Élevé |
 
 Les archétypes produisent des **candidates**, pas des règles. Une règle validée nomme deux rôles
 précis et porte un niveau :
@@ -104,7 +104,7 @@ violation, y compris sa désactivation.
 ## 🔤 5. Convention de nommage
 
 Un rôle s'appelle `<Préfixe application>-<Fonction>`, la fonction appartenant à une liste fermée
-(`Admin`, `Validateur`, `Consultation`…), et le préfixe pouvant être un code court déclaré dans un
+(`Admin`, `Validateur`, `Consultation`…) et le préfixe pouvant être un code court déclaré dans un
 dictionnaire de correspondance. Un nom lisible est la condition d'une recertification qui ait un sens :
 le valideur doit comprendre ce qu'il approuve. Contrôle : `Test-RoleNamingConvention.ps1`
 ([LDAP-App-Role-Audit](https://github.com/Anne-LaureS/LDAP-App-Role-Audit)) ; lab : 61 rôles conformes
@@ -144,7 +144,7 @@ Candidate (archétype) -> À valider (violations remontées, sans délai) -> Val
 | Évènement | Ce que fait le modèle |
 |---|---|
 | Arrivée | Rôles de base du département (`department-group-mapping.json`) : jamais un rôle des familles Administration ou Approbation, qui se demandent à part |
-| Changement de poste | Rôles de l'ancien département retirés, ceux du nouveau ajoutés, et tout autre accès applicatif signalé « à revoir » |
+| Changement de poste | Rôles de l'ancien département retirés, ceux du nouveau ajoutés et tout autre accès applicatif signalé « à revoir » |
 | Départ | Tous les accès retirés, compte désactivé ; preuve horodatée (auteur, motif, délai depuis l'évènement RH, cible 24 h) |
 | Campagne | Chaque attribution revue à la fréquence de son application ; révocations avec échéance |
 
@@ -153,12 +153,12 @@ Candidate (archétype) -> À valider (violations remontées, sans délai) -> Val
 | Activité | RSSI | Équipe IAM | Propriétaire d'application | Manager | Métier / RH |
 |---|---|---|---|---|---|
 | Définir les familles et les archétypes | A | R | C | I | C |
-| Rattacher un rôle à une famille | I | R | A | I | — |
+| Rattacher un rôle à une famille | I | R | A | I | - |
 | Déclarer les critères de criticité | C | R | A | I | C |
 | Valider une règle de séparation des tâches | A | R | C | I | C |
-| Accorder une dérogation | A | C | R | C | — |
-| Décider en campagne (garder / retirer) | I | C | A/R | R | — |
-| Approuver un accès à privilège | C | R | A | C | — |
+| Accorder une dérogation | A | C | R | C | - |
+| Décider en campagne (garder / retirer) | I | C | A/R | R | - |
+| Approuver un accès à privilège | C | R | A | C | - |
 | Revue annuelle du modèle | A | R | C | I | C |
 
 A : approuve ; R : réalise ; C : consulté ; I : informé.

@@ -6,7 +6,7 @@
 <title>KPI du programme IAM</title>
 <meta name="description" content="Tableau de bord du risque d'accès IAM : violations SoD, rôles alibi, comptes dormants et orphelins, campagne de recertification.">
 <link rel="stylesheet" href="style.css?v=3">
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("accessrisk-theme-v2")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("accessrisk-theme-v2")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 </head>
 <body>
 <header class="page-header">
@@ -15,7 +15,7 @@
     <p class="eyebrow">IAM Governance Roadmap</p>
     <h1>KPI du programme</h1>
     <p class="lead" id="scope-line">Chargement des indicateurs…</p>
-    <p class="notice">Données de lab (annuaire Active Directory de démonstration) — les personnes et comptes cités sont ceux d'un lab expérimental.</p>
+    <p class="notice">Données de lab (annuaire Active Directory de démonstration) : les personnes et comptes cités sont ceux d'un lab expérimental.</p>
     <p class="notice"><a href="accessrisk/index.html">← AccessRisk : le risque identité par identité</a></p>
   </div>
 </header>
@@ -29,15 +29,15 @@
 
   <section class="card" aria-labelledby="h-compare">
     <h2 id="h-compare">Instantanés successifs</h2>
-    <p class="hint">Le lab initial a servi à valider chaque outil séparément ; le lab enrichi les éprouve ensemble sur des cas réalistes ; l'instantané « SoD qualifiée » porte sur le même annuaire que le lab enrichi, avec 3 règles SoD de plus (au statut « À valider ») et des violations qualifiées par niveau, criticité et échéance ; « Archétypes complets » ajoute une application et 6 rôles pour que chaque archétype SoD ait un exemple réel, et 4 règles « À valider ». Ce n'est pas une tendance dans le temps : chaque écart s'explique par un changement de périmètre ou de règles.</p>
-    <div class="table-wrap"><table id="compare"></table></div>
+    <p class="hint">Le lab initial a servi à valider chaque outil séparément ; le lab enrichi les éprouve ensemble sur des cas réalistes ; l'instantané « SoD qualifiée » porte sur le même annuaire que le lab enrichi, avec 3 règles SoD de plus (au statut « À valider ») et des violations qualifiées par niveau, criticité et échéance ; « Archétypes complets » ajoute une application et 6 rôles pour que chaque archétype SoD ait un exemple réel et 4 règles « À valider ». Ce n'est pas une tendance dans le temps : chaque écart s'explique par un changement de périmètre ou de règles.</p>
+    <div class="table-wrap" id="compare"></div>
     <p class="hint">* Recalculé a posteriori : les outils actuels rejoués sur les données de l'époque, extraites de l'historique git (<code>scripts/Get-HistoricalReplay.ps1</code>, qui vérifie d'abord que le périmètre reconstitué redonne celui publié) ; source en infobulle. Indicateur non mesurable à cette date : <em>règles sans niveau</em>, les règles SoD n'avaient pas encore de niveau (le leur attribuer aujourd'hui serait une reconstruction) ; <em>pas d'inventaire</em>, ni inventaire des comptes ni registre des comptes techniques ; <em>aucun départ horodaté</em> ; <em>contrôle ultérieur</em>, contrôle du MFA introduit après cet instantané (les politiques Okta de l'époque n'ont pas été relevées).</p>
   </section>
 
   <section class="card" id="series-block" aria-labelledby="h-series" hidden>
     <h2 id="h-series">Série des campagnes</h2>
     <p class="hint">Un point par campagne, écrit à sa clôture et jamais recalculé ensuite (<code>mesures/Campaign_Metrics.csv</code> dans IAM-Access-Recertification) : un mois de plus, un point de plus, aucun point ancien ne bouge. Le score est la somme des scores de risque des lignes à revoir.</p>
-    <div class="table-wrap"><table id="series-table"></table></div>
+    <div class="table-wrap" id="series-table"></div>
   </section>
 
   <div class="grid-2">
@@ -64,7 +64,7 @@
         <div id="verif-block" hidden>
           <h3 class="subhead">Révocations vérifiées dans l'annuaire</h3>
           <p class="hint" id="verif-hint"></p>
-          <div class="table-wrap"><table id="verif-table"></table></div>
+          <div class="table-wrap" id="verif-table"></div>
         </div>
       </div>
     </section>
@@ -76,7 +76,7 @@
       <div id="leaver-block" hidden>
         <h3 class="subhead">Départs : délai de désactivation</h3>
         <p class="hint" id="leaver-hint"></p>
-        <div class="table-wrap"><table id="leaver-table"></table></div>
+        <div class="table-wrap" id="leaver-table"></div>
       </div>
     </section>
   </div>
@@ -101,7 +101,7 @@
     <details>
       <summary>Voir le détail des <span id="sod-count"></span> violations</summary>
       <label class="filter">Filtrer <input type="search" id="sod-filter" placeholder="personne ou règle"></label>
-      <div class="table-wrap"><table id="sod-table"></table></div>
+      <div class="table-wrap" id="sod-table"></div>
     </details>
   </section>
 
@@ -114,7 +114,7 @@
       <div id="mfa-block" hidden>
         <h3 class="subhead">Authentification exigée (Okta)</h3>
         <p class="hint" id="mfa-hint"></p>
-        <div class="table-wrap"><table id="mfa-table"></table></div>
+        <div class="table-wrap" id="mfa-table"></div>
       </div>
     </section>
     <section class="card" aria-labelledby="h-families">
@@ -128,7 +128,7 @@
     <section class="card" aria-labelledby="h-naming">
       <h2 id="h-naming">Convention de nommage des rôles</h2>
       <p class="hint" id="naming-hint"></p>
-      <div class="table-wrap"><table id="naming-table"></table></div>
+      <div class="table-wrap" id="naming-table"></div>
     </section>
     <section class="card" aria-labelledby="h-priv">
       <h2 id="h-priv">Comptes à privilèges</h2>
@@ -145,12 +145,12 @@
         <p class="hint" id="nhi-hint"></p>
         <details>
           <summary>Voir les <span id="nhi-count"></span> identités à traiter</summary>
-          <div class="table-wrap"><table id="nhi-table"></table></div>
+          <div class="table-wrap" id="nhi-table"></div>
         </details>
       </div>
       <details>
         <summary>Voir les <span id="priv-count"></span> comptes à traiter</summary>
-        <div class="table-wrap"><table id="priv-table"></table></div>
+        <div class="table-wrap" id="priv-table"></div>
       </details>
     </section>
   </div>
@@ -158,7 +158,7 @@
   <section class="card" aria-labelledby="h-risk">
     <h2 id="h-risk">Détail des comptes à risque</h2>
     <label class="filter">Filtrer <input type="search" id="risk-filter" placeholder="compte, signal ou gravité"></label>
-    <div class="table-wrap"><table id="risk-table"></table></div>
+    <div class="table-wrap" id="risk-table"></div>
   </section>
 
   <section class="card" aria-labelledby="h-alibi">
@@ -166,7 +166,7 @@
     <p class="hint">Candidats à arbitrer en revue : un rôle Admin tenu par un seul administrateur est signalé par l'outil, ce n'est pas forcément une anomalie.</p>
     <details>
       <summary>Voir les <span id="alibi-count"></span> rôles</summary>
-      <div class="table-wrap"><table id="alibi-table"></table></div>
+      <div class="table-wrap" id="alibi-table"></div>
     </details>
   </section>
 
@@ -179,7 +179,7 @@
 
 <noscript><p class="wrap">Ce tableau de bord nécessite JavaScript pour afficher les indicateurs.</p></noscript>
 <script src="data/risk-metrics.js"></script>
-<script src="dashboard.js?v=4"></script>
-<script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("accessrisk-theme-v2",n)}catch(e){}});</script>
+<script src="dashboard.js?v=5"></script>
+<script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("accessrisk-theme-v2",n)}catch(e){}});</script>
 </body>
 </html>
