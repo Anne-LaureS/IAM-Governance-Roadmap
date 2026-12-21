@@ -91,9 +91,8 @@ de l'annuaire après chacun ; une huitième étape s'y ajoute le 19/12/2026 avec
    d'administration, les comptes de service et l'accès sous dérogation en sont exclus. Contrepartie : 12 rôles métier
    n'ont plus de titulaire tant qu'un accès n'est pas redemandé.
 8. Les 6 retraits décidés par les responsables pendant la campagne 2 (19/12/2026), approuvés par l'équipe IAM puis
-   appliqués (REM-2026-084 à REM-2026-089), dont 4 cumuls SoD levés. Un modéré de moins, 6 accès de moins, relevé du
-   19/12 (
-eleves/2026-12-19-2). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12 et gagnera un point à chaque relevé d'une nouvelle date.
+   appliqués (REM-2026-084 à REM-2026-089), dont 5 cumuls SoD de la campagne levés. Un modéré de moins, 6 accès de moins, relevé du
+   19/12 (`releves/2026-12-19-2`). Ce point s'ajoute à la courbe : elle suit désormais le départ, le dernier relevé du 16/12 et celui du 19/12 et gagnera un point à chaque relevé d'une nouvelle date.
 
 ![AccessRisk avant les révocations](screenshots/accessrisk-vue-avant-revocations.png)
 
@@ -293,7 +292,7 @@ révocation décidée l'emporte quand elle est plus courte, même pour un risque
 
 **Limites :** ces délais sont une règle de gouvernance proposée pour le lab. Le dépassement n'est constaté qu'à un
 nouveau relevé, avec une date au jour près (48 heures comptent pour deux jours) et AccessRisk ne relance personne.
-Neuf relevés le même jour démontrent la boucle, pas un suivi dans la durée.
+Les neuf relevés du 16/12 démontrent la boucle ; le suivi dans la durée se fait ensuite avec un relevé par campagne (19/12, puis chaque mois).
 
 ## 📊 Indicateurs (KPIs)
 
@@ -326,9 +325,10 @@ Neuf relevés le même jour démontrent la boucle, pas un suivi dans la durée.
 | Nombre de retraits de secrets, fréquence de rotation | `Vault_Checkout_Ledger.csv`, `LastRotated` dans `Vault.json` (IAM-JIT-PAM) |
 | Couverture des scénarios de panne d'authentification documentés | Nombre de scénarios du runbook (`procedure-debug-bind.md`, `procedure-debug-sso.md`) effectivement adoptés par le support |
 
-**Snapshots du pilote**, quatre instantanés : le lab initial, le lab enrichi, le même lab avec des règles
-SoD qualifiées, puis avec les rôles qui donnent un exemple réel à chaque archétype SoD. Chaque écart
-s'explique par un changement de périmètre ou de règles : ce n'est pas encore une tendance dans le temps.
+**Snapshots du pilote**, cinq instantanés : le lab initial, le lab enrichi, le même lab avec des règles
+SoD qualifiées, puis avec les rôles qui donnent un exemple réel à chaque archétype SoD, enfin la campagne 2
+close (19/12/2026). Jusqu'aux « Archétypes complets », chaque écart s'explique par un changement de périmètre
+ou de règles ; à partir de la campagne 2, un instantané par campagne mesure l'évolution dans le temps.
 
 ![SoD Violations](https://img.shields.io/badge/Violations%20SoD-3-orange?style=for-the-badge)
 ![SoD Critique](https://img.shields.io/badge/dont%20Critique-0-b4302a?style=for-the-badge)
@@ -429,8 +429,9 @@ IAM-Access-Recertification (CSV)
   saisi à la main.
 - **Historique :** `docs/data/history.json` garde un instantané par libellé. Le « lab initial » a été
   relevé dans l'historique git d'IAM-Access-Recertification (commit du 15/09) ; le « lab enrichi »,
-  « SoD qualifiée » et « Archétypes complets » sont calculés par le script. Ce n'est pas encore une tendance dans le temps, mais
-  les instantanés suivants s'ajouteront à la même table.
+  « SoD qualifiée », « Archétypes complets » et « Campagne 2 » sont calculés par le script. Les premiers
+  instantanés ne forment pas une tendance (le périmètre et les règles changent) ; depuis la campagne 2, chaque
+  campagne ajoute un instantané à la même table.
 - **Échéances :** la date de l'instantané (`-SnapshotDate`) sert de date de référence. Une violation SoD
   validée ou une révocation dont l'échéance est antérieure est comptée « hors délai ». Les colonnes de
   qualification (niveau, criticité, dérogation, échéance) sont facultatives : avec un ancien
