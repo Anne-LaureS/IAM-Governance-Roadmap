@@ -40,7 +40,8 @@ body {
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 20px; }
+/* Pleine largeur de l'écran (jusqu'à 1760 px) : plus de cartes par ligne, moins de défilement. */
+.wrap { max-width: 1760px; margin: 0 auto; padding-inline: clamp(16px, 2.5vw, 40px); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -48,7 +49,7 @@ body {
 }
 
 .page-header { background: var(--nav); border-bottom: 1px solid var(--line); color: #fff; padding-block: 28px 22px; }
-.page-header .eyebrow { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
+.page-header .eyebrow { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: var(--vio); font-weight: 700; }
 .page-header .lead, .page-header .notice { color: #cbd5e1; }
 .page-header a { color: #fff; font-weight: 600; }
 .eyebrow { margin: 0; color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
@@ -69,6 +70,8 @@ h2 { margin: 0 0 12px; font-size: 18px; }
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
+  /* une couleur par bloc, la même que celle de la tuile du thème (--tone, plus bas) */
+  border-top: 4px solid var(--tone, var(--accent));
 }
 
 .grid-2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
@@ -81,7 +84,7 @@ h2 { margin: 0 0 12px; font-size: 18px; }
 td.overdue { color: var(--bad); font-weight: 600; }
 
 /* --- KPI --- */
-.kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
 .app-lists { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
 .app-lists b { color: var(--ink); }
 .kpi {
@@ -89,15 +92,18 @@ td.overdue { color: var(--bad); font-weight: 600; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 16px 18px;
+  color: var(--ink); box-shadow: var(--shadow); backdrop-filter: blur(14px); position: relative; overflow: hidden;
+  border-top: 3px solid var(--k, var(--accent));
 }
-.kpi { color: var(--ink); box-shadow: var(--shadow); backdrop-filter: blur(14px); position: relative; overflow: hidden; border-top: 3px solid var(--k, var(--accent)); }
-.kpi .value { color: var(--k, var(--accent)); font-family: "Cascadia Mono", Consolas, monospace; letter-spacing: -.02em; }
+.kpi .value {
+  color: var(--k, var(--accent)); font-family: "Cascadia Mono", Consolas, monospace; letter-spacing: -.02em;
+  font-size: 38px; font-weight: 700; line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums;
+}
 .kpi.t-blue { --k: var(--accent); }
 .kpi.t-red { --k: var(--bad); }
 .kpi.t-amber { --k: var(--warn); }
 .kpi.t-teal { --k: var(--good); }
 .kpi .label { font-size: 13.5px; font-weight: 600; }
-.kpi .value { font-size: 38px; font-weight: 700; line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
 .kpi .sub { font-size: 13px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink-2); }
 
 /* --- barres --- */
@@ -109,7 +115,6 @@ td.overdue { color: var(--bad); font-weight: 600; }
 .bar-value { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* --- une couleur par bloc, la même que celle de la tuile du thème --- */
-.card { border-top: 4px solid var(--tone, var(--accent)); }
 .card[aria-labelledby="h-campaign"] { --tone: var(--good); }
 .card[aria-labelledby="h-accounts"], .card[aria-labelledby="h-priv"], .card[aria-labelledby="h-risk"] { --tone: var(--bad); }
 .card[aria-labelledby="h-sod"] { --tone: var(--warn); }
@@ -176,7 +181,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
   .bar-value { grid-column: 2; grid-row: 1; }
 }
 
-.theme-btn { position: absolute; right: 20px; top: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: #fff; border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 16px; }
+.theme-btn { position: absolute; right: 20px; top: 20px; border: 1px solid var(--line); background: #161a26; color: #fff; border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 16px; }
 .page-header .wrap { position: relative; }
 
 /* ===== Charte néon : halos, violet de marque, verre (aligné sur AccessRisk et PilotIAM) ===== */
@@ -189,7 +194,6 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 }
 .page-header h1 { display: inline-block; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
 header { border-bottom: 1px solid transparent; border-image: var(--brand) 1; }
-.page-header .eyebrow { color: var(--vio) !important; }
 #theme { border: 1px solid rgba(122, 92, 255, .5); box-shadow: 0 0 14px rgba(122, 92, 255, .25); }
 a { text-decoration-color: var(--vio); }
 :root:not([data-theme="light"]) .tile, :root:not([data-theme="light"]) .card {
