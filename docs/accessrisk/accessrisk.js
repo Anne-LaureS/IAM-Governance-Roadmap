@@ -14,7 +14,8 @@
   ids.forEach(function (i) { byId[i.identityId] = i; });
   var filters = { q: "", level: "", factor: "", app: "" };
 
-  function french(text) { return String(text).replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1"); }
+  // Dates ISO au format français ; pas de tiret long à l'affichage (« Risques — Admin » devient « Risques : Admin »).
+  function french(text) { return String(text).replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1").split(" — ").join(" : "); }
   function el(tag, attrs, children) {
     var svg = /^(svg|circle|path|text|line|polyline)$/.test(tag);
     var node = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
@@ -185,7 +186,7 @@
             (!q || [i.displayName, i.identityId].concat(i.accounts, present(i).map(function (a) { return a.application + " " + a.role; })).join(" ").toLowerCase().indexOf(q) >= 0);
         });
         out.textContent = "";
-        out.appendChild(el("p", { "class": "sub", text: list.length + " identité(s)" }));
+        out.appendChild(el("p", { "class": "sub", text: list.length + (list.length > 1 ? " identités" : " identité") }));
         out.appendChild(table(["#", "Identité", "Score", "Niveau", "Facteurs", "Applications"], list.map(function (i) {
           var names = unique(present(i).map(function (a) { return a.application; })).sort();
           return [String(i.rank), link(i), num(i.residualScore), badge(i.level), String(active(i).length),
@@ -240,7 +241,7 @@
           return [f.label, num("+" + f.points), num("+" + f.residualPoints), f.detail, f.sources.join(", ")];
         }))]),
         i.exceptions.length ? el("div", { style: "margin-top:16px" }, [card("Dérogations", [table(["Règle", "État", "Effet", "Contrôle compensatoire"], i.exceptions.map(function (x) {
-          return [x.rule, x.state, x.effect, x.compensatingControl || "—"];
+          return [x.rule, x.state, x.effect, x.compensatingControl || "-"];
         }))])]) : null,
         el("div", { style: "margin-top:16px" }, [card("Accès", [table(["Application", "Rôle", "Criticité", "État"], i.accesses.map(function (a) {
           var state = a.removed ? el("span", { "class": "pill gone", text: a.revocationVerified ? "Révocation vérifiée" : "Retiré" })
@@ -287,17 +288,23 @@
     remediation: function () {
       var actions = [];
       ids.filter(function (i) { return i.level !== "LOW" || i.delayOverdue; }).forEach(function (i) {
-        var who = i.accesses.filter(function (a) { return a.revocationOverdue && a.reviewer; }).map(function (a) { return a.reviewer; });
+        // Relecteur : celui de la révocation en retard s'il y en a une, sinon les relecteurs de campagne des accès encore présents.
+        var overdue = unique(i.accesses.filter(function (a) { return a.revocationOverdue && a.reviewer; }).map(function (a) { return a.reviewer; }));
+        var current = unique(present(i).filter(function (a) { return a.reviewer; }).map(function (a) { return a.reviewer; }));
+        var who = overdue.length ? overdue : current;
         var late = i.factors.some(function (f) { return f.type === "REVOCATION_OVERDUE"; });
         i.recommendations.slice(0, 2).forEach(function (r, n) {
-          actions.push({ identity: i, text: r, who: n === 0 && who.length ? who[0] : "À désigner", late: n === 0 && late });
+          actions.push({ identity: i, text: r, who: who.length ? who.join(", ") : "Aucun accès en campagne", late: n === 0 && late });
         });
       });
       return [el("h1", { text: "Remédiation" }),
         el("p", { "class": "sub", text: "Deux premières actions par identité modérée ou plus, ou hors délai, dans l'ordre du classement. Le risque est réévalué au relevé suivant." }),
         card(null, [table(["Priorité", "Identité", "Niveau", "Action", "Décideur", "Relecteur", "Échéance", "Statut"], actions.map(function (a) {
-          return [String(a.identity.rank), link(a.identity), badge(a.identity.level), a.text, a.identity.decider, a.who, a.identity.dueDate ? date(a.identity.dueDate) : "—",
-            el("span", { "class": "pill" + (a.late || a.identity.delayOverdue ? " late" : ""), text: a.late ? "Révocation en retard" : a.identity.delayOverdue ? "Délai dépassé" : "À traiter" })];
+          var status = "À traiter";
+          if (a.identity.delayOverdue) status = "Délai dépassé";
+          if (a.late) status = "Révocation en retard";
+          return [String(a.identity.rank), link(a.identity), badge(a.identity.level), a.text, a.identity.decider, a.who, a.identity.dueDate ? date(a.identity.dueDate) : "-",
+            el("span", { "class": "pill" + (a.late || a.identity.delayOverdue ? " late" : ""), text: status })];
         }))])];
     }
   };
