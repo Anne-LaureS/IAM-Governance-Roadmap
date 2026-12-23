@@ -8,8 +8,11 @@
 
       SoD_Violations.csv          violations de séparation des tâches (avec niveau, statut, criticité
                                   de l'application, dérogation et échéance si présents)
-      Alibi_Roles_Candidates.csv  rôles vides ou quasi-vides
-      Dormant_Accounts.csv        comptes dormants, orphelins, leavers actifs, désactivés avec accès
+      Alibi_Roles_Candidates.csv  rôles vides ou quasi-vides (constats d'origine ; recherchés de nouveau dans
+                                  l'audit du dernier relevé daté, releves\AAAA-MM-JJ[-n], s'il existe)
+      Dormant_Accounts.csv        comptes dormants, orphelins, leavers actifs, désactivés avec accès (constats
+                                  d'origine ; chacun suivi au dernier relevé : traité quand le compte y est
+                                  désactivé et sans plus aucun accès)
       CertificationCampaign.csv   campagne de recertification (colonne Decision ; Priority, ReviewerRole si présentes)
       Review_Quality.csv, Untreated_Actions.csv   qualité de la revue, règle de clôture (facultatifs)
       Remediation_Verification.csv  révocations vérifiées dans un nouvel audit de l'annuaire (facultatif)
@@ -390,16 +393,85 @@ $campaignByCriticality = @($campaign | Where-Object AppCriticality | Group-Objec
     ForEach-Object { [PSCustomObject]@{ criticality = $_.Name; count = $_.Count; frequency = $_.Group[0].ReviewFrequency } } |
     Sort-Object @{ Expression = { @{ 'Très élevé' = 0; 'Élevé' = 1; 'Non sensible' = 2 }[$_.criticality] } })
 
-# --- Alibi ---
+# --- Rôles alibi et comptes à risque au dernier relevé ---
+# Alibi_Roles_Candidates.csv et Dormant_Accounts.csv sont les constats d'origine (jeu d'exemple). Dès qu'un relevé daté
+# existe, les rôles alibi sont recherchés dans son audit (Find-AlibiRoles.ps1, membres effectifs) et chaque compte signalé
+# est suivi : traité quand le relevé le trouve désactivé et sans plus aucun accès (même règle que le risque résiduel d'AccessRisk).
+$relAudit = if ($sodRelDir) { Join-Path $sodRelDir "Audit_ResolveNested.csv" } else { $null }
+if ($relAudit -and -not (Test-Path $relAudit)) { $relAudit = $null }
+$releveDate = if ($relAudit) { (Split-Path $sodRelDir -Leaf).Substring(0, 10) } else { $null }
+$originCount = @{}
+foreach ($row in $roleRows) { $originCount["$($row.Application):$($row.Role)"] = [int]$row.MemberCount }
+$alibiFinder = Join-Path $SourcePath "Find-AlibiRoles.ps1"
+if ($relAudit -and (Test-Path $alibiFinder)) {
+    $alibiTmp = Join-Path ([IO.Path]::GetTempPath()) ("alibi-" + [guid]::NewGuid().ToString("N") + ".csv")
+    & $alibiFinder -AuditCsv $relAudit -OutputCsv $alibiTmp 6> $null | Out-Null
+    $alibi = if (Test-Path $alibiTmp) { @(Import-Csv $alibiTmp) } else { @() }
+    Remove-Item $alibiTmp -Force -ErrorAction SilentlyContinue
+}
+# Accès retirés par une révocation constatée dans l'annuaire (Application:Rôle, et Personne|Application:Rôle).
+$revokedRoles = @{}
+$revokedAccess = @{}
+foreach ($v in @($verifRows | Where-Object { $_ -and $_.Status -like 'Vérifiée*' })) {
+    $revokedRoles["$($v.Application):$($v.Role)"] = $true
+    $revokedAccess["$($v.Person -replace '\s*\(.*\)$', '')|$($v.Application):$($v.Role)"] = $true
+}
+$alibiItems = @($alibi | ForEach-Object {
+    $key = "$($_.Application):$($_.Role)"
+    $origin = if ($originCount.ContainsKey($key)) { $originCount[$key] } else { $null }
+    [PSCustomObject]@{
+        application   = $_.Application; role = $_.Role; members = [int]$_.MemberCount; originMembers = $origin
+        signal        = ($_.Signal -replace ' — ', ' : ' -replace '\b1 membre\(s\)', '1 membre' -replace 'membre\(s\)', 'membres')
+        byRevocation  = [bool]($revokedRoles[$key] -and $null -ne $origin -and $origin -gt [int]$_.MemberCount)
+    } })
 $alibiEmpty = @($alibi | Where-Object { $_.Signal -match '^Vide' }).Count
 $alibiNear = $alibi.Count - $alibiEmpty
 
 # --- Comptes à risque ---
-$dormantBySignal = @(ConvertTo-CountOrder ($dormant | Group-Object Signal) | ForEach-Object { [PSCustomObject]@{ signal = $_.Name; count = $_.Count } })
-$dormantBySeverity = @($dormant | Group-Object Severity |
+$disabledAtReleve = @{}
+$accessAtReleve = @{}
+$relInventory = if ($relAudit) { Join-Path $sodRelDir "Accounts_Inventory.csv" } else { $null }
+$accountsTracked = [bool]($relInventory -and (Test-Path $relInventory))
+if ($accountsTracked) {
+    foreach ($r in @(Import-Csv $relInventory)) { if ($r.Enabled -eq 'False') { $disabledAtReleve[$r.SamAccountName] = $true } }
+    foreach ($r in @(Import-Csv $relAudit | Where-Object Role)) {
+        foreach ($m in ($r.Members -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) { $accessAtReleve[$m] = $true }
+    }
+}
+foreach ($d in $dormant) {
+    $treated = $accountsTracked -and $disabledAtReleve[$d.SamAccountName] -and -not $accessAtReleve[$d.Name]
+    $d | Add-Member -NotePropertyName Treated -NotePropertyValue ([bool]$treated) -Force
+}
+$openRisk = @($dormant | Where-Object { -not $_.Treated })
+$dormantBySignal = @(ConvertTo-CountOrder ($dormant | Group-Object Signal) | ForEach-Object {
+    $open = @($_.Group | Where-Object { -not $_.Treated }).Count
+    [PSCustomObject]@{ signal = $_.Name; count = $open; treated = $_.Count - $open } })
+$dormantBySeverity = @($openRisk | Group-Object Severity |
     Sort-Object @{ Expression = { @{ 'Élevée' = 0; 'Moyenne' = 1; 'Faible' = 2 }[$_.Name] } } |
     ForEach-Object { [PSCustomObject]@{ severity = $_.Name; count = $_.Count } })
-$riskAccounts = @($dormant | Select-Object -ExpandProperty SamAccountName -Unique).Count
+$riskAccounts = @($openRisk | Select-Object -ExpandProperty SamAccountName -Unique).Count
+$riskAccountsFound = @($dormant | Select-Object -ExpandProperty SamAccountName -Unique).Count
+
+# --- Périmètre au dernier relevé : personnes qui ont encore au moins un accès ---
+$scopeAtReleve = $null
+if ($relAudit) {
+    $relPeople = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $relPriv = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($row in @(Import-Csv $relAudit | Where-Object Role)) {
+        foreach ($m in ($row.Members -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+            [void]$relPeople.Add($m)
+            if ($row.Role -match '(?i)admin') { [void]$relPriv.Add($m) }
+        }
+    }
+    $scopeAtReleve = [ordered]@{ date = $releveDate; people = $relPeople.Count; privilegedPeople = $relPriv.Count }
+}
+# Rôles du modèle (rapport de nommage) absents de l'audit : application préparée avant sa mise en production.
+if ($naming) {
+    $auditKeys = @{}
+    foreach ($row in $roleRows) { $auditKeys["$($row.Application):$($row.Role)"] = $true }
+    $naming.notAudited = @(ConvertTo-CountOrder (@($namingRows | Where-Object { -not $auditKeys["$($_.Application):$($_.Role)"] }) | Group-Object Application) |
+        ForEach-Object { [PSCustomObject]@{ application = $_.Name; roles = $_.Count } })
+}
 
 # --- Campagne ---
 $approve = @($campaign | Where-Object { $_.Decision.Trim().ToLower() -eq 'approve' }).Count
@@ -416,6 +488,9 @@ $qualityRows = Read-Optional $qualityPath
 $microRows = @(Get-ChildItem (Join-Path $SourcePath "micro-certifications") -Filter *.csv -ErrorAction SilentlyContinue | ForEach-Object { Import-Csv $_.FullName })
 $microLines = if ($microRows.Count) { $microRows.Count } else { $null }
 $microPending = if ($microRows.Count) { @($microRows | Where-Object { -not "$($_.Decision)".Trim() }).Count } else { $null }
+# Accès d'un mover retiré depuis par une révocation constatée : la micro-certification n'a plus d'objet.
+$microRevoked = if ($microRows.Count) { @($microRows | Where-Object { $revokedAccess["$($_.Person -replace '\s*\(.*\)$', '')|$($_.Application):$($_.Role)"] }).Count } else { $null }
+$microDue = if ($microRows.Count) { @($microRows | Where-Object DueDate | ForEach-Object DueDate | Sort-Object) | Select-Object -First 1 } else { $null }
 $untreatedRows = Read-Optional $untreatedPath
 $review = [ordered]@{
     reviewers         = @($campaign | Where-Object Reviewer | Select-Object -ExpandProperty Reviewer -Unique).Count
@@ -428,12 +503,15 @@ $review = [ordered]@{
     # Revue au fil de l'eau (New-MoverMicroCertification.ps1) : micro-campagnes déclenchées par un mover.
     microCertPending   = $microPending
     microCertLines     = $microLines
+    microCertRevoked   = $microRevoked
+    microCertDue       = $microDue
 }
+$campaignClosed = [bool]($CampaignFolder -and (Test-Path (Join-Path $CampaignFolder 'cloture')))
 $decidedPct = if ($campaign.Count -gt 0) { [math]::Round(100 * ($approve + $revoke) / $campaign.Count, 1) } else { 0 }
 
 $metrics = [ordered]@{
     generatedAt = (Get-Date -Format "yyyy-MM-dd HH:mm")
-    scope       = [ordered]@{ applications = $applications.Count; roles = $roleRows.Count; people = $people.Count; privilegedPeople = $privPeople.Count }
+    scope       = [ordered]@{ applications = $applications.Count; roles = $roleRows.Count; people = $people.Count; privilegedPeople = $privPeople.Count; atReleve = $scopeAtReleve }
     asOf        = $SnapshotDate
     kpis        = [ordered]@{
         sodViolations = $sod.Count
@@ -452,13 +530,16 @@ $metrics = [ordered]@{
         alibiRoles    = $alibi.Count
         alibiEmpty    = $alibiEmpty
         alibiNearEmpty = $alibiNear
+        alibiByRevocation = @($alibiItems | Where-Object byRevocation).Count
         riskAccounts  = $riskAccounts
-        riskFindings  = $dormant.Count
+        riskFindings  = $openRisk.Count
+        riskAccountsFound = $riskAccountsFound
+        riskFindingsFound = $dormant.Count
         revocations   = $remediation.Count
         campaignLines = $campaign.Count
         decidedPercent = $decidedPct
     }
-    campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; byCriticality = $campaignByCriticality; review = $review }
+    campaign    = [ordered]@{ approved = $approve; revoked = $revoke; untreated = $untreated; closed = $campaignClosed; byCriticality = $campaignByCriticality; review = $review }
     remediation = [ordered]@{ byDue = $remByDue; overdue = $remOverdue; verification = $verification }
     roleModel   = [ordered]@{ criticality = $criticality; iamTools = @($iamTools); families = $families; naming = $naming; owners = $owners }
     privileged  = $privileged
@@ -477,11 +558,14 @@ $metrics = [ordered]@{
             exception = $_.Exception; dueDate = $_.DueDate; overdue = [bool]($_.DueDate -and ([datetime]$_.DueDate) -lt $asOf -and (-not $_.Status -or $_.Status -eq 'Validée'))
         } })
     }
-    alibi       = @($alibi | ForEach-Object { [PSCustomObject]@{ application = $_.Application; role = $_.Role; members = [int]$_.MemberCount; signal = $_.Signal } })
+    alibi       = $alibiItems
+    alibiAsOf   = $releveDate
     accounts    = [ordered]@{
+        asOf       = $(if ($accountsTracked) { $releveDate } else { $null })
         bySignal   = $dormantBySignal
         bySeverity = $dormantBySeverity
-        items      = @($dormant | ForEach-Object { [PSCustomObject]@{ account = $_.SamAccountName; name = $_.Name; signal = $_.Signal; severity = $_.Severity; roles = $_.Roles; detail = $_.Detail } })
+        items      = @($dormant | ForEach-Object { [PSCustomObject]@{ account = $_.SamAccountName; name = $_.Name; signal = $_.Signal; severity = $_.Severity; roles = $_.Roles; treated = $_.Treated
+            detail = ($_.Detail -replace '\b1 accès conservé\(s\)', '1 accès conservé' -replace 'conservé\(s\)', 'conservés') } })
     }
 }
 

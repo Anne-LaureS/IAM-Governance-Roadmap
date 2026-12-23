@@ -1,10 +1,15 @@
 {
-  "generatedAt": "2026-12-21 08:42",
+  "generatedAt": "2026-12-23 18:48",
   "scope": {
     "applications": 21,
     "roles": 67,
     "people": 92,
-    "privilegedPeople": 23
+    "privilegedPeople": 23,
+    "atReleve": {
+      "date": "2026-12-19",
+      "people": 62,
+      "privilegedPeople": 18
+    }
   },
   "asOf": "2026-12-19",
   "kpis": {
@@ -21,11 +26,14 @@
     "privilegedNominative": 12,
     "leaversSlaRate": 50.0,
     "mfaRate": 80.0,
-    "alibiRoles": 26,
-    "alibiEmpty": 2,
-    "alibiNearEmpty": 24,
-    "riskAccounts": 7,
-    "riskFindings": 8,
+    "alibiRoles": 43,
+    "alibiEmpty": 22,
+    "alibiNearEmpty": 21,
+    "alibiByRevocation": 24,
+    "riskAccounts": 1,
+    "riskFindings": 1,
+    "riskAccountsFound": 7,
+    "riskFindingsFound": 8,
     "revocations": 97,
     "campaignLines": 173,
     "decidedPercent": 24.9
@@ -34,6 +42,7 @@
     "approved": 37,
     "revoked": 6,
     "untreated": 130,
+    "closed": true,
     "byCriticality": [
       {
         "criticality": "Très élevé",
@@ -85,7 +94,9 @@
       "defaultRevocations": 91,
       "escalations": 39,
       "microCertPending": 2,
-      "microCertLines": 2
+      "microCertLines": 2,
+      "microCertRevoked": 2,
+      "microCertDue": "2026-12-03"
     }
   },
   "remediation": {
@@ -986,6 +997,12 @@
           "issues": "Préfixe : attendu « SecOps-… »",
           "suggestion": "SecOps-Admin"
         }
+      ],
+      "notAudited": [
+        {
+          "application": "HealthSide",
+          "roles": 3
+        }
       ]
     },
     "owners": {
@@ -1315,190 +1332,376 @@
   },
   "alibi": [
     {
+      "application": "Comptabilite",
+      "role": "Comptabilite-Approbateur",
+      "members": 0,
+      "originMembers": 2,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "CoreBanking",
+      "role": "CoreBanking-Admin",
+      "members": 0,
+      "originMembers": 5,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "CoreBanking",
+      "role": "CoreBanking-Operateur",
+      "members": 0,
+      "originMembers": 3,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "Credit",
+      "role": "Credit-Analyste",
+      "members": 0,
+      "originMembers": 7,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "Credit",
+      "role": "Credit-Decisionnaire",
+      "members": 0,
+      "originMembers": 2,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
       "application": "Credit",
       "role": "Credit-Legacy-Admin",
       "members": 0,
-      "signal": "Vide — aucun membre"
+      "originMembers": 0,
+      "signal": "Vide : aucun membre",
+      "byRevocation": false
+    },
+    {
+      "application": "ERP",
+      "role": "ERP-Admin",
+      "members": 0,
+      "originMembers": 1,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "ERP",
+      "role": "ERP-Approbateur",
+      "members": 0,
+      "originMembers": 1,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "ERP",
+      "role": "ERP-ModificationTiers",
+      "members": 0,
+      "originMembers": 1,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "ERP",
+      "role": "ERP-Support",
+      "members": 0,
+      "originMembers": 1,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "ERP",
+      "role": "ERP-Utilisateur",
+      "members": 0,
+      "originMembers": 5,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "IAM-Portail",
+      "role": "IAM-CreationComptes",
+      "members": 0,
+      "originMembers": 1,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
     },
     {
       "application": "Juridique",
       "role": "PAM-Privileged-Test",
       "members": 0,
-      "signal": "Vide — aucun membre"
+      "originMembers": 0,
+      "signal": "Vide : aucun membre",
+      "byRevocation": false
+    },
+    {
+      "application": "KYC-LCBFT",
+      "role": "KYC-Analyste",
+      "members": 0,
+      "originMembers": 5,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "KYC-LCBFT",
+      "role": "KYC-Consultation",
+      "members": 0,
+      "originMembers": 3,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "KYC-LCBFT",
+      "role": "KYC-Validateur",
+      "members": 0,
+      "originMembers": 2,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "Monetique",
+      "role": "Monetique-Consultation",
+      "members": 0,
+      "originMembers": 2,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "Monetique",
+      "role": "Monetique-Legacy-Operateur",
+      "members": 0,
+      "originMembers": 1,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "Monetique",
+      "role": "Monetique-Operateur",
+      "members": 0,
+      "originMembers": 3,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "Paiements-SEPA",
+      "role": "Paiements-Consultation",
+      "members": 0,
+      "originMembers": 3,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "SIRH",
+      "role": "SIRH-Admin",
+      "members": 0,
+      "originMembers": 1,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
+    },
+    {
+      "application": "Tresorerie-Marches",
+      "role": "Tresorerie-BackOffice",
+      "members": 0,
+      "originMembers": 3,
+      "signal": "Vide : aucun membre",
+      "byRevocation": true
     },
     {
       "application": "Achats",
       "role": "Achats-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Comptabilite",
       "role": "Comptabilite-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Comptabilite",
       "role": "Comptabilite-Consultant",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Credit",
       "role": "Credit-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
+    },
+    {
+      "application": "Credit",
+      "role": "Credit-Consultation",
+      "members": 1,
+      "originMembers": 7,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": true
     },
     {
       "application": "CRM",
       "role": "CRM-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "CRM",
       "role": "CRM-Manager",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
-    },
-    {
-      "application": "ERP",
-      "role": "ERP-Admin",
-      "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
-    },
-    {
-      "application": "ERP",
-      "role": "ERP-Approbateur",
-      "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
-    },
-    {
-      "application": "ERP",
-      "role": "ERP-ModificationTiers",
-      "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
-    },
-    {
-      "application": "ERP",
-      "role": "ERP-Support",
-      "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Helpdesk",
       "role": "Helpdesk-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
-    },
-    {
-      "application": "IAM-Portail",
-      "role": "IAM-CreationComptes",
-      "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Juridique",
       "role": "Juridique-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Juridique",
       "role": "Juridique-Standard",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "KYC-LCBFT",
       "role": "KYC-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Marketing",
       "role": "Marketing-Consultant",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Marketing",
       "role": "Marketing-Owner",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
-    },
-    {
-      "application": "Monetique",
-      "role": "Monetique-Legacy-Operateur",
-      "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Paiements-SEPA",
       "role": "Paiements-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
+    },
+    {
+      "application": "Paiements-SEPA",
+      "role": "Paiements-Validateur",
+      "members": 1,
+      "originMembers": 4,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": true
     },
     {
       "application": "RH",
       "role": "RH-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Risques",
       "role": "Risques-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
-      "application": "SIRH",
-      "role": "SIRH-Admin",
+      "application": "SecOps",
+      "role": "Security-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 2,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": true
     },
     {
       "application": "Support-N3",
       "role": "Support-N3-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
     },
     {
       "application": "Tresorerie-Marches",
       "role": "Tresorerie-Admin",
       "members": 1,
-      "signal": "Quasi-vide — 1 membre(s), à vérifier"
+      "originMembers": 1,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": false
+    },
+    {
+      "application": "Tresorerie-Marches",
+      "role": "Tresorerie-FrontOffice",
+      "members": 1,
+      "originMembers": 3,
+      "signal": "Quasi-vide : 1 membre, à vérifier",
+      "byRevocation": true
     }
   ],
+  "alibiAsOf": "2026-12-19",
   "accounts": {
+    "asOf": "2026-12-19",
     "bySignal": [
       {
         "signal": "Orphelin",
-        "count": 4
+        "count": 0,
+        "treated": 4
       },
       {
         "signal": "Leaver encore actif",
-        "count": 2
+        "count": 0,
+        "treated": 2
       },
       {
         "signal": "Désactivé avec accès",
-        "count": 1
+        "count": 0,
+        "treated": 1
       },
       {
         "signal": "Dormant",
-        "count": 1
+        "count": 1,
+        "treated": 0
       }
     ],
     "bySeverity": [
-      {
-        "severity": "Élevée",
-        "count": 1
-      },
-      {
-        "severity": "Moyenne",
-        "count": 6
-      },
       {
         "severity": "Faible",
         "count": 1
@@ -1511,6 +1714,7 @@
         "signal": "Orphelin",
         "severity": "Élevée",
         "roles": "CoreBanking:CoreBanking-Admin",
+        "treated": true,
         "detail": "Absent du référentiel RH - compte activé - 1 accès"
       },
       {
@@ -1519,7 +1723,8 @@
         "signal": "Désactivé avec accès",
         "severity": "Moyenne",
         "roles": "Credit:Credit-Consultation",
-        "detail": "Compte désactivé - 1 accès conservé(s)"
+        "treated": true,
+        "detail": "Compte désactivé - 1 accès conservé"
       },
       {
         "account": "former-employee",
@@ -1527,7 +1732,8 @@
         "signal": "Leaver encore actif",
         "severity": "Moyenne",
         "roles": "Monetique:Monetique-Legacy-Operateur | Paiements-SEPA:Paiements-Validateur",
-        "detail": "Parti le 2024-01-31 - compte activé - 2 accès conservé(s)"
+        "treated": true,
+        "detail": "Parti le 2024-01-31 - compte activé - 2 accès conservés"
       },
       {
         "account": "stagiaire-2023",
@@ -1535,7 +1741,8 @@
         "signal": "Leaver encore actif",
         "severity": "Moyenne",
         "roles": "KYC-LCBFT:KYC-Consultation",
-        "detail": "Parti le 2023-09-30 - compte activé - 1 accès conservé(s)"
+        "treated": true,
+        "detail": "Parti le 2023-09-30 - compte activé - 1 accès conservé"
       },
       {
         "account": "old-user01",
@@ -1543,6 +1750,7 @@
         "signal": "Orphelin",
         "severity": "Moyenne",
         "roles": "Credit:Credit-Consultation",
+        "treated": true,
         "detail": "Absent du référentiel RH - compte désactivé - 1 accès"
       },
       {
@@ -1551,6 +1759,7 @@
         "signal": "Orphelin",
         "severity": "Moyenne",
         "roles": "Paiements-SEPA:Paiements-Consultation",
+        "treated": true,
         "detail": "Absent du référentiel RH - compte activé - 1 accès"
       },
       {
@@ -1559,6 +1768,7 @@
         "signal": "Orphelin",
         "severity": "Moyenne",
         "roles": "CoreBanking:CoreBanking-Consultation",
+        "treated": true,
         "detail": "Absent du référentiel RH - compte activé - 1 accès"
       },
       {
@@ -1567,6 +1777,7 @@
         "signal": "Dormant",
         "severity": "Faible",
         "roles": "",
+        "treated": false,
         "detail": "Dernière connexion le 2026-04-29 (148 jours)"
       }
     ]
@@ -1671,10 +1882,10 @@
       "privilegedNominative": 12,
       "leaversSlaRate": 50.0,
       "mfaRate": 80.0,
-      "alibiRoles": 26,
+      "alibiRoles": 43,
       "campaignLines": 173,
       "revocations": 97,
-      "riskAccounts": 7
+      "riskAccounts": 1
     }
   ],
   "campaignSeries": [

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KPI du programme IAM</title>
 <meta name="description" content="Tableau de bord du risque d'accès IAM : violations SoD, rôles alibi, comptes dormants et orphelins, campagne de recertification.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("accessrisk-theme-v2")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
 
   <section class="card" aria-labelledby="h-compare">
     <h2 id="h-compare">Instantanés successifs</h2>
-    <p class="hint">Le lab initial a servi à valider chaque outil séparément ; le lab enrichi les éprouve ensemble sur des cas réalistes ; l'instantané « SoD qualifiée » porte sur le même annuaire que le lab enrichi, avec 3 règles SoD de plus (au statut « À valider ») et des violations qualifiées par niveau, criticité et échéance ; « Archétypes complets » ajoute une application et 6 rôles pour que chaque archétype SoD ait un exemple réel et 4 règles « À valider » ; « Campagne 2 » est la campagne close et scellée le 19/12/2026. Jusqu'aux « Archétypes complets », chaque écart s'explique par un changement de périmètre ou de règles ; à partir de la campagne 2, un instantané par campagne mesure l'évolution dans le temps.</p>
+    <p class="hint">Le lab initial a servi à valider chaque outil séparément ; le lab enrichi les éprouve ensemble sur des cas réalistes ; l'instantané « SoD qualifiée » porte sur le même annuaire que le lab enrichi, avec 3 règles SoD de plus (au statut « À valider ») et des violations qualifiées par niveau, criticité et échéance ; « Archétypes complets » ajoute une application et 6 rôles pour que chaque archétype SoD ait un exemple réel et 4 règles « À valider » ; « Campagne 2 » est la campagne close et scellée le 19/12/2026. Jusqu'aux « Archétypes complets », chaque écart s'explique par un changement de périmètre ou de règles ; à partir de la campagne 2, un instantané par campagne mesure l'évolution dans le temps. Depuis la campagne 2, les rôles alibi sont recherchés dans le dernier relevé de l'annuaire et un compte à risque n'est plus compté une fois désactivé et sans accès.</p>
     <div class="table-wrap" id="compare"></div>
     <p class="hint">* Recalculé a posteriori : les outils actuels rejoués sur les données de l'époque, extraites de l'historique git (<code>scripts/Get-HistoricalReplay.ps1</code>, qui vérifie d'abord que le périmètre reconstitué redonne celui publié) ; source en infobulle. Indicateur non mesurable à cette date : <em>règles sans niveau</em>, les règles SoD n'avaient pas encore de niveau (le leur attribuer aujourd'hui serait une reconstruction) ; <em>pas d'inventaire</em>, ni inventaire des comptes ni registre des comptes techniques ; <em>aucun départ horodaté</em> ; <em>contrôle ultérieur</em>, contrôle du MFA introduit après cet instantané (les politiques Okta de l'époque n'ont pas été relevées).</p>
   </section>
@@ -64,13 +64,17 @@
         <div id="verif-block" hidden>
           <h3 class="subhead">Révocations vérifiées dans l'annuaire</h3>
           <p class="hint" id="verif-hint"></p>
-          <div class="table-wrap" id="verif-table"></div>
+          <details>
+            <summary>Voir les <span id="verif-count"></span> révocations contrôlées</summary>
+            <div class="table-wrap" id="verif-table"></div>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="card" aria-labelledby="h-accounts">
       <h2 id="h-accounts">Comptes à risque par signal</h2>
+      <p class="hint" id="account-hint"></p>
       <div id="account-bars" class="bars"></div>
       <div class="chips" id="severity-chips" aria-label="Répartition par gravité"></div>
       <div id="leaver-block" hidden>
@@ -163,7 +167,7 @@
 
   <section class="card" aria-labelledby="h-alibi">
     <h2 id="h-alibi">Rôles alibi (vides ou quasi-vides)</h2>
-    <p class="hint">Candidats à arbitrer en revue : un rôle Admin tenu par un seul administrateur est signalé par l'outil, ce n'est pas forcément une anomalie.</p>
+    <p class="hint" id="alibi-hint"></p>
     <details>
       <summary>Voir les <span id="alibi-count"></span> rôles</summary>
       <div class="table-wrap" id="alibi-table"></div>
@@ -179,7 +183,7 @@
 
 <noscript><p class="wrap">Ce tableau de bord nécessite JavaScript pour afficher les indicateurs.</p></noscript>
 <script src="data/risk-metrics.js"></script>
-<script src="dashboard.js?v=5"></script>
+<script src="dashboard.js?v=6"></script>
 <script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("accessrisk-theme-v2",n)}catch(e){}});</script>
 </body>
 </html>

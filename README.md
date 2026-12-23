@@ -332,7 +332,7 @@ ou de règles ; à partir de la campagne 2, un instantané par campagne mesure l
 
 ![SoD Violations](https://img.shields.io/badge/Violations%20SoD-3-orange?style=for-the-badge)
 ![SoD Critique](https://img.shields.io/badge/dont%20Critique-0-b4302a?style=for-the-badge)
-![Rôles alibi](https://img.shields.io/badge/R%C3%B4les%20alibi-26-0d1117?style=for-the-badge)
+![Rôles alibi](https://img.shields.io/badge/R%C3%B4les%20alibi-43-0d1117?style=for-the-badge)
 ![Accès révoqués](https://img.shields.io/badge/Acc%C3%A8s%20r%C3%A9voqu%C3%A9s-97-0d1117?style=for-the-badge)
 ![JML succès](https://img.shields.io/badge/JML%20lab%20initial-100%25-2ea44f?style=for-the-badge)
 ![MFA](https://img.shields.io/badge/MFA%20par%20criticit%C3%A9-4%2F5%20conformes-007DC1?style=for-the-badge&logo=okta&logoColor=white)
@@ -353,14 +353,19 @@ l'échantillon du lab initial (6 lignes traitées, 6 succès).
 | Rôle Admin sur un compte nominatif | - ² | 15 * | 15 (sur 23) | 15 (sur 23) | 12 (sur 18) |
 | Départs désactivés sous 24 h | - ³ | - ³ | 1 sur 2 | 1 sur 2 (délai moyen 31,3 h, maximum 59,8 h) | 1 sur 2 |
 | Applications Okta avec le MFA exigé par leur criticité | - ⁴ | - ⁴ | - ⁴ | 4 sur 5 (80 %) | 4 sur 5 (80 %) |
-| Candidats rôles alibi | 12 | 24 | 24 | 26 | 26 |
+| Candidats rôles alibi | 12 | 24 | 24 | 26 | 43 ⁵ |
 | Lignes de la campagne | 32 | 166 | 166 | 177 | 173 |
 | Révocations produites | 3 | 15 | 15 | 15 | 97 (6 décidées, 91 par défaut) |
-| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | - ² | 7 | 7 | 7 | 7 |
+| Comptes à risque (dormants, orphelins, leavers actifs, désactivés avec accès) | - ² | 7 | 7 | 7 | 1 ⁵ |
 
 \* Recalculé a posteriori : les outils actuels rejoués sur les données de l'époque, extraites de l'historique git ([`scripts/Get-HistoricalReplay.ps1`](scripts/Get-HistoricalReplay.ps1), qui vérifie d'abord que le périmètre reconstitué redonne celui publié).
 
 Non mesurable à cette date : ¹ les règles SoD n'avaient pas encore de niveau (le leur attribuer aujourd'hui serait une reconstruction) ; ² pas encore d'inventaire des comptes ni de registre des comptes techniques ; ³ aucun départ horodaté ; ⁴ contrôle du MFA introduit après cet instantané (les politiques Okta de l'époque n'ont pas été relevées).
+
+⁵ Lu dans le relevé de l'annuaire du 19/12/2026, comme les cumuls SoD et les révocations. Rôles alibi : recherchés dans
+l'audit de ce relevé, dont 24 vidés ou réduits par les révocations de la campagne (à redemander si le besoin existe,
+sinon à supprimer). Comptes à risque : les 7 comptes signalés au départ sont suivis ; 6 sont désactivés et sans accès,
+reste `compte-perso` (dormant). Les instantanés précédents gardent les constats de l'audit d'origine.
 
 Les 3 violations de plus de l'instantané « SoD qualifiée » viennent de 3 règles ajoutées au statut
 « À valider » (KYC, Risques, SecOps). Les 4 de plus d'« Archétypes complets » viennent des 4 archétypes

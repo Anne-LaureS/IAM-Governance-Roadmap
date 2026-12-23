@@ -98,9 +98,9 @@
     "privilegedNominative": 12,
     "leaversSlaRate": 50.0,
     "mfaRate": 80.0,
-    "alibiRoles": 26,
+    "alibiRoles": 43,
     "campaignLines": 173,
     "revocations": 97,
-    "riskAccounts": 7
+    "riskAccounts": 1
   }
 ]

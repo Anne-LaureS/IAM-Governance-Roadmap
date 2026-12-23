@@ -12,6 +12,12 @@
   function pct(v) { return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v) + " %"; }
   // Date ISO (2026-12-19) affichée au format français (19/12/2026).
   function dmy(iso) { return iso.split("-").reverse().join("/"); }
+  // Nombre suivi du nom accordé : 0 et 1 au singulier, comme en français.
+  function plural(v, one, many) { return n(v) + " " + (Math.abs(v) <= 1 ? one : many); }
+  // Dates ISO dans un texte (2027-03-31, 2026-11-28 18:00) écrites au format français.
+  function frDates(t) { return String(t == null ? "" : t).replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1"); }
+  // Pas de tiret long à l'affichage : « ITSM — Déploiement » devient « ITSM : Déploiement ».
+  function noDash(t) { return String(t == null ? "" : t).split(" — ").join(" : "); }
   function byId(id) { return document.getElementById(id); }
   function show(id) { byId(id).hidden = false; }
 
@@ -86,37 +92,68 @@
 
   /* ---------- en-tête ---------- */
   function renderHeader() {
-    byId("scope-line").textContent =
-      "Périmètre : " + n(s.applications) + " applications, " + n(s.roles) + " rôles, " + n(s.people) +
-      " personnes (dont " + n(s.privilegedPeople) + " avec un rôle Admin). Campagne au " + asOf +
-      (verification ? ", révocations vérifiées dans l'annuaire au " + dmy(verification.verifiedOn) : "") + ".";
+    var at = s.atReleve;
+    var txt = "Périmètre : " + n(s.applications) + " applications, " + n(s.roles) + " rôles. Personnes : " + n(s.people) +
+      " au départ (dont " + n(s.privilegedPeople) + " avec un rôle Admin)";
+    if (at) txt += " ; au relevé du " + dmy(at.date) + ", " + n(at.people) + " ont encore au moins un accès, dont " + n(at.privilegedPeople) + " avec un rôle Admin";
+    txt += ". " + (M.campaign.closed ? "Campagne close" : "Campagne") + " au " + asOf +
+      (verification ? ", révocations contrôlées dans l'annuaire le " + dmy(verification.verifiedOn) : "") + ".";
+    byId("scope-line").textContent = txt;
+  }
+
+  function statusCount(vf, status) {
+    var st = vf ? vf.byStatus.find(function (x) { return x.status === status; }) : null;
+    return st ? st.count : 0;
   }
 
   /* ---------- KPI ---------- */
   function kpiSod() {
-    var sub = n(k.sodPeople) + " personnes concernées";
-    if (qualified) sub += ", dont " + n(k.sodCritical) + " Critique";
-    if (k.sodTracked > k.sodViolations) sub += " · " + n(k.sodTracked - k.sodViolations) + " levées sur " + n(k.sodTracked) + " relevées";
+    var sub = plural(k.sodPeople, "personne concernée", "personnes concernées");
+    if (qualified) sub += k.sodCritical ? ", dont " + n(k.sodCritical) + " en Critique" : ", aucune violation Critique";
+    if (k.sodTracked > k.sodViolations) sub += " ; " + n(k.sodTracked - k.sodViolations) + " levées sur " + n(k.sodTracked) + " relevées";
     return { tone: "amber", label: "Violations SoD en cours", value: n(k.sodViolations), sub: sub };
   }
 
   function kpiSodOverdue() {
     if (!qualified) return null;
     return { tone: "amber", label: "SoD hors délai", value: n(k.sodOverdue),
-      sub: "au " + asOf + " ; " + n(k.sodPending) + " à valider, " + n(k.exceptionsActive) + " dérogation active, " + n(k.exceptionsExpired) + " expirée" };
+      sub: "au " + asOf + ". Sans échéance : " + plural(k.sodPending, "cumul sur une règle à valider", "cumuls sur des règles à valider") +
+        ", " + plural(k.exceptionsActive, "dérogation active", "dérogations actives") + " ; " +
+        (k.exceptionsExpired ? plural(k.exceptionsExpired, "dérogation expirée", "dérogations expirées") : "aucune dérogation expirée") };
+  }
+
+  function kpiAccounts() {
+    var sub = plural(k.riskFindings, "constat", "constats") + " (dormants, orphelins, leavers actifs)";
+    if (M.accounts.asOf) {
+      var treated = k.riskAccountsFound - k.riskAccounts;
+      var open = k.riskAccounts > 1 ? "encore ouverts" : "encore ouvert";
+      var done = treated > 1 ? " traités (désactivés et sans accès)" : " traité (désactivé et sans accès)";
+      sub = open + " au relevé du " + dmy(M.accounts.asOf) + " ; " + plural(k.riskAccountsFound, "compte signalé", "comptes signalés") +
+        " au départ, " + n(treated) + done;
+    }
+    return { tone: "red", label: "Comptes à risque", value: n(k.riskAccounts), sub: sub };
+  }
+
+  function kpiAlibi() {
+    var sub = n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides" + (M.alibiAsOf ? " au relevé du " + dmy(M.alibiAsOf) : "");
+    if (k.alibiByRevocation) sub += " ; dont " + n(k.alibiByRevocation) + " vidés ou réduits par les révocations";
+    return { tone: "blue", label: "Rôles alibi", value: n(k.alibiRoles), sub: sub };
   }
 
   function kpiRevocations() {
-    var sub = "issus de la campagne de recertification";
-    if (verification) sub += " ; vérifiés dans l'annuaire : " + n(verification.verified) + ", échec : " + n(verification.failed);
-    return { tone: "teal", label: "Accès à révoquer", value: n(k.revocations), sub: sub };
+    var sub = "issues de la campagne de recertification";
+    if (verification) {
+      sub = n(verification.verified) + " constatées dans l'annuaire le " + dmy(verification.verifiedOn) + ", " +
+        n(statusCount(verification, "En attente")) + " en attente, " + (verification.failed ? plural(verification.failed, "échec", "échecs") : "aucun échec");
+    }
+    return { tone: "teal", label: "Révocations de la campagne", value: n(k.revocations), sub: sub };
   }
 
   function kpiNaming() {
     var nm = M.roleModel?.naming;
     if (!nm) return null;
     return { tone: "blue", label: "Rôles bien nommés", value: pct(k.namingRate),
-      sub: n(nm.compliant) + " sur " + n(nm.total) + " ; " + n(nm.issues.length) + " écarts" };
+      sub: n(nm.compliant) + " sur " + n(nm.total) + " rôles du modèle ; " + plural(nm.issues.length, "écart", "écarts") };
   }
 
   function kpiLeavers() {
@@ -157,8 +194,8 @@
     var defs = [
       kpiSod(),
       kpiSodOverdue(),
-      { tone: "red", label: "Comptes à risque", value: n(k.riskAccounts), sub: n(k.riskFindings) + " constats (dormants, orphelins, leavers actifs)" },
-      { tone: "blue", label: "Rôles alibi", value: n(k.alibiRoles), sub: n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides" },
+      kpiAccounts(),
+      kpiAlibi(),
       kpiRevocations(),
       kpiNaming(),
       kpiLeavers(),
@@ -210,7 +247,7 @@
     ];
     var thead = el("tr", null, [el("th", { text: "Indicateur" })]);
     hist.forEach(function (h) {
-      thead.appendChild(el("th", { class: "num", text: h.label + " (" + h.date + ")" }));
+      thead.appendChild(el("th", { class: "num", text: h.label + " (" + dmy(h.date) + ")" }));
     });
     cmp.appendChild(el("thead", null, [thead]));
     var tbody = el("tbody");
@@ -229,7 +266,7 @@
     show("series-block");
     var st = newTable("series-table");
     var sh = el("tr", null, [el("th", { text: "Campagne" })]);
-    series.forEach(function (p) { sh.appendChild(el("th", { class: "num", text: p.campaign.replace("campagne-", "Campagne ") + " (" + p.asOf + ")" })); });
+    series.forEach(function (p) { sh.appendChild(el("th", { class: "num", text: p.campaign.replace("campagne-", "Campagne ") + " (" + dmy(p.asOf) + ")" })); });
     st.appendChild(el("thead", null, [sh]));
     var sb = el("tbody");
     [["Lignes à revoir", function (p) { return n(p.lines); }],
@@ -286,8 +323,15 @@
         el("span", { class: "n", text: n(sg.n) + " (" + pct(100 * sg.n / total) + ")" })
       ]));
     });
-    byId("campaign-hint").textContent =
-      "Seules les lignes liées aux violations SoD et à un mover mal traité ont été décidées, à titre d'exemple : le reste attend la revue des propriétaires d'accès.";
+    var rv = c.review || {};
+    var rule = rv.defaultRevocations != null
+      ? " : " + plural(rv.defaultRevocations, "révocation par défaut", "révocations par défaut") + " (Très élevé, rôle Admin ou priorité Haute) et " + plural(rv.escalations, "escalade", "escalades")
+      : "";
+    byId("campaign-hint").textContent = c.closed
+      ? "Campagne close : " + plural(c.approved + c.revoked, "ligne décidée", "lignes décidées") + " par les responsables (" +
+        plural(c.approved, "approuvée", "approuvées") + ", " + plural(c.revoked, "révoquée", "révoquées") + "). " +
+        "Les " + n(c.untreated) + " lignes non traitées ont suivi la règle de clôture" + rule + "."
+      : "Campagne en cours : les lignes non traitées attendent la décision des propriétaires d'accès. À la clôture, elles suivront la règle de clôture" + rule + ".";
   }
 
   /* ---------- campagne par criticité ---------- */
@@ -301,20 +345,29 @@
   }
 
   /* ---------- campagne par priorité de risque ---------- */
+  function microHint(rv) {
+    var txt = "Revue au fil de l'eau : " + plural(rv.microCertLines, "accès de mover", "accès de movers") + " en micro-certification" +
+      (rv.microCertDue ? " (échéance " + dmy(rv.microCertDue) + ")" : "");
+    var left = Math.max(0, rv.microCertPending - (rv.microCertRevoked || 0));
+    if (rv.microCertRevoked) {
+      var gone = n(rv.microCertRevoked) + " retirés";
+      if (rv.microCertRevoked === rv.microCertLines) gone = rv.microCertLines > 1 ? "tous retirés" : "retiré";
+      txt += " : " + gone + " depuis par une révocation constatée dans l'annuaire";
+      txt += left ? ", " + n(left) + " encore à décider." : ", plus rien à décider.";
+    } else {
+      txt += ", " + n(rv.microCertPending) + " à décider (5 jours après le mouvement).";
+    }
+    return txt;
+  }
+
   function reviewHint(rv) {
-    var txt = n(rv.reviewers) + " reviewers ; " + n(rv.selfReviewAvoided) + " lignes confiées au suppléant pour éviter une auto-revue. ";
+    var txt = plural(rv.reviewers, "reviewer", "reviewers") + " ; " + plural(rv.selfReviewAvoided, "ligne confiée", "lignes confiées") +
+      " au suppléant pour éviter une auto-revue. ";
     if (rv.qualityFindings != null) {
-      var findings = rv.qualityByType.map(function (q) { return q.finding.toLowerCase() + " " + n(q.count); }).join(", ");
-      txt += "Qualité de la revue : " + (rv.qualityFindings ? n(rv.qualityFindings) + " constat(s) (" + findings + "). " : "aucun constat. ");
+      var findings = rv.qualityByType.map(function (q) { return q.finding + " : " + n(q.count); }).join(", ");
+      txt += "Qualité de la revue : " + (rv.qualityFindings ? plural(rv.qualityFindings, "constat", "constats") + " (" + findings + "). " : "aucun constat. ");
     }
-    if (rv.defaultRevocations != null) {
-      txt += "À la clôture, les lignes non traitées donneraient " + n(rv.defaultRevocations) + " révocations par défaut (Très élevé, rôle Admin ou priorité Haute) et " +
-        n(rv.escalations) + " escalades.";
-    }
-    if (rv.microCertLines != null) {
-      txt += " Revue au fil de l'eau : " + n(rv.microCertLines) + " accès de movers en micro-certification, dont " +
-        n(rv.microCertPending) + " à décider (échéance à 5 jours après le mouvement).";
-    }
+    if (rv.microCertLines != null) txt += microHint(rv);
     return txt;
   }
 
@@ -323,7 +376,7 @@
     if (!rv?.byPriority?.length) return;
     var prioCls = { "Haute": "lvl-high", "Moyenne": "lvl-mid", "Basse": "lvl-low" };
     bars(byId("review-bars"), rv.byPriority.map(function (p) {
-      return { label: p.priority + " : " + n(p.decided) + " décidée(s)", count: p.count, cls: prioCls[p.priority] };
+      return { label: p.priority + " : " + plural(p.decided, "décidée", "décidées"), count: p.count, cls: prioCls[p.priority] };
     }), "label");
     byId("review-hint").textContent = reviewHint(rv);
     show("review-block");
@@ -335,11 +388,23 @@
     return { text: i.status.toLowerCase(), cls: failed ? "overdue" : "" };
   }
 
+  var verifLabels = {
+    "Vérifiée": ["retirée avec son ticket", "retirées avec leur ticket"],
+    "Vérifiée, non tracée": ["retirée sans exécution déclarée (à rattacher à un ticket)", "retirées sans exécution déclarée (à rattacher à un ticket)"],
+    "En attente": ["en attente", "en attente"],
+    "Hors délai": ["hors délai", "hors délai"],
+    "Échec": ["échec : accès toujours présent", "échecs : accès toujours présent"]
+  };
+
   function renderVerification(vf) {
     if (!vf) return;
     byId("verif-hint").textContent =
       "Contrôlé dans un nouvel audit de l'annuaire le " + dmy(vf.verifiedOn) + " : " +
-      vf.byStatus.map(function (st) { return st.status.toLowerCase() + " : " + n(st.count); }).join(", ") + ".";
+      vf.byStatus.map(function (st) {
+        var lb = verifLabels[st.status] || [st.status.toLowerCase(), st.status.toLowerCase()];
+        return plural(st.count, lb[0], lb[1]);
+      }).join(", ") + ".";
+    byId("verif-count").textContent = n(vf.items.length);
     table("verif-table", ["Personne", "Rôle", "Ticket", "Statut", "Constat"], vf.items,
       function (i) {
         return [i.person, i.role, i.ticket || "-", verificationStatus(i), i.detail || "accès disparu de l'annuaire"];
@@ -354,7 +419,8 @@
       return { label: "échéance " + dmy(d.dueDate), count: d.count };
     }), "label");
     byId("remediation-hint").textContent =
-      "15 jours pour une application Très élevé ou un rôle Admin, 30 jours sinon. Hors délai au " + asOf + " : " + n(rem.overdue) + ".";
+      "Toutes les révocations de la campagne, par date limite : 15 jours pour une application Très élevé ou un rôle Admin, 30 jours sinon. Au " +
+      asOf + " : " + (rem.overdue ? n(rem.overdue) + " hors délai." : "aucune hors délai.");
     renderVerification(rem.verification);
     show("remediation-block");
   }
@@ -370,11 +436,11 @@
     if (!lv?.items?.length) return;
     byId("leaver-hint").textContent =
       "Cible : compte désactivé dans les " + n(lv.slaHours) + " h suivant l'évènement RH. " +
-      n(lv.withinSla) + " départ(s) dans la cible sur " + n(lv.measured) + " mesuré(s).";
+      plural(lv.withinSla, "départ", "départs") + " dans la cible sur " + plural(lv.measured, "mesuré", "mesurés") + " (registre de preuve des départs).";
     table("leaver-table", ["Compte", "Motif", "Évènement RH", "Désactivé le", "Délai", "Cible"], lv.items,
       function (d) {
         var delay = d.delayHours == null ? "-" : n(d.delayHours) + " h";
-        return [d.account, d.reason, d.eventDate || "-", d.disabledAt, delay, slaCell(d)];
+        return [d.account, d.reason, d.eventDate ? frDates(d.eventDate) : "-", frDates(d.disabledAt), delay, slaCell(d)];
       });
     show("leaver-block");
   }
@@ -416,7 +482,7 @@
     var mf = M.mfa;
     if (!mf?.items?.length) return;
     byId("mfa-hint").textContent =
-      "Politique d'authentification Okta lue par l'API : " + n(mf.compliant) + " application(s) conforme(s) sur " + n(mf.checked) + ".";
+      "Politique d'authentification Okta lue par l'API : " + plural(mf.compliant, "application conforme", "applications conformes") + " sur " + n(mf.checked) + ".";
     table("mfa-table", ["Application", "Criticité", "Exigé", "Obtenu", "Statut"], mf.items,
       function (i) {
         var status = i.status === "Non conforme" ? { text: "non conforme", cls: "overdue" } : i.status.toLowerCase();
@@ -441,9 +507,11 @@
   /* ---------- catalogue : nommage, comptes à privilèges, bastion, identités non humaines ---------- */
   function renderNaming(nm) {
     if (!nm) return;
+    var waiting = (nm.notAudited || []).map(function (a) { return a.application + " : " + plural(a.roles, "rôle", "rôles"); });
     byId("naming-hint").textContent =
-      "Format attendu : <préfixe application>-<fonction>. " + n(nm.compliant) + " rôles conformes sur " + n(nm.total) +
-      " (" + pct(nm.rate) + "). Écarts et noms suggérés :";
+      "Format attendu : <préfixe application>-<fonction>. " + n(nm.compliant) + " rôles conformes sur les " + n(nm.total) + " du modèle" +
+      " (" + pct(nm.rate) + ")" + (waiting.length ? ", dont des rôles préparés pas encore dans l'audit de l'annuaire (" + waiting.join(", ") + ")" : "") +
+      ". Écarts et noms suggérés :";
     table("naming-table", ["Rôle", "Écart", "Suggestion"], nm.issues,
       function (i) { return [i.role, i.issues, i.suggestion || "à supprimer ou à qualifier"]; });
   }
@@ -457,10 +525,11 @@
       { label: "Accès de secours (compte local du bastion)", count: bs.breakGlass, cls: "lvl-mid" },
       { label: "RDP sur le DC hors bastion", count: bs.directRdp, cls: "lvl-high" }
     ], "label");
+    var viaBastion = bs.dcLogons > 1 ? "toutes par le compte du bastion." : "par le compte du bastion.";
     byId("bastion-hint").textContent =
-      n(bs.compliant) + " session(s) conforme(s) sur " + n(bs.sessions) + " : connexion par Okta avec deux facteurs, accès juste-à-temps, " +
-      "mot de passe injecté depuis le coffre puis changé, session enregistrée. Sur le DC, " + n(bs.dcLogons) +
-      " ouverture(s) de session RDP, " + (bs.directRdp ? n(bs.directRdp) + " hors bastion." : "toutes par le compte du bastion.");
+      plural(bs.compliant, "session conforme", "sessions conformes") + " sur " + n(bs.sessions) + " : connexion par Okta avec deux facteurs, accès juste-à-temps, " +
+      "mot de passe injecté depuis le coffre puis changé, session enregistrée. Sur le DC, " + plural(bs.dcLogons, "ouverture", "ouvertures") +
+      " de session RDP, " + (bs.directRdp ? n(bs.directRdp) + " hors bastion." : viaBastion);
     show("bastion-block");
   }
 
@@ -474,7 +543,7 @@
       { label: "Désactivées (à supprimer après la quarantaine)", count: nh.disabled || 0, cls: "lvl-mid" }
     ], "label");
     byId("nhi-hint").textContent =
-      n(nh.compliant) + " identité(s) conforme(s) sur " + n(nh.total) + " (" +
+      plural(nh.compliant, "identité conforme", "identités conformes") + " sur " + n(nh.total) + " (" +
       nh.byKind.map(function (b) { return b.kind + " : " + n(b.count); }).join(" ; ") +
       ") : propriétaire nominatif et présent, secret récent et sous coffre, usage, déclaration au registre ; jeton au rôle minimal, application authentifiée par clé.";
     byId("nhi-count").textContent = n(nh.items.length);
@@ -529,6 +598,17 @@
   var sevClass = { "Élevée": "sev-high", "Moyenne": "sev-mid", "Faible": "sev-low" };
   var sevIcon = { "Élevée": "▲", "Moyenne": "◆", "Faible": "●" };
 
+  function renderAccounts() {
+    var ac = M.accounts;
+    bars(byId("account-bars"), ac.bySignal.map(function (b) {
+      return { label: b.signal + (b.treated ? " (" + plural(b.treated, "traité", "traités") + ")" : ""), count: b.count };
+    }), "label");
+    byId("account-hint").textContent = ac.asOf
+      ? "Comptes signalés au départ, suivis au relevé du " + dmy(ac.asOf) + " : un compte est traité quand le relevé le trouve désactivé et sans plus aucun accès. " +
+        "Les barres comptent ce qui reste ouvert ; le détail d'un constat (jours d'inactivité) est celui du départ."
+      : "Constats de la détection des comptes dormants, orphelins, leavers actifs et désactivés avec accès.";
+  }
+
   function renderSeverityChips() {
     var chips = byId("severity-chips");
     ["Élevée", "Moyenne", "Faible"].forEach(function (sv) {
@@ -548,18 +628,36 @@
     table("sod-table", ["Personne", "Règle", "Niveau", "Criticité app.", "Statut", "Dérogation", "Échéance"], M.sod.violations,
       function (v) {
         var due = v.dueDate ? dmy(v.dueDate) : "-";
-        return [v.person, v.rule, v.level || "-", v.criticality || "-", v.status || "-", v.exception || "-",
+        return [v.person, noDash(v.rule), v.level || "-", v.criticality || "-", v.status || "-", v.exception ? frDates(v.exception) : "-",
           v.overdue ? { text: due + " (dépassée)", cls: "overdue" } : due];
       }, "sod-filter");
   }
 
+  function alibiHint() {
+    var txt = M.alibiAsOf ? "Recherchés dans l'audit du relevé du " + dmy(M.alibiAsOf) + " : " : "";
+    txt += n(k.alibiEmpty) + " vides, " + n(k.alibiNearEmpty) + " quasi-vides. ";
+    if (k.alibiByRevocation) {
+      txt += plural(k.alibiByRevocation, "rôle a été vidé ou réduit", "rôles ont été vidés ou réduits") +
+        " par les révocations de la campagne : à redemander si le besoin existe, sinon à supprimer. ";
+    }
+    return txt + "Un rôle Admin tenu par un seul administrateur est signalé par l'outil, ce n'est pas forcément une anomalie.";
+  }
+
   function renderDetailTables() {
     renderSodTable();
-    table("risk-table", ["Compte", "Signal", "Gravité", "Accès détenus", "Détail"], M.accounts.items,
-      function (a) { return [a.account, a.signal, (sevIcon[a.severity] || "") + " " + a.severity, a.roles || "-", a.detail]; }, "risk-filter");
+    var asOfAcc = M.accounts.asOf ? dmy(M.accounts.asOf) : "";
+    table("risk-table", ["Compte", "Signal", "Gravité", "Accès détenus au départ", "Détail", "Statut"], M.accounts.items,
+      function (a) {
+        var status = a.treated ? "traité au relevé du " + asOfAcc : { text: "ouvert", cls: "overdue" };
+        return [a.account, a.signal, (sevIcon[a.severity] || "") + " " + a.severity, a.roles || "-", frDates(a.detail), status];
+      }, "risk-filter");
+    byId("alibi-hint").textContent = alibiHint();
     byId("alibi-count").textContent = n(M.alibi.length);
-    table("alibi-table", ["Application", "Rôle", "Membres", "Signal"], M.alibi,
-      function (a) { return [a.application, a.role, String(a.members), a.signal]; });
+    table("alibi-table", ["Application", "Rôle", "Membres", "Signal", "Cause"], M.alibi,
+      function (a) {
+        var members = a.originMembers != null && a.originMembers !== a.members ? n(a.members) + " (" + n(a.originMembers) + " au départ)" : n(a.members);
+        return [a.application, a.role, members, noDash(a.signal), a.byRevocation ? "révocation de la campagne" : "-"];
+      });
   }
 
   renderHeader();
@@ -567,8 +665,8 @@
   renderCompare();
   renderSeries();
   renderCampaign();
-  bars(byId("account-bars"), M.accounts.bySignal, "signal");
-  bars(byId("sod-bars"), M.sod.byRule, "rule");
+  renderAccounts();
+  bars(byId("sod-bars"), M.sod.byRule.map(function (r) { return { rule: noDash(r.rule), count: r.count }; }), "rule");
   renderCampaignCriticality();
   renderReview();
   renderRemediation();
@@ -579,6 +677,6 @@
   renderSeverityChips();
   renderDetailTables();
 
-  byId("generated").textContent = "Indicateurs calculés le " + M.generatedAt + ".";
+  byId("generated").textContent = "Indicateurs calculés le " + frDates(M.generatedAt) + ".";
   show("app");
 })();
