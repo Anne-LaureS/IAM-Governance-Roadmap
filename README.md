@@ -42,6 +42,8 @@ flowchart LR
 
 **La détection complète la fiche.** Quand [CTI Board](https://github.com/Anne-LaureS/Identity-Threat-Intelligence-Lab) a une alerte sur un compte de l'identité, la fiche l'affiche avec sa priorité. Elle ne change pas le score : un compte jugé à faible risque sur ses droits peut porter une alerte à traiter en premier.
 
+![AccessRisk, fiche avec une alerte de détection](screenshots/accessrisk-fiche-alerte.png)
+
 **Une identité à risque porte son échéance et son décideur.** Ici un délai dépassé.
 
 ![AccessRisk, identité hors délai](screenshots/accessrisk-fiche-echeance.png)
@@ -150,11 +152,12 @@ IAM-Governance-Roadmap/
 │   ├── Get-IdentityRisk.ps1             # calcule le risque de chaque identité et son historique
 │   └── Normalize-Identities.ps1         # réunit les sources en une table d'identités
 ├── docs/                                # site publié (GitHub Pages) : KPI et AccessRisk (14 fichiers)
-├── screenshots/                         # captures du README (10 fichiers)
+├── screenshots/                         # captures du README (11 fichiers)
 ├── scripts/                             # scripts des KPI du programme
 │   ├── Get-HistoricalReplay.ps1         # rejoue l'historique git pour les premiers instantanés
 │   ├── Get-RiskMetrics.ps1              # calcule les indicateurs et l'historique des instantanés
-│   └── Update-Dashboards.ps1            # met à jour les deux tableaux de bord d'un coup (dernier relevé, dernière campagne)
+│   ├── Update-Dashboards.ps1            # met à jour les deux tableaux de bord d'un coup (dernier relevé, dernière campagne)
+│   └── Update-ReadmeMetrics.ps1         # reporte les chiffres publiés dans les badges et le camembert du README
 ├── tests/                               # tests Pester
 │   ├── AccessRisk.Engine.Tests.ps1      # moteur de risque : facteurs, niveaux, résultats publiés
 │   ├── AccessRisk.Identities.Tests.ps1  # table d'identités et relevés
@@ -423,6 +426,7 @@ IAM-Access-Recertification (CSV)
 
 ```powershell
 .\scripts\Update-Dashboards.ps1                        # tout mettre à jour d'un coup (recommandé)
+..\IAM-Access-Recertification\Invoke-Cycle.ps1 -Menu   # relevé, campagne ou clôture puis tableaux de bord
 .\scripts\Get-RiskMetrics.ps1                        # recalcule les indicateurs depuis ..\IAM-Access-Recertification
 .\scripts\Get-RiskMetrics.ps1 -SnapshotLabel "T+1 mois" # ajoute un instantané à l'historique
 ```

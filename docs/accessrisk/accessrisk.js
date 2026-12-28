@@ -162,6 +162,7 @@
       return [
         el("h1", { text: "Bonjour Anne-Laure," }),
         el("p", { "class": "sub", text: "Risque lié aux identités et aux habilitations du lab, annuaire relevé le " + date(data.asOf) + "." }),
+        el("p", { "class": "empty", text: "Le score d'une identité additionne ses facteurs de risque : critique à partir de " + data.model.thresholds.CRITICAL + ", élevé à partir de " + data.model.thresholds.HIGH + ", modéré à partir de " + data.model.thresholds.MEDIUM + ". Les alertes de CTI Board s'affichent sur la fiche sans le modifier." }),
         el("div", { "class": "grid kpis" }, [
           tile("t-blue", s.identities, "Identités analysées", s.toReview + " absentes du référentiel RH, à revoir"),
           tile("t-red", s.byLevel.CRITICAL + s.byLevel.HIGH, "Identités à risque élevé ou critique", s.privilegedAtRisk + " avec un rôle d'administration"),
