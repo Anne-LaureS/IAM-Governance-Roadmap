@@ -42,6 +42,8 @@ flowchart LR
 
 **La détection complète la fiche.** Quand [CTI Board](https://github.com/Anne-LaureS/Identity-Threat-Intelligence-Lab) a une alerte sur un compte de l'identité, la fiche l'affiche avec sa priorité. Elle ne change pas le score : un compte jugé à faible risque sur ses droits peut porter une alerte à traiter en premier.
 
+![AccessRisk, fiche avec une alerte de détection](screenshots/accessrisk-fiche-alerte.png)
+
 **Une identité à risque porte son échéance et son décideur.** Ici un délai dépassé.
 
 ![AccessRisk, identité hors délai](screenshots/accessrisk-fiche-echeance.png)
@@ -150,7 +152,7 @@ IAM-Governance-Roadmap/
 │   ├── Get-IdentityRisk.ps1             # calcule le risque de chaque identité et son historique
 │   └── Normalize-Identities.ps1         # réunit les sources en une table d'identités
 ├── docs/                                # site publié (GitHub Pages) : KPI et AccessRisk (14 fichiers)
-├── screenshots/                         # captures du README (10 fichiers)
+├── screenshots/                         # captures du README (11 fichiers)
 ├── scripts/                             # scripts des KPI du programme
 │   ├── Get-HistoricalReplay.ps1         # rejoue l'historique git pour les premiers instantanés
 │   ├── Get-RiskMetrics.ps1              # calcule les indicateurs et l'historique des instantanés
