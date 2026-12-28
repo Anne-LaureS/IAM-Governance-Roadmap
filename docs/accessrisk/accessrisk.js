@@ -96,7 +96,8 @@
     return Object.keys(last).sort().map(function (m) { return last[m]; });
   }
 
-  function trend() {
+  // La vue globale a déjà la courbe du score dans sa vignette : withScore ne l'ajoute qu'à l'analyse.
+  function trend(withScore) {
     var series = [["critical", "Critiques", "var(--critical)"], ["high", "Élevées", "var(--high)"], ["medium", "Modérées", "var(--medium)"], ["revocationsOverdue", "Révocations en retard", "var(--blue-bright)"]];
     if (!points.length) return el("p", { "class": "empty", text: "Aucun relevé." });
     var months = periods(), first = points[0], now = points[points.length - 1];
@@ -124,7 +125,7 @@
         svg.appendChild(el("text", { x: x(i) + 9, y: y(p[s[0]]) + 4, "class": "axis", text: String(p[s[0]]) }));
       });
     });
-    return el("div", { "class": "trend" }, [summary, el("p", { "class": "empty", text: caption }), scoreCurve(shown), svg,
+    return el("div", { "class": "trend" }, [summary, el("p", { "class": "empty", text: caption }), withScore ? scoreCurve(shown) : null, svg,
       el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
       el("p", { "class": "empty", text: "Le départ, puis le dernier relevé de chaque date." }), campaigns()]);
   }
@@ -339,7 +340,7 @@
         el("div", { "class": "grid cols-2" }, [
           card("Criticité × nombre d'autres facteurs", [matrix, el("p", { "class": "empty", text: "Nombre d'identités. Le lab ne mesure aucune probabilité : la matrice croise des faits." })]),
           card("Qualité du rapprochement", [bars(quality, "var(--teal)")])]),
-        card("Évolution", [trend()])];
+        card("Évolution", [trend(true)])];
     },
 
     remediation: function () {
