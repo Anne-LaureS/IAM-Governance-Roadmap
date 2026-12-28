@@ -8,7 +8,7 @@
     chaque famille de facteurs compte une fois par personne, avec les points de la campagne de
     recertification. Deux scores :
       - inhérent : avant dérogations et remédiations ;
-      - résiduel : une dérogation active ramène le cumul SoD à 1 point, et les accès retirés (révocation
+      - résiduel : une dérogation active ramène le cumul SoD à 1 point et les accès retirés (révocation
         vérifiée, ou absents du dernier relevé de l'annuaire) ne comptent plus.
     Une révocation décidée et hors délai ajoute 2 points : le risque est connu et n'est pas traité.
     Un compte orphelin qui détient un rôle d'administration est Critique d'office.

@@ -321,6 +321,11 @@ docs/accessrisk/       interface, identity-risk.json et history.json
 L'interface s'ouvre depuis le disque (`docs/accessrisk/index.html`), sans serveur : le moteur écrit aussi
 `identity-risk.js`, que la page charge. La page ne calcule aucun risque, elle présente ceux du moteur.
 
+En ligne, la fiche identité lit aussi les alertes publiées par
+[CTI Board](https://github.com/Anne-LaureS/Identity-Threat-Intelligence-Lab) (`data/cti-alerts.json`) quand elles
+visent un compte de la personne. Elles sont affichées à part et ne changent pas le score. Sans réponse, la fiche
+s'affiche sans elles.
+
 ### 🔁 Mettre à jour après un nouveau relevé
 
 1. Dans IAM-Access-Recertification, lancer `.\New-Releve.ps1` (lecture seule de l'annuaire) : il crée

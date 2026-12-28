@@ -150,7 +150,7 @@ IAM-Governance-Roadmap/
 │   ├── Get-IdentityRisk.ps1             # calcule le risque de chaque identité et son historique
 │   └── Normalize-Identities.ps1         # réunit les sources en une table d'identités
 ├── docs/                                # site publié (GitHub Pages) : KPI et AccessRisk (14 fichiers)
-├── screenshots/                         # captures du README (9 fichiers)
+├── screenshots/                         # captures du README (10 fichiers)
 ├── scripts/                             # scripts des KPI du programme
 │   ├── Get-HistoricalReplay.ps1         # rejoue l'historique git pour les premiers instantanés
 │   ├── Get-RiskMetrics.ps1              # calcule les indicateurs et l'historique des instantanés
@@ -206,6 +206,7 @@ mindmap
       Kubernetes-Kind-HA-Lab<br/>haute disponibilité K8s, SIEM Wazuh :<br/>RDP hors bastion, journal Okta
     Décision
       PilotIAM, dépôt séparé<br/>cockpit : gain de risque de chaque<br/>décision, demande puis approbation IAM
+      CTI Board, dépôt séparé<br/>alertes de détection classées<br/>par compte à traiter en premier
 ```
 
 ## 🛣️ Roadmap en phases
@@ -470,7 +471,7 @@ PowerShell 5.1 et sous PowerShell 7**, avec les cinq dépôts sources récupér�
 |---|---|
 | [`Freshness.Tests.ps1`](tests/Freshness.Tests.ps1) | Les tableaux de bord publiés portent sur le dernier relevé et la dernière campagne d'IAM-Access-Recertification, gardent l'état « Au départ » et concordent entre eux ; correction : `.\scripts\Update-Dashboards.ps1` |
 | [`Metrics.Tests.ps1`](tests/Metrics.Tests.ps1) | Les indicateurs recalculés à partir des dépôts reproduisent exactement `docs/data` (hors heure de génération) et laissent l'historique intact ; la page charge le même contenu que le JSON ; **le README ne contredit pas les données** : badges (violations SoD, dont Critique, rôles alibi, accès révoqués, MFA par criticité, sessions du bastion), camembert de la campagne et dernier instantané de l'historique |
-| [`Quality.Tests.ps1`](tests/Quality.Tests.ps1) | Analyse statique (PSScriptAnalyzer) du script, zéro avertissement avec les réglages de [`PSScriptAnalyzerSettings.psd1`](PSScriptAnalyzerSettings.psd1) et encodage UTF-8 avec BOM |
+| [`Quality.Tests.ps1`](tests/Quality.Tests.ps1) | Analyse statique (PSScriptAnalyzer) des scripts, zéro avertissement avec les réglages de [`PSScriptAnalyzerSettings.psd1`](PSScriptAnalyzerSettings.psd1) et encodage UTF-8 avec BOM |
 | [`AccessRisk.Identities.Tests.ps1`](tests/AccessRisk.Identities.Tests.ps1) | Le rapprochement des comptes en identités : comptes d'administration, références inconnues, comptes non humains |
 | [`AccessRisk.Engine.Tests.ps1`](tests/AccessRisk.Engine.Tests.ps1) | Les scénarios de calcul du risque et la reproduction à l'identique de `docs/accessrisk` depuis les dépôts voisins |
 

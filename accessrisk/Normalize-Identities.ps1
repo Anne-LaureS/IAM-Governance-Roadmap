@@ -142,7 +142,7 @@ function Add-Account([string]$Login, [string]$Alias, [string]$Source, [bool]$Fou
     if ($Source) { $identity.sources[$Source] = $true }
 }
 
-# --- Toutes les personnes du référentiel, avec ou sans accès, et leurs comptes d'administration ---
+# --- Toutes les personnes du référentiel, avec ou sans accès et leurs comptes d'administration ---
 foreach ($login in @($hr.Keys)) { Add-Account $login $null $null $true }
 
 # --- Ce que chaque source appelle une personne ou un compte ---
