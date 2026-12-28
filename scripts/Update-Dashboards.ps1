@@ -36,4 +36,5 @@ $label = if ($campaign) { 'Campagne ' + ($campaign.Name -replace '\D', '') } els
 Write-Host "Relevé : $($releve.Name) ; campagne : $label ; date : $date" -ForegroundColor Cyan
 & (Join-Path $Root 'accessrisk\Get-IdentityRisk.ps1') -SourcePath $RecertPath
 & (Join-Path $Root 'scripts\Get-RiskMetrics.ps1') -SourcePath $RecertPath -SnapshotLabel $label -SnapshotDate $date
+& (Join-Path $Root 'scripts\Update-ReadmeMetrics.ps1')
 Write-Host "Tableaux de bord à jour. Lancer les tests (Invoke-Pester tests) avant de publier." -ForegroundColor Green

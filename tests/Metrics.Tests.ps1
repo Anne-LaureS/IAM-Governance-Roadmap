@@ -41,7 +41,9 @@ Describe 'Indicateurs recalculés à partir des dépôts' -Skip:($missing.Count 
         $out = Join-Path $TestDrive 'data'
         New-Item -ItemType Directory $out | Out-Null
         Copy-Item "$Data\history.json" $out
-        & "$Root\scripts\Get-RiskMetrics.ps1" -SnapshotLabel 'Campagne 2' -SnapshotDate '2026-12-19' -OutputFolder $out 6> $null 3> $null
+        # Le dernier instantané publié donne son nom et sa date : le test suit chaque nouvelle campagne.
+        $last = @((Get-Content "$Data\risk-metrics.json" -Raw -Encoding UTF8 | ConvertFrom-Json).history)[-1]
+        & "$Root\scripts\Get-RiskMetrics.ps1" -SnapshotLabel $last.label -SnapshotDate $last.date -OutputFolder $out 6> $null 3> $null
     }
 
     It 'reproduisent risk-metrics.json (hors heure de génération)' {

@@ -156,7 +156,8 @@ IAM-Governance-Roadmap/
 ├── scripts/                             # scripts des KPI du programme
 │   ├── Get-HistoricalReplay.ps1         # rejoue l'historique git pour les premiers instantanés
 │   ├── Get-RiskMetrics.ps1              # calcule les indicateurs et l'historique des instantanés
-│   └── Update-Dashboards.ps1            # met à jour les deux tableaux de bord d'un coup (dernier relevé, dernière campagne)
+│   ├── Update-Dashboards.ps1            # met à jour les deux tableaux de bord d'un coup (dernier relevé, dernière campagne)
+│   └── Update-ReadmeMetrics.ps1         # reporte les chiffres publiés dans les badges et le camembert du README
 ├── tests/                               # tests Pester
 │   ├── AccessRisk.Engine.Tests.ps1      # moteur de risque : facteurs, niveaux, résultats publiés
 │   ├── AccessRisk.Identities.Tests.ps1  # table d'identités et relevés
@@ -425,6 +426,7 @@ IAM-Access-Recertification (CSV)
 
 ```powershell
 .\scripts\Update-Dashboards.ps1                        # tout mettre à jour d'un coup (recommandé)
+..\IAM-Access-Recertification\Invoke-Cycle.ps1 -Menu   # relevé, campagne ou clôture puis tableaux de bord
 .\scripts\Get-RiskMetrics.ps1                        # recalcule les indicateurs depuis ..\IAM-Access-Recertification
 .\scripts\Get-RiskMetrics.ps1 -SnapshotLabel "T+1 mois" # ajoute un instantané à l'historique
 ```
