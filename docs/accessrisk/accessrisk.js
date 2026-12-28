@@ -13,6 +13,14 @@
   var byId = {};
   ids.forEach(function (i) { byId[i.identityId] = i; });
   var filters = { q: "", level: "", factor: "", app: "" };
+  // Alertes de détection publiées par CTI Board (dépôt Identity-Threat-Intelligence-Lab). Sans réponse, la
+  // fiche s'affiche sans elles : elles ne changent pas le score.
+  var CTI = "https://anne-laures.github.io/Identity-Threat-Intelligence-Lab/";
+  var alerts = [];
+  function alertsOf(i) {
+    var names = [i.identityId].concat(i.accounts).map(function (n) { return n.toLowerCase(); });
+    return alerts.filter(function (a) { return names.indexOf(String(a.identity).toLowerCase()) >= 0; });
+  }
 
   // Dates ISO au format français ; pas de tiret long à l'affichage (« Risques — Admin » devient « Risques : Admin »).
   function french(text) { return String(text).replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1").split(" — ").join(" : "); }
@@ -227,6 +235,10 @@
           el("div", {}, [el("h1", { text: i.displayName }), el("div", { "class": "sub", style: "margin:0", text: context })]),
           badge(i.level)]),
           i.override ? el("p", { "class": "note", text: i.override }) : null]),
+        alertsOf(i).length ? el("div", { style: "margin-top:16px" }, [card("Alertes de détection (CTI Board)", [
+          table(["Priorité", "Règle Wazuh", "Alerte"], alertsOf(i).map(function (a) { return [num(a.score), a.rule, a.description]; })),
+          el("p", { "class": "empty" }, ["Ces alertes ne changent pas le score ci-dessous. ",
+            el("a", { href: CTI + "app.html#/alertes", text: "Les traiter dans CTI Board ↗" })])])]) : null,
         el("div", { "class": "grid half", style: "margin-top:16px" }, [
           card("Score", [el("div", { "class": "gauge" }, [gauge, el("div", {}, [
             el("p", {}, ["Risque inhérent : ", el("b", { text: i.inherentScore + " points " }), badge(i.inherentLevel)]),
@@ -336,4 +348,13 @@
   });
   window.addEventListener("hashchange", show);
   show();
+  if (window.fetch) {
+    fetch(CTI + "data/cti-alerts.json")
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        alerts = Array.isArray(list) ? list : [];
+        if (location.hash.indexOf("#/identite/") === 0) show();
+      })
+      .catch(function () { /* hors ligne : la fiche reste complète sans les alertes */ });
+  }
 })();
