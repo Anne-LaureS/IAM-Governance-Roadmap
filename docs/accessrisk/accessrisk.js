@@ -89,7 +89,7 @@
   }
 
   // Un relevé par campagne ou par mois fait une tendance ; plusieurs relevés rapprochés n'en font pas. La courbe
-  // garde donc le point de départ puis le dernier relevé de chaque mois, et ne se trace qu'à partir de deux mois.
+  // garde donc le point de départ puis le dernier relevé de chaque mois et ne se trace qu'à partir de deux mois.
   function periods() {
     var last = {};
     points.forEach(function (p) { last[p.asOf] = p; });
@@ -287,7 +287,7 @@
           })));
         }))])]);
       var quality = group(ids.map(function (i) { return [i.matching === "a_revoir" ? "À revoir" : "Rattachées au référentiel", i.identityId]; }));
-      return [el("h1", { text: "Analyse des risques" }), el("p", { "class": "sub", text: "Ce qui pèse le plus, et où." }),
+      return [el("h1", { text: "Analyse des risques" }), el("p", { "class": "sub", text: "Ce qui pèse le plus et où." }),
         el("div", { "class": "grid half" }, [
           card("Facteurs dominants (identités concernées)", [bars(factors)]),
           card("Applications des identités à risque élevé ou critique", [apps.length ? bars(apps.slice(0, 10), "var(--high)") : el("p", { "class": "empty", text: "Aucune identité à ce niveau." })])]),
