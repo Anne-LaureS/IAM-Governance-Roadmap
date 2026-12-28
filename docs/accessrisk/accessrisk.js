@@ -138,19 +138,25 @@
     var now = Math.round(ids.reduce(function (sum, i) { return sum + i.residualScore; }, 0) * 100 / Math.max(ids.length, 1)) / 100;
     var start = list.length ? list[0] : now;
     var change = start ? Math.round((now - start) * 100 / start) : 0;
-    var box = el("div", { "class": "tile " + (now <= start ? "t-teal" : "t-red") }, [
+    var box = el("div", { "class": "tile score " + (now <= start ? "t-teal" : "t-red") }, [
       el("b", { text: list.length > 1 ? comma(start) + " → " + comma(now) : comma(now) }),
       el("span", { text: "Évolution du score" })]);
     if (list.length > 1) {
-      var W = 190, H = 34, max = Math.max.apply(null, list) || 1;
-      var x = function (i) { return 5 + i * (W - 10) / (list.length - 1); };
-      var y = function (v) { return H - 5 - v * (H - 10) / max; };
-      var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Score moyen depuis le départ", style: "width:100%;margin-top:6px" });
+      // Courbe lisible seule : la valeur au-dessus de chaque point et sa date en dessous.
+      var dates = shown.filter(function (p) { return p.averageScore !== undefined; }).map(function (p, i, all) { return i === 0 ? "Départ" : i === all.length - 1 ? "Aujourd'hui" : date(p.asOf).slice(0, 5); });
+      var W = 340, H = 92, max = Math.max.apply(null, list) || 1;
+      var x = function (i) { return 34 + i * (W - 68) / (list.length - 1); };
+      var y = function (v) { return H - 24 - v * (H - 44) / max; };
+      var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Score moyen depuis le départ", style: "width:100%;max-width:420px;display:block;margin-top:4px" });
       svg.appendChild(el("polyline", { fill: "none", stroke: "var(--tone)", "stroke-width": 2.5, points: list.map(function (v, i) { return x(i) + "," + y(v); }).join(" ") }));
-      list.forEach(function (v, i) { svg.appendChild(el("circle", { cx: x(i), cy: y(v), r: 3.5, fill: "var(--tone)" })); });
+      list.forEach(function (v, i) {
+        svg.appendChild(el("circle", { cx: x(i), cy: y(v), r: 4.5, fill: "var(--tone)" }));
+        svg.appendChild(el("text", { x: x(i), y: y(v) - 9, "text-anchor": "middle", "class": "axis", text: comma(v) }));
+        svg.appendChild(el("text", { x: x(i), y: H - 6, "text-anchor": "middle", "class": "axis", text: dates[i] }));
+      });
       box.appendChild(svg);
     }
-    box.appendChild(el("small", { text: list.length > 1 ? (change > 0 ? "+" : "") + change + " % depuis le départ (moyenne par identité)" : "moyenne par identité au point de départ" }));
+    box.appendChild(el("small", { text: list.length > 1 ? (change > 0 ? "+" : "") + change + " % depuis le départ (moyenne par identité)" : "moyenne par identité" }));
     return box;
   }
 
