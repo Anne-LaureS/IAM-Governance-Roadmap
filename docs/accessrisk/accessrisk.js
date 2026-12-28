@@ -164,6 +164,8 @@
         el("p", { "class": "sub", text: "Risque lié aux identités et aux habilitations du lab, annuaire relevé le " + date(data.asOf) + "." }),
         el("p", { "class": "empty", text: "Le score d'une identité additionne ses facteurs de risque : critique à partir de " + data.model.thresholds.CRITICAL + ", élevé à partir de " + data.model.thresholds.HIGH + ", modéré à partir de " + data.model.thresholds.MEDIUM + ". Les alertes de CTI Board s'affichent sur la fiche sans le modifier." }),
         el("div", { "class": "grid kpis" }, [
+          // La liste est triée par niveau puis par score : la première identité porte le score le plus élevé.
+          tile({ CRITICAL: "t-red", HIGH: "t-amber", MEDIUM: "t-amber", LOW: "t-teal" }[ids[0].level], ids[0].residualScore + " points", "Score le plus élevé", ids[0].displayName + " · " + LABEL[ids[0].level]),
           tile("t-blue", s.identities, "Identités analysées", s.toReview + " absentes du référentiel RH, à revoir"),
           tile("t-red", s.byLevel.CRITICAL + s.byLevel.HIGH, "Identités à risque élevé ou critique", s.privilegedAtRisk + " avec un rôle d'administration"),
           tile("t-amber", s.sodOpen === undefined ? s.sodViolations : s.sodOpen, "Cumuls SoD encore présents", s.sodOpen === undefined ? withSod + " identités encore concernées" : withSod + " identités concernées · " + (s.sodViolations - s.sodOpen) + " levés sur " + s.sodViolations + " relevés"),
