@@ -58,7 +58,9 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .sub { color: var(--ink-2); margin: 0 0 18px; }
 
 .grid { display: grid; gap: 16px; margin-bottom: 16px; }
-.kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.kpis .score { grid-column: span 2; }
+.tile .axis { fill: var(--ink); font-size: 12px; }
 .cols-3 { grid-template-columns: 1fr 1.3fr .9fr; }
 .cols-2 { grid-template-columns: 1.6fr 1fr; }
 .half { grid-template-columns: 1fr 1fr; }
