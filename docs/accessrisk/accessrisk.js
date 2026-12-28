@@ -103,7 +103,8 @@
     // Le tableau « Au départ / Aujourd'hui » reste toujours affiché ; la courbe s'y ajoute dès qu'il y a deux dates de relevé.
     var rows = [["critical", "Critique"], ["high", "Élevé"], ["medium", "Modéré"], ["low", "Faible"], ["revocationsOverdue", "Révocations en retard"]];
     var two = points.length > 1;
-    var summary = table(["", "Au départ"].concat(two ? ["Aujourd'hui"] : []), rows.map(function (r) { return [r[1], num(first[r[0]])].concat(two ? [num(now[r[0]])] : []); }));
+    var cell = function (v) { return num(v === undefined ? "-" : String(v).replace(".", ",")); };
+    var summary = table(["", "Au départ"].concat(two ? ["Aujourd'hui"] : []), [["averageScore", "Score moyen"]].concat(rows).map(function (r) { return [r[1], cell(first[r[0]])].concat(two ? [cell(now[r[0]])] : []); }));
     var caption = two ? "Au départ : relevé du " + date(first.asOf) + ". Aujourd'hui : relevé du " + date(now.asOf) + "." : "Point de départ, relevé du " + date(first.asOf) + ".";
     if (months.length < 2) {
       return el("div", {}, [summary, el("p", { "class": "empty", text: caption + " La courbe apparaîtra avec un relevé d'une autre date." })]);
@@ -123,9 +124,51 @@
         svg.appendChild(el("text", { x: x(i) + 9, y: y(p[s[0]]) + 4, "class": "axis", text: String(p[s[0]]) }));
       });
     });
-    return el("div", { "class": "trend" }, [summary, el("p", { "class": "empty", text: caption }), svg,
+    return el("div", { "class": "trend" }, [summary, el("p", { "class": "empty", text: caption }), scoreCurve(shown), svg,
       el("div", {}, series.map(function (s) { return el("span", { "class": "pill" }, [el("span", { "class": "dot", style: "background:" + s[2] }), s[1]]); })),
       el("p", { "class": "empty", text: "Le départ, puis le dernier relevé de chaque date." }), campaigns()]);
+  }
+
+  // Vignette : le score moyen par identité depuis le premier relevé jusqu'au dernier, avec sa courbe.
+  function scoreTile() {
+    var comma = function (n) { return n.toFixed(1).replace(".", ","); };
+    var shown = !points.length ? [] : periods().length > 1 ? [points[0]].concat(periods()) : [points[0]];
+    var list = shown.map(function (p) { return p.averageScore; }).filter(function (v) { return v !== undefined; });
+    var now = Math.round(ids.reduce(function (sum, i) { return sum + i.residualScore; }, 0) * 100 / Math.max(ids.length, 1)) / 100;
+    var start = list.length ? list[0] : now;
+    var change = start ? Math.round((now - start) * 100 / start) : 0;
+    var box = el("div", { "class": "tile " + (now <= start ? "t-teal" : "t-red") }, [
+      el("b", { text: list.length > 1 ? comma(start) + " → " + comma(now) : comma(now) }),
+      el("span", { text: "Évolution du score" })]);
+    if (list.length > 1) {
+      var W = 190, H = 34, max = Math.max.apply(null, list) || 1;
+      var x = function (i) { return 5 + i * (W - 10) / (list.length - 1); };
+      var y = function (v) { return H - 5 - v * (H - 10) / max; };
+      var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Score moyen depuis le départ", style: "width:100%;margin-top:6px" });
+      svg.appendChild(el("polyline", { fill: "none", stroke: "var(--tone)", "stroke-width": 2.5, points: list.map(function (v, i) { return x(i) + "," + y(v); }).join(" ") }));
+      list.forEach(function (v, i) { svg.appendChild(el("circle", { cx: x(i), cy: y(v), r: 3.5, fill: "var(--tone)" })); });
+      box.appendChild(svg);
+    }
+    box.appendChild(el("small", { text: list.length > 1 ? (change > 0 ? "+" : "") + change + " % depuis le départ (moyenne par identité)" : "moyenne par identité au point de départ" }));
+    return box;
+  }
+
+  // Évolution du score moyen, sur son propre axe : des points de score ne se comparent pas à un nombre d'identités.
+  function scoreCurve(shown) {
+    var list = shown.map(function (p, i) { return { p: p, label: i ? date(p.asOf).slice(0, 5) : "Départ" }; }).filter(function (q) { return q.p.averageScore !== undefined; });
+    if (list.length < 2) return el("span");
+    var W = 420, H = 110, max = Math.max.apply(null, list.map(function (q) { return q.p.averageScore; })) || 1;
+    var x = function (i) { return 75 + i * (W - 150) / (list.length - 1); };
+    var y = function (v) { return H - 30 - v * (H - 55) / max; };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Évolution du score moyen" });
+    svg.appendChild(el("line", { x1: 20, x2: W - 20, y1: y(0), y2: y(0), stroke: "var(--line)" }));
+    svg.appendChild(el("polyline", { fill: "none", stroke: "var(--low)", "stroke-width": 2.5, points: list.map(function (q, i) { return x(i) + "," + y(q.p.averageScore); }).join(" ") }));
+    list.forEach(function (q, i) {
+      svg.appendChild(el("circle", { cx: x(i), cy: y(q.p.averageScore), r: 4.5, fill: "var(--low)" }));
+      svg.appendChild(el("text", { x: x(i), y: y(q.p.averageScore) - 10, "text-anchor": "middle", "class": "axis", text: q.p.averageScore.toFixed(1).replace(".", ",") }));
+      svg.appendChild(el("text", { x: x(i), y: H - 10, "text-anchor": "middle", "class": "axis", text: q.label }));
+    });
+    return el("div", {}, [el("h4", { text: "Évolution du score (moyenne par identité)" }), svg, el("h4", { text: "Identités par niveau" })]);
   }
 
   // Série des campagnes : un point par campagne, écrit à la clôture et jamais recalculé (mesures/Campaign_Metrics.csv).
@@ -164,8 +207,7 @@
         el("p", { "class": "sub", text: "Risque lié aux identités et aux habilitations du lab, annuaire relevé le " + date(data.asOf) + "." }),
         el("p", { "class": "empty", text: "Le score d'une identité additionne ses facteurs de risque : critique à partir de " + data.model.thresholds.CRITICAL + ", élevé à partir de " + data.model.thresholds.HIGH + ", modéré à partir de " + data.model.thresholds.MEDIUM + ". Les alertes de CTI Board s'affichent sur la fiche sans le modifier." }),
         el("div", { "class": "grid kpis" }, [
-          // La liste est triée par niveau puis par score : la première identité porte le score le plus élevé.
-          tile({ CRITICAL: "t-red", HIGH: "t-amber", MEDIUM: "t-amber", LOW: "t-teal" }[ids[0].level], ids[0].residualScore + " points", "Score le plus élevé", ids[0].displayName + " · " + LABEL[ids[0].level]),
+          scoreTile(),
           tile("t-blue", s.identities, "Identités analysées", s.toReview + " absentes du référentiel RH, à revoir"),
           tile("t-red", s.byLevel.CRITICAL + s.byLevel.HIGH, "Identités à risque élevé ou critique", s.privilegedAtRisk + " avec un rôle d'administration"),
           tile("t-amber", s.sodOpen === undefined ? s.sodViolations : s.sodOpen, "Cumuls SoD encore présents", s.sodOpen === undefined ? withSod + " identités encore concernées" : withSod + " identités concernées · " + (s.sodViolations - s.sodOpen) + " levés sur " + s.sodViolations + " relevés"),

@@ -452,7 +452,8 @@ $historyFile = Join-Path $folder 'history.json'
 $releve = if ($RelevePath) { Split-Path $RelevePath -Leaf } else { $AsOf }
 $points = @()
 if (Test-Path -LiteralPath $historyFile) { $points = @(Get-Content -LiteralPath $historyFile -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $(if ($_.releve) { $_.releve } else { $_.asOf }) -ne $releve }) }
-$points += [pscustomobject][ordered]@{ releve = $releve; asOf = $AsOf; identities = $ranked.Count; critical = $byLevel.CRITICAL; high = $byLevel.HIGH; medium = $byLevel.MEDIUM; low = $byLevel.LOW; revocationsOverdue = $output.summary.revocationsOverdue }
+$points += [pscustomobject][ordered]@{ releve = $releve; asOf = $AsOf; identities = $ranked.Count; critical = $byLevel.CRITICAL; high = $byLevel.HIGH; medium = $byLevel.MEDIUM; low = $byLevel.LOW; revocationsOverdue = $output.summary.revocationsOverdue
+    averageScore = [math]::Round([double](($ranked | ForEach-Object { $_.residualScore } | Measure-Object -Average).Average), 2) }
 $points = @($points | Sort-Object @{ Expression = { if ($_.releve) { $_.releve } else { $_.asOf } } })
 $historyJson = ConvertTo-Json -InputObject $points -Depth 3
 [IO.File]::WriteAllText($historyFile, $historyJson + "`n", $utf8)
