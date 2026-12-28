@@ -40,6 +40,8 @@ flowchart LR
 
 ![AccessRisk, fiche d'une identité](screenshots/accessrisk-fiche-identite.png)
 
+**La détection complète la fiche.** Quand [CTI Board](https://github.com/Anne-LaureS/Identity-Threat-Intelligence-Lab) a une alerte sur un compte de l'identité, la fiche l'affiche avec sa priorité. Elle ne change pas le score : un compte jugé à faible risque sur ses droits peut porter une alerte à traiter en premier.
+
 **Une identité à risque porte son échéance et son décideur.** Ici un délai dépassé.
 
 ![AccessRisk, identité hors délai](screenshots/accessrisk-fiche-echeance.png)
